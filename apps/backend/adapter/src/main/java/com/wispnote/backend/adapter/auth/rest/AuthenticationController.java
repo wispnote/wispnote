@@ -1,5 +1,6 @@
 package com.wispnote.backend.adapter.auth.rest;
 
+import com.wispnote.backend.adapter.auth.rest.request.GoogleIdTokenLoginRequest;
 import com.wispnote.backend.adapter.auth.rest.request.GoogleLoginRequest;
 import com.wispnote.backend.adapter.auth.rest.request.LoginRequest;
 import com.wispnote.backend.adapter.auth.rest.request.RefreshTokenRequest;
@@ -37,6 +38,11 @@ public class AuthenticationController {
         var result = googleLoginFacade.login(request.getCode(), request.getCodeVerifier(), request.getRedirectUri());
 
         return TokenResponse.from(result);
+    }
+
+    @PostMapping("/login/google/id-token")
+    public TokenResponse loginWithGoogleIdToken(@RequestBody @Valid GoogleIdTokenLoginRequest request) {
+        return TokenResponse.from(googleLoginFacade.loginWithIdToken(request.getIdToken()));
     }
 
     @PostMapping("/refresh")

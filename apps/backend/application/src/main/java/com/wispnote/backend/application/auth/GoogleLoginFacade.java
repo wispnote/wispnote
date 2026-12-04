@@ -36,8 +36,16 @@ public class GoogleLoginFacade {
             throw new GoogleLoginFailedValidationException();
         }
 
-        var identity = exchange(code, codeVerifier, redirectUri);
+        return completeLogin(exchange(code, codeVerifier, redirectUri));
+    }
 
+    public AccessTokenResult loginWithIdToken(String idToken) {
+        log.info("Google id token login started");
+
+        return completeLogin(verify(idToken));
+    }
+
+    private AccessTokenResult completeLogin(GoogleIdentity identity) {
         if (!identity.emailVerified()) {
             log.info("Google login rejected, email not verified at Google {}", kv("email", identity.email()));
             throw new GoogleEmailNotVerifiedValidationException();
@@ -49,6 +57,15 @@ public class GoogleLoginFacade {
 
         log.info("Google login completed for {}", kv("memberId", member.id()));
         return accessTokenPort.generate(member.id(), member.email());
+    }
+
+    private GoogleIdentity verify(String idToken) {
+        try {
+            return googleIdentityPort.verify(idToken);
+        } catch (ClientException e) {
+            log.warn("Google login rejected, id token verification failed", e);
+            throw new GoogleLoginFailedValidationException();
+        }
     }
 
     private GoogleIdentity exchange(String code, String codeVerifier, String redirectUri) {

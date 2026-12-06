@@ -47,7 +47,7 @@ function NotesTimeline({
     <>
       {groupNotesByDay(notes).map((group) => (
         <NoteDayGroup
-          key={group.label}
+          key={`${group.label}-${group.notes[0].id}`}
           group={group}
           sourceMap={sourceMap}
           noteGroup={noteGroup}

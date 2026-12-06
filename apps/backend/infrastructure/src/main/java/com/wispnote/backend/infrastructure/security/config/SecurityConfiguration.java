@@ -79,7 +79,7 @@ public class SecurityConfiguration {
     }
 
     @Bean
-    @Order(4)
+    @Order(5)
     public SecurityFilterChain protectedEndpoints(HttpSecurity http) throws Exception {
         return hardened(http.securityMatcher("/**"))
                 .authorizeHttpRequests(authorize -> authorize.anyRequest().hasAuthority(SCOPE_USER))
@@ -101,7 +101,7 @@ public class SecurityConfiguration {
         return new BCryptPasswordEncoder();
     }
 
-    private HttpSecurity hardened(HttpSecurity http) throws Exception {
+    static HttpSecurity hardened(HttpSecurity http) throws Exception {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(AbstractHttpConfigurer::disable)

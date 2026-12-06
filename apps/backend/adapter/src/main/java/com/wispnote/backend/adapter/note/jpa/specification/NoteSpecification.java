@@ -4,6 +4,8 @@ import com.wispnote.backend.adapter.common.jpa.entity.BaseEntity_;
 import com.wispnote.backend.adapter.common.jpa.util.SpecificationUtil;
 import com.wispnote.backend.adapter.note.jpa.entity.NoteEntity;
 import com.wispnote.backend.adapter.note.jpa.entity.NoteEntity_;
+import com.wispnote.backend.adapter.noteembedding.jpa.entity.NoteEmbeddingEntity;
+import com.wispnote.backend.adapter.noteembedding.jpa.entity.NoteEmbeddingEntity_;
 import com.wispnote.backend.adapter.notegroup.jpa.entity.NoteGroupEntity;
 import com.wispnote.backend.adapter.notegroup.jpa.entity.NoteGroupEntity_;
 import com.wispnote.backend.adapter.notegroup.jpa.entity.NoteGroupNoteEntity;
@@ -12,9 +14,11 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import org.apache.commons.lang3.StringUtils;
+import org.hibernate.query.criteria.HibernateCriteriaBuilder;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.UUID;
 
 public class NoteSpecification {
@@ -34,6 +38,26 @@ public class NoteSpecification {
     public static Specification<NoteEntity> kind(String kind) {
         return (root, query, criteriaBuilder) -> SpecificationUtil.equal(
                 criteriaBuilder, root.get(NoteEntity_.KIND), kind);
+    }
+
+    public static Specification<NoteEntity> orderedBySimilarity(String model, List<Float> vector, double maxDistance) {
+        return (root, query, criteriaBuilder) -> {
+            var hibernateCriteriaBuilder = (HibernateCriteriaBuilder) criteriaBuilder;
+            var noteEmbedding = root.join(NoteEmbeddingEntity.class);
+            noteEmbedding.on(
+                    criteriaBuilder.equal(noteEmbedding.get(NoteEmbeddingEntity_.NOTE_ID), root.get(BaseEntity_.ID)),
+                    criteriaBuilder.equal(noteEmbedding.get(NoteEmbeddingEntity_.MODEL), model),
+                    criteriaBuilder.isFalse(noteEmbedding.get(BaseEntity_.DELETED)));
+
+            var distance = hibernateCriteriaBuilder.sql(
+                    "(? <=> cast(? as vector))",
+                    Double.class,
+                    noteEmbedding.get(NoteEmbeddingEntity_.EMBEDDING),
+                    hibernateCriteriaBuilder.value(vector.toString()));
+            query.orderBy(criteriaBuilder.asc(distance));
+
+            return criteriaBuilder.lessThanOrEqualTo(distance, maxDistance);
+        };
     }
 
     public static Specification<NoteEntity> matchesSearch(String search) {

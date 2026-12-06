@@ -6,6 +6,8 @@ const API_ENDPOINT = {
   EMAIL_VERIFICATION_CONFIRM: '/v1/email-verification/confirm',
   EMAIL_VERIFICATION_RESEND: '/v1/email-verification/resend',
   MEMBERS_ME: '/v1/members/me',
+  MEMBER_SETTINGS: '/v1/members/me/settings',
+  MEMBER_FEATURE_FLAGS: '/v1/members/me/feature-flags',
   NOTES: '/v1/notes',
   NOTE_DETAIL: '/v1/notes/{noteId}',
   SOURCES: '/v1/sources',

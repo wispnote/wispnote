@@ -8,6 +8,13 @@ export const SETTINGS_PAGE_DESCRIPTION = 'Shortcuts and appearance. Engine and a
 
 export const APPEARANCE_DESCRIPTION = 'Light and dark are both taken from the palette.';
 
+export const SEMANTIC_SEARCH_TITLE = 'Search by meaning';
+
+export const SEMANTIC_SEARCH_DESCRIPTION =
+  'Sends each new note to OpenAI so it can be found by meaning. Notes saved while this is off are not sent.';
+
+export const SEMANTIC_SEARCH_SWITCH_NAME = 'semanticSearchEnabled';
+
 export const COLOR_SCHEME_OPTIONS: Array<TSegmentedControlOption<TColorScheme>> = [
   { label: 'System', value: 'system' },
   { label: 'Light', value: 'light' },

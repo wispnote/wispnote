@@ -1,5 +1,6 @@
 import EnrichmentStatus from 'shared/enums/EnrichmentStatus';
 import NoteKind from 'shared/enums/NoteKind';
+import NoteSearchMode from 'shared/enums/NoteSearchMode';
 import SourceKind from 'shared/enums/SourceKind';
 
 export type TNoteSource = {
@@ -51,6 +52,7 @@ export type TNotesFilterParams = {
   noteGroupId?: string;
   kind?: NoteKind;
   search?: string;
+  searchMode?: NoteSearchMode;
 };
 
 export type TNoteDetailRequestParams = {

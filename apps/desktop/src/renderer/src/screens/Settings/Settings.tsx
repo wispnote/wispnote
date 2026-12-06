@@ -3,6 +3,7 @@ import SegmentedControl from 'components/core/SegmentedControl';
 import Text from 'components/core/Text';
 import PageHeader from 'components/PageHeader';
 
+import { useGetFeatureFlags } from 'api/members';
 import { useAppearance } from 'context/AppearanceProvider';
 import { palettes } from 'theme/palettes';
 
@@ -14,11 +15,13 @@ import {
 } from './Settings.constants';
 import { PaletteGrid, SettingsRow } from './Settings.styles';
 import PaletteCard from './views/PaletteCard';
+import SemanticSearchRow from './views/SemanticSearchRow';
 import SettingsSection from './views/SettingsSection';
 import ShortcutRow from './views/ShortcutRow';
 
 function Settings() {
   const { colorScheme, paletteId, setColorScheme, setPaletteId } = useAppearance();
+  const { data: featureFlags } = useGetFeatureFlags();
 
   return (
     <Box gap="xl">
@@ -30,6 +33,11 @@ function Settings() {
           ))}
         </Box>
       </SettingsSection>
+      {featureFlags?.semanticSearchAvailable && (
+        <SettingsSection title="Search">
+          <SemanticSearchRow />
+        </SettingsSection>
+      )}
       <SettingsSection title="Palette">
         <PaletteGrid>
           {palettes.map((palette) => (

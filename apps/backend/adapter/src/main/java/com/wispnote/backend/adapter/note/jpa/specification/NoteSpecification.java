@@ -8,11 +8,18 @@ import com.wispnote.backend.adapter.notegroup.jpa.entity.NoteGroupEntity;
 import com.wispnote.backend.adapter.notegroup.jpa.entity.NoteGroupEntity_;
 import com.wispnote.backend.adapter.notegroup.jpa.entity.NoteGroupNoteEntity;
 import com.wispnote.backend.adapter.notegroup.jpa.entity.NoteGroupNoteEntity_;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.jpa.domain.Specification;
 
+import java.util.Arrays;
 import java.util.UUID;
 
 public class NoteSpecification {
+
+    private static final int MAX_SEARCH_TERMS = 10;
 
     public static Specification<NoteEntity> belongsToMember(UUID memberId) {
         return (root, query, criteriaBuilder) -> criteriaBuilder.equal(
@@ -29,9 +36,26 @@ public class NoteSpecification {
                 criteriaBuilder, root.get(NoteEntity_.KIND), kind);
     }
 
-    public static Specification<NoteEntity> selectedTextLike(String search) {
-        return (root, query, criteriaBuilder) -> SpecificationUtil.like(
-                criteriaBuilder, root.get(NoteEntity_.SELECTED_TEXT), search);
+    public static Specification<NoteEntity> matchesSearch(String search) {
+        return (root, query, criteriaBuilder) -> {
+            if (StringUtils.isBlank(search)) {
+                return criteriaBuilder.conjunction();
+            }
+
+            var termPredicates = Arrays.stream(search.trim().split("\\s+"))
+                    .limit(MAX_SEARCH_TERMS)
+                    .map(term -> selectedTextOrUserNoteLike(root, criteriaBuilder, term))
+                    .toArray(Predicate[]::new);
+
+            return criteriaBuilder.and(termPredicates);
+        };
+    }
+
+    private static Predicate selectedTextOrUserNoteLike(
+            Root<NoteEntity> root, CriteriaBuilder criteriaBuilder, String term) {
+        return criteriaBuilder.or(
+                SpecificationUtil.likeIgnoringAccents(criteriaBuilder, root.get(NoteEntity_.SELECTED_TEXT), term),
+                SpecificationUtil.likeIgnoringAccents(criteriaBuilder, root.get(NoteEntity_.USER_NOTE), term));
     }
 
     public static Specification<NoteEntity> belongsToNoteGroup(UUID memberId, UUID noteGroupId) {

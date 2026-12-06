@@ -22,7 +22,7 @@ import static com.wispnote.backend.adapter.common.jpa.specification.CommonSpecif
 import static com.wispnote.backend.adapter.note.jpa.specification.NoteSpecification.belongsToMember;
 import static com.wispnote.backend.adapter.note.jpa.specification.NoteSpecification.belongsToNoteGroup;
 import static com.wispnote.backend.adapter.note.jpa.specification.NoteSpecification.kind;
-import static com.wispnote.backend.adapter.note.jpa.specification.NoteSpecification.selectedTextLike;
+import static com.wispnote.backend.adapter.note.jpa.specification.NoteSpecification.matchesSearch;
 import static com.wispnote.backend.adapter.note.jpa.specification.NoteSpecification.sourceId;
 import static net.logstash.logback.argument.StructuredArguments.kv;
 
@@ -69,7 +69,7 @@ public class NoteJpaAdapter implements NotePort {
         var specification = belongsToMember(memberId)
                 .and(sourceId(filter.sourceId()))
                 .and(kind(NoteKindConverter.jpa.fromEnum(filter.kind())))
-                .and(selectedTextLike(filter.search()))
+                .and(matchesSearch(filter.search()))
                 .and(belongsToNoteGroup(memberId, filter.noteGroupId()))
                 .and(isNotDeleted());
 

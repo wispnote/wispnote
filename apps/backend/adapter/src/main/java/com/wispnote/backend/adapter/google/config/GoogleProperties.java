@@ -6,6 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
+import java.util.List;
 
 @Getter
 @Setter
@@ -15,6 +16,7 @@ public class GoogleProperties {
     private String provider;
     private String clientId;
     private String clientSecret;
+    private List<String> idTokenAudiences = List.of();
     private String tokenUri;
     private String issuer;
     private String jwkSetUri;

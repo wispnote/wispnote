@@ -17,4 +17,10 @@ public class MockGoogleIdentityAdapter implements GoogleIdentityPort {
         log.info("Mock Google exchange, Google sign-in is not configured on this backend");
         throw new GoogleClientException("errors.googleLogin.failed");
     }
+
+    @Override
+    public GoogleIdentity verify(String idToken) {
+        log.info("Mock Google id token verification, Google sign-in is not configured on this backend");
+        throw new GoogleClientException("errors.googleLogin.failed");
+    }
 }

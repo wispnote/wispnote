@@ -45,11 +45,16 @@ public class GoogleRestClientConfiguration {
     @Bean
     JwtDecoder googleIdTokenDecoder() {
         var audienceValidator = new JwtClaimValidator<List<String>>(JwtClaimNames.AUD,
-                audience -> audience != null && audience.contains(googleProperties.getClientId()));
+                audience -> audience != null && audience.stream().anyMatch(this::isAcceptedAudience));
         var decoder = NimbusJwtDecoder.withJwkSetUri(googleProperties.getJwkSetUri()).build();
         decoder.setJwtValidator(new DelegatingOAuth2TokenValidator<Jwt>(
                 JwtValidators.createDefaultWithIssuer(googleProperties.getIssuer()),
                 audienceValidator));
         return decoder;
+    }
+
+    private boolean isAcceptedAudience(String audience) {
+        return audience.equals(googleProperties.getClientId())
+                || googleProperties.getIdTokenAudiences().contains(audience);
     }
 }

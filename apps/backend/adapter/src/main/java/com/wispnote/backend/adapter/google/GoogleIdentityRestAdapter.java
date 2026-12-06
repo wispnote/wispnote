@@ -36,8 +36,13 @@ public class GoogleIdentityRestAdapter implements GoogleIdentityPort {
 
         var response = googleTokenRestClient.exchange(form);
 
+        return verify(response.idToken());
+    }
+
+    @Override
+    public GoogleIdentity verify(String rawIdToken) {
         try {
-            var idToken = googleIdTokenDecoder.decode(response.idToken());
+            var idToken = googleIdTokenDecoder.decode(rawIdToken);
             var identity = new GoogleIdentity(idToken.getSubject(), idToken.getClaimAsString("email"),
                     Boolean.TRUE.equals(idToken.getClaimAsBoolean("email_verified")));
 

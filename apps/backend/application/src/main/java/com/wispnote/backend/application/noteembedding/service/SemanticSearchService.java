@@ -52,7 +52,7 @@ public class SemanticSearchService {
         }
 
         try {
-            var embedding = embeddingPort.embed(filter.search());
+            var embedding = embeddingPort.embedSearch(filter.search());
             log.info("Notes are searched by meaning {} {}", kv("memberId", memberId), kv("model", embedding.model()));
 
             return Optional.of(embedding);

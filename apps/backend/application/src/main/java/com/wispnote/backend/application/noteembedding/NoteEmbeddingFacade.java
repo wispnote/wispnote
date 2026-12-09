@@ -11,6 +11,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.nio.ByteBuffer;
+import java.nio.CharBuffer;
+import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -22,7 +26,7 @@ import static net.logstash.logback.argument.StructuredArguments.kv;
 @RequiredArgsConstructor
 public class NoteEmbeddingFacade {
 
-    private static final int MAX_TEXT_LENGTH = 8000;
+    private static final int MAX_TEXT_BYTES = 8000;
 
     private final NoteEmbeddingPort noteEmbeddingPort;
     private final EmbeddingPort embeddingPort;
@@ -65,7 +69,7 @@ public class NoteEmbeddingFacade {
             return;
         }
 
-        var embedding = embeddingPort.embed(text.substring(0, Math.min(text.length(), MAX_TEXT_LENGTH)));
+        var embedding = embeddingPort.embed(truncateToMaxBytes(text));
 
         if (current.isPresent()) {
             noteEmbeddingPort.update(new NoteEmbedding(current.get().id(), noteId, memberId, embedding.model(), embedding.vector()));
@@ -74,5 +78,14 @@ public class NoteEmbeddingFacade {
         }
 
         log.info("Note is embedded {} {}", kv("noteId", noteId), kv("model", embedding.model()));
+    }
+
+    private String truncateToMaxBytes(String text) {
+        var characters = CharBuffer.wrap(text);
+        StandardCharsets.UTF_8.newEncoder()
+                .onMalformedInput(CodingErrorAction.REPLACE)
+                .encode(characters, ByteBuffer.allocate(MAX_TEXT_BYTES), true);
+
+        return text.substring(0, characters.position());
     }
 }

@@ -33,4 +33,9 @@ public class MockEmbeddingAdapter implements EmbeddingPort {
 
         return new Embedding(MODEL, vector);
     }
+
+    @Override
+    public Embedding embedSearch(String text) {
+        return embed(text);
+    }
 }

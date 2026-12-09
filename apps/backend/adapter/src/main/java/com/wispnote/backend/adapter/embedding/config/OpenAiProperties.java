@@ -16,4 +16,5 @@ public class OpenAiProperties {
     private String embeddingModel = "text-embedding-3-small";
     private Duration timeout = Duration.ofSeconds(10);
     private int maxRetries = 2;
+    private Duration searchTimeout = Duration.ofSeconds(3);
 }

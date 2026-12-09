@@ -30,6 +30,19 @@ public class OpenAiEmbeddingAdapter implements EmbeddingPort {
 
     @Override
     public Embedding embed(String text) {
+        return embed(openAiClient, text);
+    }
+
+    @Override
+    public Embedding embedSearch(String text) {
+        var searchClient = openAiClient.withOptions(options -> options
+                .timeout(openAiProperties.getSearchTimeout())
+                .maxRetries(0));
+
+        return embed(searchClient, text);
+    }
+
+    private Embedding embed(OpenAIClient client, String text) {
         var model = model();
         var params = EmbeddingCreateParams.builder()
                 .model(model)
@@ -39,7 +52,7 @@ public class OpenAiEmbeddingAdapter implements EmbeddingPort {
         log.info("Embedding text with OpenAI. {}, {}", kv("model", model), kv("textLength", text.length()));
 
         try {
-            var response = openAiClient.embeddings().create(params);
+            var response = client.embeddings().create(params);
             var vector = response.data().getFirst().embedding();
 
             log.info("OpenAI call completed. {}, {}",

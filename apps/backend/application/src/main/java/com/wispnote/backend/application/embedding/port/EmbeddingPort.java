@@ -6,4 +6,6 @@ public interface EmbeddingPort {
     String model();
 
     Embedding embed(String text);
+
+    Embedding embedSearch(String text);
 }

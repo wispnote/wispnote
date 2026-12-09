@@ -8,7 +8,7 @@ import org.togglz.core.manager.FeatureManager;
 import org.togglz.core.manager.FeatureManagerBuilder;
 import org.togglz.core.repository.StateRepository;
 import org.togglz.core.repository.jdbc.JDBCStateRepository;
-import org.togglz.core.user.NoOpUserProvider;
+import org.togglz.core.user.thread.ThreadLocalUserProvider;
 
 import javax.sql.DataSource;
 
@@ -24,7 +24,7 @@ public class TogglzConfiguration {
         return new FeatureManagerBuilder()
                 .featureEnum(TogglzFeatureType.class)
                 .stateRepository(stateRepository())
-                .userProvider(new NoOpUserProvider())
+                .userProvider(new ThreadLocalUserProvider())
                 .build();
     }
 

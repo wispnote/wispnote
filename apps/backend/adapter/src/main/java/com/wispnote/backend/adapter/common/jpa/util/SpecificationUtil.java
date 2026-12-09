@@ -5,6 +5,7 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.Predicate;
 import org.apache.commons.lang3.StringUtils;
+import org.hibernate.query.criteria.HibernateCriteriaBuilder;
 import org.springframework.util.CollectionUtils;
 
 import java.util.Collection;
@@ -16,7 +17,17 @@ public class SpecificationUtil {
         if (StringUtils.isBlank(searchValue)) {
             return builder.conjunction();
         }
-        return builder.like(builder.lower(fieldName), "%" + searchValue.toLowerCase() + "%");
+        var escapedValue = searchValue.replaceAll("[\\\\%_]", "\\\\$0");
+        return builder.like(builder.lower(fieldName), "%" + escapedValue.toLowerCase() + "%", '\\');
+    }
+
+    public static Predicate likeIgnoringAccents(CriteriaBuilder builder, Expression<String> fieldName, String searchValue) {
+        var escapedValue = searchValue.replaceAll("[\\\\%_]", "\\\\$0");
+        var pattern = ((HibernateCriteriaBuilder) builder).value("%" + escapedValue + "%");
+        return builder.like(
+                builder.lower(builder.function("unaccent", String.class, fieldName)),
+                builder.lower(builder.function("unaccent", String.class, pattern)),
+                '\\');
     }
 
     public static <T> Predicate in(CriteriaBuilder builder, Expression<String> fieldName, Collection<T> values) {

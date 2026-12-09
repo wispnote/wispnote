@@ -74,5 +74,13 @@
             <groupId>org.togglz</groupId>
             <artifactId>togglz-core</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-vector</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.openai</groupId>
+            <artifactId>openai-java</artifactId>
+        </dependency>
     </dependencies>
 </project>

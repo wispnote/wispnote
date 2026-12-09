@@ -10,6 +10,7 @@ import com.wispnote.backend.application.note.model.Note;
 import com.wispnote.backend.application.note.model.NoteCapture;
 import com.wispnote.backend.application.note.model.NoteFilter;
 import com.wispnote.backend.application.note.port.NotePort;
+import com.wispnote.backend.application.noteembedding.service.SemanticSearchService;
 import com.wispnote.backend.application.source.port.SourcePort;
 import com.wispnote.backend.application.source.service.SourceKeyService;
 import lombok.RequiredArgsConstructor;
@@ -27,8 +28,11 @@ import static net.logstash.logback.argument.StructuredArguments.kv;
 @RequiredArgsConstructor
 public class NoteFacade {
 
+    private static final double SEMANTIC_MAX_DISTANCE = 0.7;
+
     private final SourcePort sourcePort;
     private final NotePort notePort;
+    private final SemanticSearchService semanticSearchService;
     private final ApplicationEventPublisher applicationEventPublisher;
 
     @Transactional
@@ -43,7 +47,14 @@ public class NoteFacade {
     }
 
     public Paginated<Note> list(UUID memberId, NoteFilter filter, PaginationInfo paginationInfo) {
-        return notePort.findAllByMemberId(memberId, filter, paginationInfo);
+        var embedding = semanticSearchService.embedSearch(memberId, filter);
+
+        if (embedding.isEmpty()) {
+            return notePort.findAllByMemberId(memberId, filter, paginationInfo);
+        }
+
+        return notePort.findAllByMemberIdAndSimilarity(
+                memberId, filter, embedding.get(), SEMANTIC_MAX_DISTANCE, paginationInfo);
     }
 
     public Note retrieve(UUID memberId, UUID noteId) {

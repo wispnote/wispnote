@@ -27,6 +27,10 @@ export const NOTE_TEXT_COLLAPSED_LINES = 3;
 export const NOTE_TIME_COLUMN_WIDTH = 88;
 export const NOTE_DETAIL_LABEL_WIDTH = 90;
 export const NOTES_SEARCH_WIDTH = 260;
+export const NOTES_SEARCH_PLACEHOLDER = 'Search highlights';
+export const NOTES_MEANING_SEARCH_PLACEHOLDER = 'Describe it, then press ↩';
+export const NOTES_MEANING_SEARCH_LABEL = 'By meaning';
+export const NOTES_MEANING_SEARCH_SWITCH_NAME = 'notes-meaning-search';
 
 export const NOTES_EMPTY_STATE: TNotesEmptyState = {
   title: 'Nothing here yet.',

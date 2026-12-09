@@ -11,7 +11,8 @@ import java.util.stream.Stream;
 @Getter
 @RequiredArgsConstructor
 public enum TogglzFeatureType implements Feature {
-    ADMIN_APPROVAL_REQUIRED(FeatureType.ADMIN_APPROVAL_REQUIRED);
+    ADMIN_APPROVAL_REQUIRED(FeatureType.ADMIN_APPROVAL_REQUIRED),
+    SEMANTIC_SEARCH(FeatureType.SEMANTIC_SEARCH);
 
     private final FeatureType featureType;
 

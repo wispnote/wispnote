@@ -2,6 +2,7 @@ package com.wispnote.backend.adapter.note.rest.request;
 
 import com.wispnote.backend.application.common.model.PaginationInfo;
 import com.wispnote.backend.application.note.enums.NoteKind;
+import com.wispnote.backend.application.note.enums.NoteSearchMode;
 import com.wispnote.backend.application.note.model.NoteFilter;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -35,6 +36,7 @@ public class NoteListRequest {
     private UUID noteGroupId;
     private NoteKind kind;
     private String search;
+    private NoteSearchMode searchMode;
 
     public PaginationInfo toPaginationInfo() {
         var sortField = sortBy != null && SORTABLE_FIELDS.contains(sortBy) ? sortBy : DEFAULT_SORT_FIELD;
@@ -43,6 +45,6 @@ public class NoteListRequest {
     }
 
     public NoteFilter toFilter() {
-        return new NoteFilter(sourceId, noteGroupId, kind, search);
+        return new NoteFilter(sourceId, noteGroupId, kind, search, searchMode);
     }
 }

@@ -32,6 +32,7 @@
         <lombok.version>1.18.46</lombok.version>
         <archunit-junit5.version>1.4.2</archunit-junit5.version>
         <togglz.version>4.6.4</togglz.version>
+        <openai-java.version>4.92.0</openai-java.version>
         <spring-cloud-gcp.version>8.3.1</spring-cloud-gcp.version>
     </properties>
 
@@ -72,6 +73,11 @@
                 <groupId>org.togglz</groupId>
                 <artifactId>togglz-core</artifactId>
                 <version>${togglz.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.openai</groupId>
+                <artifactId>openai-java</artifactId>
+                <version>${openai-java.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.tngtech.archunit</groupId>

@@ -8,11 +8,13 @@ import com.wispnote.backend.adapter.note.jpa.repository.NoteRepository;
 import com.wispnote.backend.adapter.common.util.PaginationUtil;
 import com.wispnote.backend.application.common.model.Paginated;
 import com.wispnote.backend.application.common.model.PaginationInfo;
+import com.wispnote.backend.application.embedding.model.Embedding;
 import com.wispnote.backend.application.note.model.Note;
 import com.wispnote.backend.application.note.model.NoteFilter;
 import com.wispnote.backend.application.note.port.NotePort;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
@@ -22,7 +24,8 @@ import static com.wispnote.backend.adapter.common.jpa.specification.CommonSpecif
 import static com.wispnote.backend.adapter.note.jpa.specification.NoteSpecification.belongsToMember;
 import static com.wispnote.backend.adapter.note.jpa.specification.NoteSpecification.belongsToNoteGroup;
 import static com.wispnote.backend.adapter.note.jpa.specification.NoteSpecification.kind;
-import static com.wispnote.backend.adapter.note.jpa.specification.NoteSpecification.selectedTextLike;
+import static com.wispnote.backend.adapter.note.jpa.specification.NoteSpecification.matchesSearch;
+import static com.wispnote.backend.adapter.note.jpa.specification.NoteSpecification.orderedBySimilarity;
 import static com.wispnote.backend.adapter.note.jpa.specification.NoteSpecification.sourceId;
 import static net.logstash.logback.argument.StructuredArguments.kv;
 
@@ -69,13 +72,30 @@ public class NoteJpaAdapter implements NotePort {
         var specification = belongsToMember(memberId)
                 .and(sourceId(filter.sourceId()))
                 .and(kind(NoteKindConverter.jpa.fromEnum(filter.kind())))
-                .and(selectedTextLike(filter.search()))
+                .and(matchesSearch(filter.search()))
                 .and(belongsToNoteGroup(memberId, filter.noteGroupId()))
                 .and(isNotDeleted());
 
         var page = noteRepository.findAll(
                 specification,
                 PaginationUtil.fromPaginationInfo(paginationInfo));
+
+        return PaginationUtil.fromPage(page.map(NoteEntity::toModel));
+    }
+
+    @Override
+    public Paginated<Note> findAllByMemberIdAndSimilarity(UUID memberId, NoteFilter filter, Embedding embedding,
+                                                          double maxDistance, PaginationInfo paginationInfo) {
+        var specification = belongsToMember(memberId)
+                .and(sourceId(filter.sourceId()))
+                .and(kind(NoteKindConverter.jpa.fromEnum(filter.kind())))
+                .and(belongsToNoteGroup(memberId, filter.noteGroupId()))
+                .and(isNotDeleted())
+                .and(orderedBySimilarity(embedding.model(), embedding.vector(), maxDistance));
+
+        var page = noteRepository.findAll(
+                specification,
+                PageRequest.of(paginationInfo.page(), paginationInfo.size()));
 
         return PaginationUtil.fromPage(page.map(NoteEntity::toModel));
     }

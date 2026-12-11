@@ -1,4 +1,4 @@
-.PHONY: dev up down logs restart test clean
+.PHONY: dev up down logs restart test clean desktop-release
 
 dev: up
 	cd apps/desktop && ([ -d node_modules ] || npm install) && npm run dev
@@ -21,3 +21,6 @@ test:
 
 clean:
 	docker compose down -v
+
+desktop-release:
+	apps/desktop/scripts/release.sh $(VERSION)

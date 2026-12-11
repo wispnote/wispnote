@@ -32,6 +32,9 @@ mac:
   extendInfo:
     LSUIElement: true
 
+dmg:
+  artifactName: WispNote-${arch}.${ext}
+
 electronFuses:
   runAsNode: false
   enableCookieEncryption: true

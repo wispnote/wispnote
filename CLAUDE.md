@@ -1,18 +1,19 @@
 # WispNote monorepo
 
-macOS app that saves a highlight together with where it came from. Three apps, one compose file.
+macOS app that saves a highlight together with where it came from. Four apps, one compose file.
 
 | Path | What | Stack |
 | --- | --- | --- |
 | `apps/desktop` | Capture UI and sync client | Electron, React, styled-components, antd, TanStack Query, TanStack Router |
 | `apps/backend` | REST API, source of truth, issues member and service tokens | Spring Boot 4, Java 21, Postgres 17, Flyway, Google Cloud Pub/Sub |
 | `apps/analyzer` | Consumes note and automation events, interprets automations with an LLM, acts through the backend internal API | Spring Boot 4, Java 21, Pub/Sub push |
+| `apps/mcp` | MCP server: lets Claude and ChatGPT read a member's notes through the backend `/v1` API | TypeScript, Express 5, MCP SDK v2, zod, vitest |
 
 Each app has its own `CLAUDE.md` or README with conventions. Read the app's file before editing it.
 
 ## Running
 
-`make up` starts Postgres, the Pub/Sub emulator, backend and analyzer in Docker. Backend and analyzer run from
+`make up` starts Postgres, the Pub/Sub emulator, backend, analyzer and the MCP server in Docker. Backend and analyzer run from
 the bind-mounted source with Maven, so after a Java change run `make restart` (or
 `docker compose restart backend|analyzer`), not a rebuild. `make dev` also starts the desktop app.
 `make test` runs Maven verify for both Java apps, including ArchUnit rules.
@@ -21,6 +22,7 @@ the bind-mounted source with Maven, so after a Java change run `make restart` (o
 | --- | --- |
 | Backend | http://localhost:8090 |
 | Analyzer | http://localhost:8096 |
+| MCP | http://localhost:8097/mcp |
 | Pub/Sub emulator | http://localhost:8085, project `wispnote-local` |
 | Postgres | localhost:5432, db / user / password `wispnote` |
 

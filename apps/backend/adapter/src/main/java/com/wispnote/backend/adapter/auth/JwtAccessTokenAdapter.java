@@ -17,7 +17,7 @@ import java.util.UUID;
 public class JwtAccessTokenAdapter implements AccessTokenPort {
 
     private static final Duration ACCESS_TOKEN_TTL = Duration.ofMinutes(15);
-    private static final Duration REFRESH_TOKEN_TTL = Duration.ofHours(24);
+    private static final Duration REFRESH_TOKEN_TTL = Duration.ofDays(30);
     private static final String TOKEN_TYPE = "Bearer";
     private static final String SCOPE = "USER";
     private static final String ISSUER = "wispnote";

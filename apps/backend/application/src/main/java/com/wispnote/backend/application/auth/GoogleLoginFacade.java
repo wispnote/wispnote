@@ -36,22 +36,24 @@ public class GoogleLoginFacade {
             throw new GoogleLoginFailedValidationException();
         }
 
-        return completeLogin(exchange(code, codeVerifier, redirectUri));
+        return completeLogin(exchange(code, codeVerifier, redirectUri), false);
     }
 
-    public AccessTokenResult loginWithIdToken(String idToken) {
-        log.info("Google id token login started");
+    public AccessTokenResult loginWithIdToken(String idToken, boolean signInOnly) {
+        log.info("Google id token login started {}", kv("signInOnly", signInOnly));
 
-        return completeLogin(verify(idToken));
+        return completeLogin(verify(idToken), signInOnly);
     }
 
-    private AccessTokenResult completeLogin(GoogleIdentity identity) {
+    private AccessTokenResult completeLogin(GoogleIdentity identity, boolean signInOnly) {
         if (!identity.emailVerified()) {
             log.info("Google login rejected, email not verified at Google {}", kv("email", identity.email()));
             throw new GoogleEmailNotVerifiedValidationException();
         }
 
-        var member = googleMemberService.resolve(identity);
+        var member = signInOnly
+                ? googleMemberService.resolveExisting(identity)
+                : googleMemberService.resolve(identity);
 
         memberAccessService.assertCanSignIn(member.id(), member.accessStatus());
 

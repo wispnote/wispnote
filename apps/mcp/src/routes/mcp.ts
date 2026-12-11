@@ -1,10 +1,12 @@
+import cors from 'cors';
 import express from 'express';
 
 import mcpHandler from '../controllers/mcp/mcp-handler.js';
-import { isAuth } from '../utils/authentication-helper.js';
+import { isAuth, loadMemberSession } from '../utils/authentication-helper.js';
 
 const mcpRouter = express.Router();
 
-mcpRouter.all('/', isAuth, mcpHandler);
+mcpRouter.use(cors({ exposedHeaders: ['WWW-Authenticate', 'Mcp-Session-Id'] }));
+mcpRouter.all('/', isAuth, loadMemberSession, mcpHandler);
 
 export default mcpRouter;

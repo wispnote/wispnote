@@ -26,11 +26,7 @@ export class BackendUnreachableError extends Error {
 }
 
 export class BackendHelper {
-  static async get<TResult>(
-    accessToken: string,
-    path: string,
-    query: TQuery = {}
-  ): Promise<TResult> {
+  static get<TResult>(accessToken: string, path: string, query: TQuery = {}): Promise<TResult> {
     const url = new URL(config.backendUrl + path);
 
     for (const [key, value] of Object.entries(query)) {
@@ -39,7 +35,21 @@ export class BackendHelper {
       }
     }
 
-    const response = await BackendHelper.send(url, accessToken);
+    return BackendHelper.send<TResult>(url, {
+      headers: { Authorization: `Bearer ${accessToken}`, Accept: 'application/json' },
+    });
+  }
+
+  static post<TResult>(path: string, body: unknown): Promise<TResult> {
+    return BackendHelper.send<TResult>(new URL(config.backendUrl + path), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+    });
+  }
+
+  private static async send<TResult>(url: URL, init: RequestInit): Promise<TResult> {
+    const response = await BackendHelper.fetch(url, init);
 
     if (!response.ok) {
       const body = await BackendHelper.readErrorBody(response);
@@ -55,12 +65,9 @@ export class BackendHelper {
     return body.result;
   }
 
-  private static async send(url: URL, accessToken: string): Promise<Response> {
+  private static async fetch(url: URL, init: RequestInit): Promise<Response> {
     try {
-      return await fetch(url, {
-        headers: { Authorization: `Bearer ${accessToken}`, Accept: 'application/json' },
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      });
+      return await fetch(url, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
     } catch (error) {
       throw new BackendUnreachableError(error);
     }

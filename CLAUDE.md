@@ -24,7 +24,15 @@ the bind-mounted source with Maven, so after a Java change run `make restart` (o
 | Analyzer | http://localhost:8096 |
 | MCP | http://localhost:8097/mcp |
 | Pub/Sub emulator | http://localhost:8085, project `wispnote-local` |
-| Postgres | localhost:5432, db / user / password `wispnote` |
+| Postgres | localhost:5432, db / user / password `wispnote`. The analyzer uses the database `wispnote_analyzer`, the MCP server `wispnote_mcp` |
+
+`apps/mcp` is its own OAuth server: Claude or ChatGPT registers at `/oauth/register`, the member
+signs in on its login page (through the backend's `/v1/login` or Google) and approves on its
+consent page, and the server keeps the member's backend tokens encrypted in its own database.
+Its code is laid out as `routes/` (wiring only), `controllers/<domain>/<verb>-<name>-handler.ts`,
+`clients/` (backend and database calls), `models/`, `utils/` and `tools/`, one file per MCP tool. It has no tests on purpose. The Postgres init
+scripts only run on a fresh volume, so on an existing one create the database once:
+`docker compose exec postgres psql -U wispnote -c "CREATE DATABASE wispnote_mcp OWNER wispnote"`.
 
 ## Docs and working notes
 

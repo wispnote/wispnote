@@ -1,5 +1,6 @@
 package com.wispnote.backend.application.auth;
 
+import com.wispnote.backend.application.auth.exception.GoogleAccountNotFoundValidationException;
 import com.wispnote.backend.application.auth.model.GoogleIdentity;
 import com.wispnote.backend.application.emailverification.service.EmailVerificationService;
 import com.wispnote.backend.application.member.MemberAccessService;
@@ -27,6 +28,27 @@ public class GoogleMemberService {
     public Member resolve(GoogleIdentity identity) {
         return memberPort.findByGoogleId(identity.subject())
                 .orElseGet(() -> linkOrCreate(identity));
+    }
+
+    @Transactional
+    public Member resolveExisting(GoogleIdentity identity) {
+        var linked = memberPort.findByGoogleId(identity.subject());
+
+        if (linked.isPresent()) {
+            return linked.get();
+        }
+
+        var existing = memberPort.findByEmail(identity.email());
+
+        if (existing.isEmpty() || !existing.get().isEmailVerified()) {
+            log.info("Google sign in rejected, no member for {}", kv("email", identity.email()));
+            throw new GoogleAccountNotFoundValidationException();
+        }
+
+        log.info("Linking Google account to member {}", kv("memberId", existing.get().id()));
+        memberPort.linkGoogle(existing.get().id(), identity.subject());
+
+        return existing.get();
     }
 
     private Member linkOrCreate(GoogleIdentity identity) {

@@ -93,8 +93,9 @@ services:
     environment:
       HOST: 0.0.0.0
       PORT: 8097
+      PUBLIC_URL: ${MCP_PUBLIC_URL:-http://localhost:8097}
       BACKEND_URL: http://backend:8090
-      DEV_MEMBER_ACCESS_TOKEN: ${DEV_MEMBER_ACCESS_TOKEN:-}
+      DATABASE_URL: postgres://wispnote:wispnote@postgres:5432/wispnote_mcp
     ports:
       - "127.0.0.1:8097:8097"
     depends_on:

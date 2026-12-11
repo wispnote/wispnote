@@ -6,8 +6,10 @@ export enum ToolScope {
   NOTES_WRITE = 'notes:write',
 }
 
+export const SUPPORTED_SCOPES: ToolScope[] = [ToolScope.NOTES_READ];
+
 export type TToolContext = {
-  clientId: string;
+  appId: string;
   scopes: ToolScope[];
   memberAccessToken: string;
 };

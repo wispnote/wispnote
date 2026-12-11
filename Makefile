@@ -10,14 +10,15 @@ down:
 	docker compose down
 
 logs:
-	docker compose logs -f backend analyzer
+	docker compose logs -f backend analyzer mcp
 
 restart:
-	docker compose restart backend analyzer
+	docker compose restart backend analyzer mcp
 
 test:
 	cd apps/backend && ./mvnw -q clean verify
 	cd apps/analyzer && ./mvnw -q clean verify
+	cd apps/mcp && ([ -x node_modules/.bin/tsc ] || npm ci) && npm run typecheck && npm run lint
 
 clean:
 	docker compose down -v

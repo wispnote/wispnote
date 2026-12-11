@@ -4,6 +4,7 @@
 .claude/
 .env
 .env.*
+!.env.example
 
 ### AI assistants ###
 .ai/docs/

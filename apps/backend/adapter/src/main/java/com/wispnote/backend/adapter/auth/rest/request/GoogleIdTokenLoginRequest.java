@@ -9,4 +9,6 @@ import lombok.Setter;
 public class GoogleIdTokenLoginRequest {
     @NotBlank(message = "{validations.googleLogin.idToken.blank}")
     private String idToken;
+
+    private Boolean signInOnly;
 }

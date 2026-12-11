@@ -42,7 +42,10 @@ public class AuthenticationController {
 
     @PostMapping("/login/google/id-token")
     public TokenResponse loginWithGoogleIdToken(@RequestBody @Valid GoogleIdTokenLoginRequest request) {
-        return TokenResponse.from(googleLoginFacade.loginWithIdToken(request.getIdToken()));
+        var signInOnly = Boolean.TRUE.equals(request.getSignInOnly());
+        var result = googleLoginFacade.loginWithIdToken(request.getIdToken(), signInOnly);
+
+        return TokenResponse.from(result);
     }
 
     @PostMapping("/refresh")

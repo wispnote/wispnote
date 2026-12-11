@@ -19,7 +19,7 @@ Maven modules, enforced by ArchUnit tests.
 
 - **Accounts.** Register, log in, refresh. Passwords are stored as bcrypt hashes.
 - **Stateless auth.** RSA-signed JWTs. A short-lived access token (15 min) travels as a
-  `Bearer` header on every request. A long-lived refresh token (24 h), signed with a separate
+  `Bearer` header on every request. A long-lived refresh token (30 days), signed with a separate
   key pair, is accepted only by the refresh endpoint and re-checks the member in the database.
 - **Notes.** A highlight with its selected text, the user's note, the surrounding paragraph,
   section, page number, and the raw capture the desktop app sent.

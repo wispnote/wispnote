@@ -12,6 +12,7 @@ import { registerShutdown } from './lifecycle';
 import { createQuickPaste } from './quickPaste';
 import { createSettingsStore } from './settings';
 import { createTray } from './tray';
+import { createUpdater } from './updater';
 import { CaptureHudWindow, MainWindow, QuickPasteWindow } from './windows';
 
 if (!app.requestSingleInstanceLock()) {
@@ -50,9 +51,12 @@ app.whenReady().then(() => {
     }
   }
 
+  const updater = createUpdater({ app, mainWindow });
+
   registerIpcHandlers({ actions, quickPaste, settings });
   createTray({
     engine,
+    updater,
     onShowPanel: showPanelFromMenu,
     onOpenMainWindow: () => mainWindow.show(),
   });

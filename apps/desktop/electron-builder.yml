@@ -20,7 +20,7 @@ extraResources:
 mac:
   category: public.app-category.productivity
   icon: build/icon.icns
-  identity: "-"
+  identity: "Serhat Merak (M88W5ZZ79M)"
   hardenedRuntime: true
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.plist
@@ -41,4 +41,7 @@ electronFuses:
   onlyLoadAppFromAsar: true
   grantFileProtocolExtraPrivileges: true
 
-publish: null
+publish:
+  provider: github
+  owner: wispnote
+  repo: wispnote

@@ -1,4 +1,4 @@
-import { app, BrowserWindow } from 'electron';
+import { app, autoUpdater, BrowserWindow, dialog } from 'electron';
 
 import {
   MAIN_WINDOW_HEIGHT,
@@ -38,6 +38,10 @@ export class MainWindow {
     });
 
     app.on('before-quit', () => {
+      this.isQuitting = true;
+    });
+
+    autoUpdater.on('before-quit-for-update', () => {
       this.isQuitting = true;
     });
 
@@ -83,5 +87,16 @@ export class MainWindow {
 
   isVisible(): boolean {
     return Boolean(this.window?.isVisible());
+  }
+
+  async showMessageBox(options: Electron.MessageBoxOptions): Promise<number | undefined> {
+    if (!this.window) {
+      return undefined;
+    }
+
+    await this.show();
+    const { response } = await dialog.showMessageBox(this.window, options);
+
+    return response;
   }
 }

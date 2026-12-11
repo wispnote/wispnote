@@ -24,13 +24,19 @@ function toToolTip(status: TEngineStatus, shortcutsOff: boolean, capturesOff: bo
   return `WispNote — engine ${status}`;
 }
 
-export function createTray({ engine, onShowPanel, onOpenMainWindow }: TCreateTrayParams): Tray {
+export function createTray({
+  engine,
+  updater,
+  onShowPanel,
+  onOpenMainWindow,
+}: TCreateTrayParams): Tray {
   const tray = new Tray(nativeImage.createFromPath(TRAY_ICON));
 
   function render(): void {
     const running = engine.status === 'running';
     const shortcutsOff = running && !engine.tap && !process.env.WISPNOTE_NO_TAP;
     const capturesOff = running && !engine.accessibility;
+    const updateStatus = updater.getStatus();
 
     tray.setToolTip(toToolTip(engine.status, shortcutsOff, capturesOff));
 
@@ -38,6 +44,16 @@ export function createTray({ engine, onShowPanel, onOpenMainWindow }: TCreateTra
       Menu.buildFromTemplate([
         { label: 'Open WispNote', click: onOpenMainWindow },
         { label: 'Show panel', click: onShowPanel },
+        {
+          label: `Update to ${updater.getVersion()}…`,
+          visible: updateStatus === 'available',
+          click: updater.update,
+        },
+        {
+          label: `Downloading ${updater.getVersion()}…`,
+          visible: updateStatus === 'downloading',
+          enabled: false,
+        },
         { type: 'separator' },
         {
           label: 'Shortcuts are off: allow WispNote in Input Monitoring…',
@@ -69,6 +85,7 @@ export function createTray({ engine, onShowPanel, onOpenMainWindow }: TCreateTra
   engine.on('ready', render);
   engine.on('tap', render);
   engine.on('accessibility', render);
+  updater.onChange(render);
 
   return tray;
 }

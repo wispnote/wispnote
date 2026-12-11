@@ -299,6 +299,7 @@ src/
 │   ├── ipc/          registerIpcHandlers
 │   ├── lifecycle/    registerShutdown
 │   ├── tray/         createTray
+│   ├── updater/      createUpdater (asks first, downloads on consent, restarts to install)
 │   └── helpers/      log · capture (snake_case → camelCase)
 ├── preload/       contextBridge only — no logic
 └── renderer/

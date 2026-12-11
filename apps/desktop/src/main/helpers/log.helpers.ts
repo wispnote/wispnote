@@ -30,6 +30,7 @@ export type TLogChannel =
   | 'api'
   | 'auth'
   | 'settings'
+  | 'update'
   | 'error'
   | 'beat';
 

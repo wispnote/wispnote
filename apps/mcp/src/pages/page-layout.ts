@@ -1,12 +1,3 @@
-export function escapeHtml(value: string): string {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-}
-
 const STYLES = `
   :root {
     --bg: #f7f6f3; --panel: #ffffff; --fg: #1a1a1a; --muted: #6b6b6b; --line: #e3e1dc;
@@ -67,14 +58,24 @@ const STYLES = `
   .details strong { color: var(--fg); font-weight: 500; }
 `;
 
-export function renderPage(title: string, body: string): string {
-  return `<!doctype html>
+export class PageLayout {
+  static escapeHtml(value: string): string {
+    return value
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  static render(title: string, body: string): string {
+    return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${escapeHtml(title)}</title>
+<title>${PageLayout.escapeHtml(title)}</title>
 <style>${STYLES}</style>
 </head>
 <body>
@@ -84,4 +85,5 @@ ${body}
 </main>
 </body>
 </html>`;
+  }
 }

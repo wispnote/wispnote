@@ -1,4 +1,4 @@
-import { escapeHtml, renderPage } from './page-layout.js';
+import { PageLayout } from './page-layout.js';
 
 type TLoginPage = {
   appName: string;
@@ -15,29 +15,31 @@ const GOOGLE_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden
 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
 </svg>`;
 
-export function renderLoginPage(page: TLoginPage): string {
-  const notice = page.errorMessage
-    ? `<div class="notice" role="alert">${escapeHtml(page.errorMessage)}</div>`
-    : '';
-  const google = page.isGoogleEnabled
-    ? `<a class="button google" href="/oauth/google">${GOOGLE_ICON}<span>Continue with Google</span></a>
+export class LoginPage {
+  static render(page: TLoginPage): string {
+    const notice = page.errorMessage
+      ? `<div class="notice" role="alert">${PageLayout.escapeHtml(page.errorMessage)}</div>`
+      : '';
+    const google = page.isGoogleEnabled
+      ? `<a class="button google" href="/oauth/google">${GOOGLE_ICON}<span>Continue with Google</span></a>
 <div class="divider">or</div>`
-    : '';
-  const submitClass = page.isGoogleEnabled ? 'button secondary' : 'button';
+      : '';
+    const submitClass = page.isGoogleEnabled ? 'button secondary' : 'button';
 
-  return renderPage(
-    'Sign in to WispNote',
-    `<h1>Sign in to connect ${escapeHtml(page.appName)}</h1>
+    return PageLayout.render(
+      'Sign in to WispNote',
+      `<h1>Sign in to connect ${PageLayout.escapeHtml(page.appName)}</h1>
 <p>Use the same account as in the WispNote app.</p>
 ${notice}
 ${google}
 <form method="post" action="/oauth/login">
-<input type="hidden" name="csrf_token" value="${escapeHtml(page.csrfToken)}">
+<input type="hidden" name="csrf_token" value="${PageLayout.escapeHtml(page.csrfToken)}">
 <label for="email">Email</label>
-<input id="email" name="email" type="email" autocomplete="username" required value="${escapeHtml(page.email ?? '')}">
+<input id="email" name="email" type="email" autocomplete="username" required value="${PageLayout.escapeHtml(page.email ?? '')}">
 <label for="password">Password</label>
 <input id="password" name="password" type="password" autocomplete="current-password" required>
 <button class="${submitClass}" type="submit">Sign in</button>
 </form>`
-  );
+    );
+  }
 }

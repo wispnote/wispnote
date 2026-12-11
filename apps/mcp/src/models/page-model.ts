@@ -6,3 +6,18 @@ export type TPage<TContent> = {
   isLastPage: boolean;
   content: TContent[];
 };
+
+export type TCursor = {
+  page: number;
+  size: number;
+};
+
+export type TPageLimits = {
+  defaultLimit: number;
+  maxLimit: number;
+};
+
+export type TPageParams = {
+  cursor?: string;
+  limit?: number;
+};

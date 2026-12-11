@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
 import { NoteGroupClient } from '../clients/note-group-client.js';
+import { NoteGroupFormatter } from '../formatters/note-group-formatter.js';
 import { ToolScope } from '../models/tool-model.js';
-import { formatNoteGroup } from '../utils/note-group-formatter.js';
-import { defineTool } from '../utils/tool-helper.js';
+import { ToolHelper } from '../utils/tool-helper.js';
 
 const listNoteGroupsSchema = z.object({
   query: z
@@ -14,7 +14,7 @@ const listNoteGroupsSchema = z.object({
     .describe('Only groups whose title or description contains this text'),
 });
 
-const listNoteGroupsTool = defineTool({
+const listNoteGroupsTool = ToolHelper.defineTool({
   name: 'list_note_groups',
   title: 'List note groups',
   description:
@@ -33,7 +33,10 @@ const listNoteGroupsTool = defineTool({
       return 'No note groups found.';
     }
 
-    return [`${noteGroups.length} note group(s).`, ...noteGroups.map(formatNoteGroup)].join('\n\n');
+    return [
+      `${noteGroups.length} note group(s).`,
+      ...noteGroups.map((noteGroup) => NoteGroupFormatter.format(noteGroup)),
+    ].join('\n\n');
   },
 });
 

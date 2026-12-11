@@ -1,17 +1,16 @@
 import type { Request, Response } from 'express';
 
-import { ConsentHelper } from '../../utils/oauth/consent-helper.js';
-import { AuthorizationRequestHelper } from '../../utils/oauth/authorization-request-helper.js';
-import { PageHelper } from '../../utils/oauth/page-helper.js';
+import { AuthorizationService } from '../../services/authorization-service.js';
+import { AuthorizationRequestHelper } from '../../utils/authorization-request-helper.js';
+import { PageHelper } from '../../utils/page-helper.js';
 
 const getConsentHandler = async (req: Request, res: Response): Promise<void> => {
-  const request = await AuthorizationRequestHelper.getPendingRequest(req);
+  const request = await AuthorizationService.getPendingRequest(
+    AuthorizationRequestHelper.getRequestId(req)
+  );
+  const page = await AuthorizationService.getConsentPage(request);
 
-  if (!request.memberId) {
-    throw PageHelper.expiredPage();
-  }
-
-  await ConsentHelper.sendConsentPage(res, request);
+  PageHelper.sendPage(res, page, 200, new URL(request.redirectUri).origin);
 };
 
 export default getConsentHandler;

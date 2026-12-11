@@ -3,6 +3,9 @@
   "type": "module",
   "version": "0.1.0",
   "main": "build/index.js",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",

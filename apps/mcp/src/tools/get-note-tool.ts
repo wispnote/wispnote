@@ -1,15 +1,15 @@
 import { z } from 'zod';
 
 import { NoteClient } from '../clients/note-client.js';
+import { NoteFormatter } from '../formatters/note-formatter.js';
 import { ToolScope } from '../models/tool-model.js';
-import { formatNote } from '../utils/note-formatter.js';
-import { defineTool } from '../utils/tool-helper.js';
+import { ToolHelper } from '../utils/tool-helper.js';
 
 const getNoteSchema = z.object({
   note_id: z.uuid().describe('The note id, as returned by search_notes'),
 });
 
-const getNoteTool = defineTool({
+const getNoteTool = ToolHelper.defineTool({
   name: 'get_note',
   title: 'Get note',
   description:
@@ -20,7 +20,7 @@ const getNoteTool = defineTool({
   async handler(params, context) {
     const note = await NoteClient.getNoteById(context.memberAccessToken, params.note_id);
 
-    return formatNote(note);
+    return NoteFormatter.format(note);
   },
 });
 

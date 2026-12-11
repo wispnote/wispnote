@@ -1,28 +1,22 @@
 import { z } from 'zod';
 
 import { SourceClient } from '../clients/source-client.js';
+import { SourceFormatter } from '../formatters/source-formatter.js';
 import { SourceKind } from '../models/source-model.js';
 import { ToolScope } from '../models/tool-model.js';
-import { decodeCursor, encodeCursor } from '../utils/cursor-helper.js';
-import { formatSource } from '../utils/source-formatter.js';
-import { defineTool } from '../utils/tool-helper.js';
+import { config } from '../utils/config.js';
+import { PaginationHelper } from '../utils/pagination-helper.js';
+import { ToolHelper } from '../utils/tool-helper.js';
 
-const DEFAULT_LIMIT = 25;
-const MAX_LIMIT = 50;
+const ITEM_NAME = 'sources';
 
 const listSourcesSchema = z.object({
   kind: z.enum(SourceKind).optional().describe('Only sources of this kind'),
-  limit: z
-    .number()
-    .int()
-    .min(1)
-    .max(MAX_LIMIT)
-    .optional()
-    .describe(`How many sources to return, ${DEFAULT_LIMIT} by default`),
-  cursor: z.string().optional().describe('The next_cursor of the previous call, for more sources'),
+  limit: PaginationHelper.getLimitSchema(config.tools.sources, ITEM_NAME),
+  cursor: PaginationHelper.getCursorSchema(ITEM_NAME),
 });
 
-const listSourcesTool = defineTool({
+const listSourcesTool = ToolHelper.defineTool({
   name: 'list_sources',
   title: 'List sources',
   description:
@@ -33,13 +27,10 @@ const listSourcesTool = defineTool({
   annotations: { readOnlyHint: true, openWorldHint: false },
   requiredScopes: [ToolScope.NOTES_READ],
   async handler(params, context) {
-    const position = params.cursor
-      ? decodeCursor(params.cursor)
-      : { page: 0, size: params.limit ?? DEFAULT_LIMIT };
+    const position = PaginationHelper.getPosition(params, config.tools.sources);
 
     const page = await SourceClient.getSources(context.memberAccessToken, {
-      page: position.page,
-      size: Math.min(position.size, MAX_LIMIT),
+      ...position,
       kind: params.kind,
     });
 
@@ -47,15 +38,13 @@ const listSourcesTool = defineTool({
       return 'No sources found.';
     }
 
-    const first = page.page * page.size + 1;
-    const last = page.page * page.size + page.content.length;
-    const summary = `Sources ${first} to ${last} of ${page.totalElements}.`;
-    const sources = page.content.map(formatSource);
-    const footer = page.isLastPage
-      ? 'No more sources.'
-      : `next_cursor: ${encodeCursor({ page: page.page + 1, size: page.size })}`;
+    const sources = page.content.map((source) => SourceFormatter.format(source));
 
-    return [summary, ...sources, footer].join('\n\n');
+    return [
+      PaginationHelper.getSummary(page, ITEM_NAME),
+      ...sources,
+      PaginationHelper.getFooter(page, ITEM_NAME),
+    ].join('\n\n');
   },
 });
 

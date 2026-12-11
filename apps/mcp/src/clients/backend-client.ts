@@ -1,6 +1,5 @@
-import { config } from './config.js';
-
-const REQUEST_TIMEOUT_MS = 10_000;
+import { BackendError, BackendUnreachableError } from '../models/error-model.js';
+import { config } from '../utils/config.js';
 
 type TBackendErrorBody = {
   errorCode?: string;
@@ -9,23 +8,7 @@ type TBackendErrorBody = {
 
 type TQuery = Record<string, string | number | undefined>;
 
-export class BackendError extends Error {
-  constructor(
-    public readonly statusCode: number,
-    public readonly errorMessage: string,
-    public readonly errorCode?: string
-  ) {
-    super(errorMessage);
-  }
-}
-
-export class BackendUnreachableError extends Error {
-  constructor(cause: unknown) {
-    super('The WispNote backend could not be reached.', { cause });
-  }
-}
-
-export class BackendHelper {
+export class BackendClient {
   static get<TResult>(accessToken: string, path: string, query: TQuery = {}): Promise<TResult> {
     const url = new URL(config.backendUrl + path);
 
@@ -35,13 +18,13 @@ export class BackendHelper {
       }
     }
 
-    return BackendHelper.send<TResult>(url, {
+    return BackendClient.send<TResult>(url, {
       headers: { Authorization: `Bearer ${accessToken}`, Accept: 'application/json' },
     });
   }
 
   static post<TResult>(path: string, body: unknown): Promise<TResult> {
-    return BackendHelper.send<TResult>(new URL(config.backendUrl + path), {
+    return BackendClient.send<TResult>(new URL(config.backendUrl + path), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(body),
@@ -49,10 +32,10 @@ export class BackendHelper {
   }
 
   private static async send<TResult>(url: URL, init: RequestInit): Promise<TResult> {
-    const response = await BackendHelper.fetch(url, init);
+    const response = await BackendClient.fetch(url, init);
 
     if (!response.ok) {
-      const body = await BackendHelper.readErrorBody(response);
+      const body = await BackendClient.readErrorBody(response);
       throw new BackendError(
         response.status,
         body.errorMessage ?? `Backend answered ${response.status}.`,
@@ -67,7 +50,7 @@ export class BackendHelper {
 
   private static async fetch(url: URL, init: RequestInit): Promise<Response> {
     try {
-      return await fetch(url, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+      return await fetch(url, { ...init, signal: AbortSignal.timeout(config.backendTimeoutMs) });
     } catch (error) {
       throw new BackendUnreachableError(error);
     }

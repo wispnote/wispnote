@@ -1,5 +1,5 @@
-import type { TOauthApp } from '../models/oauth-model.js';
-import database from '../utils/database.js';
+import type { TOauthApp, TOauthAppCreateParams } from '../models/oauth-model.js';
+import { DatabaseClient } from './database-client.js';
 
 const APP_COLUMNS = `
   id,
@@ -9,23 +9,15 @@ const APP_COLUMNS = `
 `;
 
 export class OauthAppClient {
-  static async createApp(
-    id: string,
-    name: string | undefined,
-    redirectUris: string[]
-  ): Promise<TOauthApp> {
-    const { rows } = await database.query<TOauthApp>(
-      `INSERT INTO oauth_app (id, name, redirect_uris)
-       VALUES ($1, $2, $3)
-       RETURNING ${APP_COLUMNS}`,
-      [id, name, redirectUris]
+  static async createApp(app: TOauthAppCreateParams): Promise<void> {
+    await DatabaseClient.query(
+      `INSERT INTO oauth_app (id, name, redirect_uris) VALUES ($1, $2, $3)`,
+      [app.id, app.name, app.redirectUris]
     );
-
-    return rows[0];
   }
 
   static async getAppById(id: string): Promise<TOauthApp | undefined> {
-    const { rows } = await database.query<TOauthApp>(
+    const rows = await DatabaseClient.query<TOauthApp>(
       `SELECT ${APP_COLUMNS} FROM oauth_app WHERE id = $1`,
       [id]
     );

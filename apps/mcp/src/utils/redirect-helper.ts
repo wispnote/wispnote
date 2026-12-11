@@ -1,5 +1,5 @@
-import type { TOauthRequest } from '../../models/oauth-model.js';
-import { config } from '../config.js';
+import type { TOauthRequest } from '../models/oauth-model.js';
+import { config } from './config.js';
 
 const LOOPBACK_HOSTNAMES = ['localhost', '127.0.0.1', '[::1]'];
 

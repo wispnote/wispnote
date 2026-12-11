@@ -1,15 +1,9 @@
+import { GoogleLoginError } from '../models/error-model.js';
 import { config } from '../utils/config.js';
 import { HashingHelper } from '../utils/hashing-helper.js';
 
 const AUTHORIZATION_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
-const REQUEST_TIMEOUT_MS = 10_000;
-
-export class GoogleLoginError extends Error {
-  constructor() {
-    super('Google sign-in could not be completed.');
-  }
-}
 
 export class GoogleClient {
   static getAuthorizationUrl(state: string, codeVerifier: string): string {
@@ -38,7 +32,7 @@ export class GoogleClient {
         client_secret: config.google.clientSecret,
         redirect_uri: config.google.redirectUri,
       }),
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      signal: AbortSignal.timeout(config.google.timeoutMs),
     }).catch(() => undefined);
 
     if (!response?.ok) {

@@ -1,3 +1,4 @@
+import type { TMemberTokens } from './member-model.js';
 import type { ToolScope } from './tool-model.js';
 
 export enum OauthTokenKind {
@@ -12,12 +13,18 @@ export type TOauthApp = {
   createdAt: Date;
 };
 
+export type TOauthAppCreateParams = {
+  id: string;
+  name?: string;
+  redirectUris: string[];
+};
+
 export type TOauthGrant = {
   id: string;
   memberId: string;
   appId: string;
   scopes: ToolScope[];
-  memberTokens: Buffer;
+  memberTokens: TMemberTokens;
 };
 
 export type TOauthRequest = {
@@ -31,7 +38,13 @@ export type TOauthRequest = {
   googleCodeVerifier?: string;
   memberId?: string;
   memberEmail?: string;
-  memberTokens?: Buffer;
+  memberTokens?: TMemberTokens;
+};
+
+export type TOauthRequestMember = {
+  memberId: string;
+  memberEmail: string;
+  memberTokens: TMemberTokens;
 };
 
 export type TOauthCode = {
@@ -42,11 +55,23 @@ export type TOauthCode = {
   expiresAt: Date;
 };
 
+export type TOauthCodeCreateParams = Omit<TOauthCode, 'expiresAt'> & {
+  codeHash: string;
+  ttlSeconds: number;
+};
+
 export type TOauthToken = {
   grantId: string;
   kind: OauthTokenKind;
   expiresAt: Date;
   revokedAt?: Date;
+};
+
+export type TOauthTokenCreateParams = {
+  tokenHash: string;
+  grantId: string;
+  kind: OauthTokenKind;
+  ttlSeconds: number;
 };
 
 export type TOauthAccess = {
@@ -55,6 +80,30 @@ export type TOauthAccess = {
   appId: string;
   scopes: ToolScope[];
   expiresAt: Date;
+};
+
+export type TAuthorizationParams = {
+  appId?: string;
+  redirectUri?: string;
+  responseType?: string;
+  codeChallenge?: string;
+  codeChallengeMethod?: string;
+  state?: string;
+  scope?: string;
+  resource?: string;
+};
+
+export type TAuthorizationCodeExchange = {
+  appId: string;
+  code: string;
+  codeVerifier: string;
+  redirectUri?: string;
+  resource?: string;
+};
+
+export type TRefreshTokenExchange = {
+  appId: string;
+  refreshToken: string;
 };
 
 export type TOauthTokenResponse = {

@@ -18,7 +18,7 @@ restart:
 test:
 	cd apps/backend && ./mvnw -q clean verify
 	cd apps/analyzer && ./mvnw -q clean verify
-	cd apps/mcp && ([ -d node_modules ] || npm ci) && npm run typecheck && npm run lint
+	cd apps/mcp && ([ -x node_modules/.bin/tsc ] || npm ci) && npm run typecheck && npm run lint
 
 clean:
 	docker compose down -v

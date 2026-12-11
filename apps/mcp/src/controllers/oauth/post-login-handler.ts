@@ -3,8 +3,15 @@ import { z } from 'zod';
 
 import { MemberClient } from '../../clients/member-client.js';
 import type { TMemberTokens } from '../../models/member-model.js';
-import { LoginHelper } from '../../utils/oauth/login-helper.js';
-import { AuthorizationRequestHelper } from '../../utils/oauth/authorization-request-helper.js';
+import { AuthorizationService } from '../../services/authorization-service.js';
+import { LoginService } from '../../services/login-service.js';
+import { AuthorizationRequestHelper } from '../../utils/authorization-request-helper.js';
+import { PageHelper } from '../../utils/page-helper.js';
+import { ValidationHelper } from '../../utils/validation-helper.js';
+
+const csrfSchema = z.object({
+  csrf_token: z.string(),
+});
 
 const postLoginSchema = z.object({
   email: z.string().trim().toLowerCase().min(1).max(320),
@@ -12,13 +19,18 @@ const postLoginSchema = z.object({
 });
 
 const postLoginHandler = async (req: Request, res: Response): Promise<void> => {
-  const request = await AuthorizationRequestHelper.getPendingRequest(req);
-  AuthorizationRequestHelper.assertCsrfToken(request, req.body?.csrf_token);
+  const request = await AuthorizationService.getPendingRequest(
+    AuthorizationRequestHelper.getRequestId(req)
+  );
+  const { csrf_token: csrfToken } = ValidationHelper.parsePage(csrfSchema, req.body);
+
+  AuthorizationRequestHelper.assertCsrfToken(request.id, csrfToken);
 
   const parsed = postLoginSchema.safeParse(req.body);
 
   if (!parsed.success) {
-    await LoginHelper.sendLoginPage(res, request, 'Enter your email and password.');
+    const page = await LoginService.getLoginPage(request, 'Enter your email and password.');
+    PageHelper.sendPage(res, page, 422);
     return;
   }
 
@@ -27,16 +39,17 @@ const postLoginHandler = async (req: Request, res: Response): Promise<void> => {
   try {
     tokens = await MemberClient.login(parsed.data.email, parsed.data.password);
   } catch (error) {
-    await LoginHelper.sendLoginPage(
-      res,
+    const page = await LoginService.getLoginPage(
       request,
-      LoginHelper.getErrorMessage(error),
+      LoginService.getErrorMessage(error),
       parsed.data.email
     );
+    PageHelper.sendPage(res, page, 422);
     return;
   }
 
-  await LoginHelper.completeLogin(res, request, tokens);
+  await LoginService.completeLogin(request, tokens);
+  res.redirect(303, '/oauth/consent');
 };
 
 export default postLoginHandler;

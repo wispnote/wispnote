@@ -1,35 +1,40 @@
-import type { NextFunction, Request, Response } from 'express';
+import { config } from './config.js';
 
-function timestamp(): string {
-  return `[${new Date().toISOString()}]`;
+enum Severity {
+  INFO = 'INFO',
+  WARNING = 'WARNING',
+  ERROR = 'ERROR',
 }
 
-export default class Logging {
+function describe(meta: unknown): unknown {
+  if (meta instanceof Error) {
+    return { name: meta.name, message: meta.message, stack: meta.stack };
+  }
+  return meta;
+}
+
+function write(severity: Severity, message: string, meta?: unknown): void {
+  const time = new Date().toISOString();
+
+  if (config.isProduction) {
+    process.stdout.write(`${JSON.stringify({ severity, time, message, meta: describe(meta) })}\n`);
+    return;
+  }
+
+  const print = severity === Severity.ERROR ? console.error : console.log;
+  print(`[${time}]`, severity, message, meta ?? '');
+}
+
+export class Logging {
   static info(message: string, meta?: unknown): void {
-    console.log(timestamp(), message, meta ?? '');
+    write(Severity.INFO, message, meta);
   }
 
   static warning(message: string, meta?: unknown): void {
-    console.warn(timestamp(), message, meta ?? '');
+    write(Severity.WARNING, message, meta);
   }
 
-  static error(message: string, error?: unknown): void {
-    console.error(timestamp(), message, error ?? '');
-  }
-
-  static requestLogger(req: Request, res: Response, next: NextFunction): void {
-    const startedAt = Date.now();
-    const path = req.path;
-    res.on('finish', () => {
-      const line = `${req.method} ${path} ${res.statusCode} ${Date.now() - startedAt}ms`;
-      if (res.statusCode >= 500) {
-        Logging.error(line);
-      } else if (res.statusCode >= 400) {
-        Logging.warning(line);
-      } else {
-        Logging.info(line);
-      }
-    });
-    next();
+  static error(message: string, meta?: unknown): void {
+    write(Severity.ERROR, message, meta);
   }
 }

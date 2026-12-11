@@ -2,12 +2,12 @@ import { toNodeHandler } from '@modelcontextprotocol/node';
 import { createMcpHandler } from '@modelcontextprotocol/server';
 import type { Request, Response } from 'express';
 
-import { getToolContext } from '../../utils/authentication-helper.js';
-import Logging from '../../utils/logging.js';
-import { McpHelper } from '../../utils/mcp-helper.js';
+import { McpService } from '../../services/mcp-service.js';
+import { tools } from '../../tools/index.js';
+import { Logging } from '../../utils/logging.js';
 
 const handleMcpRequest = toNodeHandler(
-  createMcpHandler(({ authInfo }) => McpHelper.buildServer(getToolContext(authInfo)), {
+  createMcpHandler(({ authInfo }) => McpService.buildServer(tools, authInfo), {
     onerror: (error) => Logging.error('MCP request failed', error.message),
   })
 );

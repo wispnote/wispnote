@@ -29,8 +29,7 @@ the bind-mounted source with Maven, so after a Java change run `make restart` (o
 `apps/mcp` is its own OAuth server: Claude or ChatGPT registers at `/oauth/register`, the member
 signs in on its login page (through the backend's `/v1/login` or Google) and approves on its
 consent page, and the server keeps the member's backend tokens encrypted in its own database.
-Its code is laid out as `routes/` (wiring only), `controllers/<domain>/<verb>-<name>-handler.ts`,
-`clients/` (backend and database calls), `models/`, `utils/` and `tools/`, one file per MCP tool. It has no tests on purpose. The Postgres init
+Its layout and conventions are in `apps/mcp/CLAUDE.md`. It has no tests on purpose. The Postgres init
 scripts only run on a fresh volume, so on an existing one create the database once:
 `docker compose exec postgres psql -U wispnote -c "CREATE DATABASE wispnote_mcp OWNER wispnote"`.
 

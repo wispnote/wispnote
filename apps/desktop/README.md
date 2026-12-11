@@ -2,7 +2,7 @@
 
 A macOS menu-bar app that saves a highlight **and where it came from** with one keypress.
 
-Select text in any app, tap `Fn`, and WispNote captures the selection together with its
+Select text in any app, hold `⌃` and tap `⇧`, and WispNote captures the selection together with its
 source: the URL, the file path, the PDF page and chapter, the surrounding paragraph. You
 never switch apps, and the note lands in your library with enough context to find it again.
 
@@ -23,10 +23,13 @@ WispNote is split into three repositories:
 
 ## Features
 
-- **One-key capture.** Tap `Fn` to open the capture panel over whatever you are reading.
-- **Quick highlight.** Double-tap `Fn` to save the selection silently and get a small toast.
-- **Quick note.** `Fn+1` opens the panel straight into the note field.
-- **PDF sync.** `Fn+2` imports a PDF's own annotations as notes, with page and section.
+- **One-gesture capture.** Hold `⌃` and tap `⇧` to open the capture card over whatever you
+  are reading, with the note field ready to type.
+- **Quick highlight.** Hold `⌃` and tap `⇧` twice to save the selection silently and get a
+  small toast.
+- **Quick paste.** The same gesture in a text field, with nothing selected, opens your notes
+  to paste one in.
+- **PDF sync.** Imports a PDF's own annotations as notes, with page and section.
 - **Source context.** Every note keeps its URL or file path, PDF page and chapter, and the
   paragraph around the selection.
 - **Notes window.** Browse notes and sources, open a note's detail, manage automations, and
@@ -34,15 +37,12 @@ WispNote is split into three repositories:
 - **Stays out of the way.** Floats over full-screen apps and never steals focus from the app
   you are reading in.
 
-Default shortcuts (configurable):
+Default shortcuts:
 
 | Gesture | Action |
 | --- | --- |
-| `Fn` | Show the capture panel |
-| `Fn` `Fn` (double tap) | Quick highlight |
-| `Fn+1` | Quick note |
-| `Fn+2` | Sync PDF annotations |
-| `Fn+3` | Open the notes window |
+| Hold `⌃`, tap `⇧` | Quick note: open the capture card. In a text field with nothing selected, quick paste |
+| Hold `⌃`, tap `⇧` twice | Quick highlight |
 
 ## How it works
 
@@ -51,7 +51,7 @@ WispNote services.
 
 ```
 ┌─ Swift engine ─────┐   stdio    ┌─ Electron main ─────────┐   HTTPS   ┌─ wispnote-backend ──┐
-│  Fn event tap      │ ─────────► │  supervises the engine  │ ────────► │  REST API           │
+│  key event tap     │ ─────────► │  supervises the engine  │ ────────► │  REST API           │
 │  Accessibility API │            │  API client + tokens    │           │  Postgres           │
 │  PDFKit            │ ◄───────── │  IPC to the windows     │ ◄──────── │  publishes events   │
 └────────────────────┘            └───────────┬─────────────┘           └──────────┬──────────┘
@@ -63,7 +63,7 @@ WispNote services.
                                                                         └─────────────────────┘
 ```
 
-- **The Swift engine** (`engine/`) does only what macOS exposes to native code: the `Fn`
+- **The Swift engine** (`engine/`) does only what macOS exposes to native code: the
   key event tap, reading another app's selection through the Accessibility API, and PDF
   extraction with PDFKit. It is stateless: no disk, no network.
 - **Electron** (`src/`) owns every window, talks to the backend, and supervises the engine.
@@ -98,12 +98,12 @@ npm run dev
 ```
 
 `npm run dev` builds the Swift engine, starts Electron with hot reload **and** spawns the
-engine itself. Do not run `wispnote-engine serve` alongside it, or two `Fn` event taps will fight over
+engine itself. Do not run `wispnote-engine serve` alongside it, or two key event taps will fight over
 the same key. `Ctrl+C` quits both processes.
 
 ### Accessibility permission
 
-Without it, captures come back empty and the `Fn` tap cannot start. In development the
+Without it, captures come back empty and the key tap cannot start. In development the
 permission belongs to the Electron binary, not to the repo:
 
 **System Settings → Privacy & Security → Accessibility** → add
@@ -130,7 +130,7 @@ are read from the shell only.
 | --- | --- | --- |
 | `WISPNOTE_API_URL` | Backend base URL | `http://localhost:8090` |
 | `WISPNOTE_GOOGLE_CLIENT_ID` | OAuth client id for "Continue with Google"; empty disables the button | empty |
-| `WISPNOTE_NO_TAP=1` | Skip the `Fn` event tap (no Accessibility permission needed) | off |
+| `WISPNOTE_NO_TAP=1` | Skip the key event tap (no Accessibility permission needed) | off |
 | `WISPNOTE_VERBOSE=1` | Log engine heartbeats | off |
 
 ## Scripts

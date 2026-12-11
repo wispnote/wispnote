@@ -1,0 +1,83 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - apps/backend/**
+      - apps/analyzer/**
+      - apps/mcp/**
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write
+
+env:
+  REGISTRY: europe-west1-docker.pkg.dev
+  REPOSITORY: europe-west1-docker.pkg.dev/wispnote/wispnote
+
+jobs:
+  release:
+    name: Release ${{ matrix.service }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [backend, analyzer, mcp]
+    env:
+      SERVICE: ${{ matrix.service }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Decide next version
+        id: version
+        run: |
+          if [ ! -d "apps/$SERVICE" ]; then
+            echo "apps/$SERVICE does not exist, nothing to release" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          LATEST=$(git tag -l "$SERVICE-v*" --sort=-v:refname | head -n 1)
+          if [ -n "$LATEST" ] && git diff --quiet "$LATEST" HEAD -- "apps/$SERVICE"; then
+            echo "$SERVICE has no changes since $LATEST" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          CURRENT=${LATEST#"$SERVICE-v"}
+          CURRENT=${CURRENT:-0.1.0}
+          NEXT="${CURRENT%.*}.$(( ${CURRENT##*.} + 1 ))"
+          echo "next=$NEXT" >> "$GITHUB_OUTPUT"
+
+      - uses: google-github-actions/auth@v2
+        if: steps.version.outputs.next
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+        if: steps.version.outputs.next
+
+      - name: Build and push image
+        if: steps.version.outputs.next
+        env:
+          VERSION: ${{ steps.version.outputs.next }}
+        run: |
+          IMAGE="$REPOSITORY/$SERVICE:$VERSION"
+          gcloud auth configure-docker "$REGISTRY" --quiet
+          docker build --platform linux/amd64 -t "$IMAGE" "apps/$SERVICE"
+          docker push "$IMAGE"
+
+      - name: Push tag
+        if: steps.version.outputs.next
+        env:
+          VERSION: ${{ steps.version.outputs.next }}
+        run: |
+          git tag "$SERVICE-v$VERSION"
+          git push origin "$SERVICE-v$VERSION"
+          echo "Released $SERVICE $VERSION" >> "$GITHUB_STEP_SUMMARY"

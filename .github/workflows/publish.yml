@@ -1,0 +1,76 @@
+name: Publish
+
+run-name: Publish ${{ inputs.service }} ${{ inputs.version || 'latest' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      service:
+        description: Service to publish
+        type: choice
+        required: true
+        options:
+          - backend
+          - analyzer
+          - mcp
+          - all
+      version:
+        description: Version, for example 0.1.2. Leave empty for the latest
+        required: false
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  REGION: europe-west1
+  REPOSITORY: europe-west1-docker.pkg.dev/wispnote/wispnote
+
+jobs:
+  publish:
+    name: Publish ${{ matrix.service }}
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 1
+      matrix:
+        service: ${{ fromJSON(inputs.service == 'all' && '["backend","analyzer","mcp"]' || format('["{0}"]', inputs.service)) }}
+    env:
+      SERVICE: ${{ matrix.service }}
+      SELECTED: ${{ inputs.service }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version
+        run: |
+          if [ -n "$VERSION" ] && [ "$SELECTED" = "all" ]; then
+            echo "Leave the version empty when publishing all services" >&2
+            exit 1
+          fi
+          VERSION=${VERSION#v}
+          if [ -z "$VERSION" ]; then
+            LATEST=$(git tag -l "$SERVICE-v*" --sort=-v:refname | head -n 1)
+            VERSION=${LATEST#"$SERVICE-v"}
+          fi
+          if [ -z "$(git tag -l "$SERVICE-v$VERSION")" ]; then
+            echo "No tag $SERVICE-v$VERSION" >&2
+            exit 1
+          fi
+          echo "IMAGE=$REPOSITORY/$SERVICE:$VERSION" >> "$GITHUB_ENV"
+          echo "Publishing $SERVICE $VERSION" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Deploy to Cloud Run
+        run: gcloud run deploy "$SERVICE" --image="$IMAGE" --region="$REGION" --project=wispnote --quiet

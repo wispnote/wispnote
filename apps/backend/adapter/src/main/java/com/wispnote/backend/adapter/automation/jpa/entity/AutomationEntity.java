@@ -1,5 +1,6 @@
 package com.wispnote.backend.adapter.automation.jpa.entity;
 
+import com.wispnote.backend.adapter.automation.converter.AutomationActionTypeConverter;
 import com.wispnote.backend.adapter.common.jpa.entity.BaseEntity;
 import com.wispnote.backend.application.automation.model.Automation;
 import jakarta.persistence.Column;
@@ -19,13 +20,29 @@ public class AutomationEntity extends BaseEntity {
     @Column(nullable = false)
     private UUID memberId;
 
-    @Column(nullable = false)
     private String ruleText;
 
     @Column(nullable = false)
     private Boolean enabled = true;
 
+    private String actionType;
+
+    private String condition;
+
+    private UUID requiredGroupId;
+
+    private String requiredGroupTitle;
+
     public Automation toModel() {
-        return new Automation(getId(), memberId, ruleText, enabled, getCreatedAt(), getUpdatedAt());
+        return new Automation(getId(),
+                memberId,
+                ruleText,
+                enabled,
+                AutomationActionTypeConverter.jpa.toEnum(actionType),
+                condition,
+                requiredGroupId,
+                requiredGroupTitle,
+                getCreatedAt(),
+                getUpdatedAt());
     }
 }

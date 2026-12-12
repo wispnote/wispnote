@@ -12,8 +12,8 @@ import {
 
 import {
   applyToggleToAutomations,
-  isCheckRunUnfinished,
   isRecheckFresh,
+  isRuleCheckUnfinished,
 } from './Automations.helpers';
 import {
   TAutomationListSnapshot,
@@ -71,7 +71,7 @@ export function useRuleCheckTracker(automations: TAutomation[]) {
       const seenAt = Date.now();
       const next = Object.fromEntries(
         automations
-          .filter((automation) => isCheckRunUnfinished(automation.checkRun))
+          .filter(isRuleCheckUnfinished)
           .map((automation) => [automation.id, current[automation.id] ?? seenAt])
       );
       const unchanged =

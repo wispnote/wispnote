@@ -2,7 +2,7 @@ package com.wispnote.analyzer.adapter.actiondetection.openai;
 
 import com.fasterxml.jackson.annotation.JsonClassDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
-import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationActionType;
+import com.wispnote.analyzer.application.automation.enums.AutomationActionType;
 import com.wispnote.analyzer.application.automationcheckrun.model.AutomationActionDetectionResult;
 
 @JsonClassDescription("Result of reading an automation rule written by a member and deciding which action it asks for.")

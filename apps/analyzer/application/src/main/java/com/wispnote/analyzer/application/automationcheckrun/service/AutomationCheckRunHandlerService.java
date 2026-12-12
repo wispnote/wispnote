@@ -19,10 +19,10 @@ public class AutomationCheckRunHandlerService {
     private final AutomationCheckRunStageExecutorFactory stageExecutorFactory;
     private final AutomationCheckRunPersistencePort automationCheckRunPersistencePort;
 
-    public void handle(AutomationCheckRun checkRun, Automation automation) {
+    public AutomationCheckRun handle(AutomationCheckRun checkRun, Automation automation) {
         if (checkRun.isCompleted()) {
             log.info("Automation check run already completed {}", kv("automationCheckRunId", checkRun.id()));
-            return;
+            return checkRun;
         }
 
         var currentCheckRun = checkRun;
@@ -57,5 +57,6 @@ public class AutomationCheckRunHandlerService {
                 kv("automationCheckRunId", currentCheckRun.id()),
                 kv("status", currentCheckRun.status()),
                 kv("outcome", currentCheckRun.outcome().orElse(null)));
+        return currentCheckRun;
     }
 }

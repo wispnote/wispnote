@@ -42,13 +42,22 @@ public class AutomationCheckRunTriggerService {
 
         if (!checkRun.isIdentical(automationFingerprint)) {
             checkRun = automationCheckRunPersistencePort.update(checkRun.updateFingerprint(automationFingerprint));
-        } else if (checkRun.isCompleted()) {
-            log.info("Automation fingerprints are the same and check run is completed, skipping {}",
-                    kv("automationCheckRunId", checkRun.id()));
+        }
+
+        var completedCheckRun = automationCheckRunHandlerService.handle(checkRun, automation);
+        var resolvedAutomation = completedCheckRun.resolveAction(automation);
+
+        if (resolvedAutomation.hasSameAction(automation)) {
+            log.info("Automation action is already up to date, skipping {}",
+                    kv("automationCheckRunId", completedCheckRun.id()));
             return;
         }
 
-        automationCheckRunHandlerService.handle(checkRun, automation);
+        log.info("Updating automation action {} {} {}",
+                kv("automationCheckRunId", completedCheckRun.id()),
+                kv("automationId", resolvedAutomation.id()),
+                kv("actionType", resolvedAutomation.actionType()));
+        automationPort.updateAction(resolvedAutomation);
     }
 
     private AutomationCheckRun createCheckRun(Automation automation) {

@@ -27,6 +27,8 @@ export type TRuleCheck = {
   previous?: TRuleCheck;
 };
 
+export type TRuleTarget = Pick<TAutomation, 'requiredGroupId' | 'requiredGroupTitle'>;
+
 export type TRuleRecheck = {
   requestedAt: number;
   previous?: TAutomationCheckRun;

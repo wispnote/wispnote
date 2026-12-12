@@ -11,6 +11,7 @@ import PageHeader from 'components/PageHeader';
 import { useDeleteNoteGroup, useGetNoteGroupDetail } from 'api/noteGroups';
 
 import { formatNoteGroupMeta } from '../NoteGroups.helpers';
+import NoteGroupRule from './NoteGroupRule';
 
 const routeApi = getRouteApi('/main-layout/groups/$noteGroupId');
 
@@ -82,6 +83,7 @@ function NoteGroupDetail() {
       <Text variant="bodySub" color="textSecondary">
         {formatNoteGroupMeta(group.noteCount)}
       </Text>
+      <NoteGroupRule noteGroupId={noteGroupId} />
       <NotesFeed noteGroup={group} />
     </Box>
   );

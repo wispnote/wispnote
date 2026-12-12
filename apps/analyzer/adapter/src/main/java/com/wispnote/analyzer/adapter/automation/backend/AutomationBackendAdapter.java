@@ -1,5 +1,6 @@
 package com.wispnote.analyzer.adapter.automation.backend;
 
+import com.wispnote.analyzer.adapter.backend.request.AutomationActionUpdateRequest;
 import com.wispnote.analyzer.adapter.backend.response.AutomationResponse;
 import java.util.List;
 import com.wispnote.analyzer.adapter.backend.BackendRestClient;
@@ -28,5 +29,12 @@ public class AutomationBackendAdapter implements AutomationPort {
         return backendRestClient.listAutomations(memberId, true).result().stream()
                 .map(AutomationResponse::toModel)
                 .toList();
+    }
+
+    @Override
+    public void updateAction(Automation automation) {
+        backendRestClient.updateAutomationAction(automation.memberId(),
+                automation.id(),
+                AutomationActionUpdateRequest.from(automation));
     }
 }

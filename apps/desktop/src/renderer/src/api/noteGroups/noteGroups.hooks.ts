@@ -9,6 +9,7 @@ import {
   TNoteGroupsFilterParams,
 } from 'shared/types/noteGroup.types';
 
+import { automationsQueryKeys } from 'api/automations';
 import { notesQueryKeys } from 'api/notes';
 import { TMutationHookParams, TQueryHookParams } from 'types/common';
 
@@ -100,6 +101,7 @@ export function useDeleteNoteGroup({
     mutationFn: requestDeleteNoteGroup,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: noteGroupsQueryKeys.all });
+      queryClient.invalidateQueries({ queryKey: automationsQueryKeys.all });
       queryClient.invalidateQueries({ queryKey: notesQueryKeys.all });
       onSuccess?.();
     },

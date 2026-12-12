@@ -1,6 +1,6 @@
 package com.wispnote.analyzer.adapter.actiondetection.mock;
 
-import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationActionType;
+import com.wispnote.analyzer.application.automation.enums.AutomationActionType;
 import com.wispnote.analyzer.application.automationcheckrun.model.AutomationActionDetectionRequest;
 import com.wispnote.analyzer.application.automationcheckrun.model.AutomationActionDetectionResult;
 import com.wispnote.analyzer.application.automationcheckrun.port.AutomationActionDetectionPort;

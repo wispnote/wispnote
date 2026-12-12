@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.Set;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -31,6 +32,8 @@ public class AutomationListRequest {
 
     private Boolean enabled;
 
+    private UUID requiredGroupId;
+
     public PaginationInfo toPaginationInfo() {
         var sortField = sortBy != null && SORTABLE_FIELDS.contains(sortBy) ? sortBy : DEFAULT_SORT_FIELD;
 
@@ -38,6 +41,6 @@ public class AutomationListRequest {
     }
 
     public AutomationFilter toFilter() {
-        return new AutomationFilter(enabled);
+        return new AutomationFilter(enabled, requiredGroupId);
     }
 }

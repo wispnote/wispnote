@@ -18,4 +18,9 @@ public class AutomationSpecification {
         return (root, query, criteriaBuilder) -> SpecificationUtil.equal(
                 criteriaBuilder, root.get(AutomationEntity_.ENABLED), enabled);
     }
+
+    public static Specification<AutomationEntity> requiresGroup(UUID requiredGroupId) {
+        return (root, query, criteriaBuilder) -> SpecificationUtil.uuidEqual(
+                criteriaBuilder, root.get(AutomationEntity_.REQUIRED_GROUP_ID), requiredGroupId);
+    }
 }

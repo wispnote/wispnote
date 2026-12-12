@@ -1,6 +1,6 @@
 package com.wispnote.analyzer.adapter.automationcheckrun.internalrest.response;
 
-import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationActionType;
+import com.wispnote.analyzer.application.automation.enums.AutomationActionType;
 import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationCheckRunItemOutcome;
 import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationCheckRunStage;
 import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationCheckRunStatus;

@@ -1,7 +1,7 @@
 package com.wispnote.analyzer.application.automationcheckrun.model;
 
 import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationActionDetectionVerdict;
-import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationActionType;
+import com.wispnote.analyzer.application.automation.enums.AutomationActionType;
 import org.apache.commons.lang3.StringUtils;
 
 public record AutomationActionDetectionResult(AutomationActionDetectionVerdict verdict,

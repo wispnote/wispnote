@@ -1,6 +1,6 @@
 package com.wispnote.analyzer.application.automationcheckrun.model;
 
-import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationActionType;
+import com.wispnote.analyzer.application.automation.enums.AutomationActionType;
 import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationCheckRunItemOutcome;
 import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationCheckRunItemStatus;
 import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationCheckRunStage;

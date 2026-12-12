@@ -1,12 +1,7 @@
 package com.wispnote.analyzer.application.noteautomationrun.model;
 
 import com.wispnote.analyzer.application.automation.model.Automation;
-import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationActionType;
-import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationCheckRunItemOutcome;
-import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationCheckRunStage;
-import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationCheckRunStatus;
-import com.wispnote.analyzer.application.automationcheckrun.model.AutomationCheckRun;
-import com.wispnote.analyzer.application.automationcheckrun.model.AutomationFingerprint;
+import com.wispnote.analyzer.application.automation.enums.AutomationActionType;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -17,24 +12,16 @@ public record RunnableAutomation(UUID automationId,
                                  UUID requiredGroupId,
                                  String requiredGroupTitle) {
 
-    public static Optional<RunnableAutomation> of(Automation automation, AutomationCheckRun automationCheckRun) {
-        if (!Boolean.TRUE.equals(automation.enabled())) {
+    public static Optional<RunnableAutomation> of(Automation automation) {
+        if (!automation.isRunnable()) {
             return Optional.empty();
         }
-        if (!automationCheckRun.isIdentical(AutomationFingerprint.of(automation))) {
-            return Optional.empty();
-        }
-        if (automationCheckRun.status() != AutomationCheckRunStatus.FINISHED) {
-            return Optional.empty();
-        }
-        return automationCheckRun.outcome()
-                .filter(outcome -> outcome == AutomationCheckRunItemOutcome.PASSED)
-                .flatMap(outcome -> automationCheckRun.findLiveItem(AutomationCheckRunStage.ACTION_ENRICHMENT))
-                .map(enrichment -> new RunnableAutomation(
-                        automation.id(),
-                        automationCheckRun.getDecidedActionType().orElseThrow(),
-                        enrichment.condition(),
-                        enrichment.requiredGroupId(),
-                        enrichment.requiredGroupTitle()));
+
+        return Optional.of(new RunnableAutomation(
+                automation.id(),
+                automation.actionType(),
+                automation.condition(),
+                automation.requiredGroupId(),
+                automation.requiredGroupTitle()));
     }
 }

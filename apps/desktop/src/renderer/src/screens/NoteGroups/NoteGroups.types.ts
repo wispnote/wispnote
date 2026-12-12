@@ -1,8 +1,23 @@
+import { TAutomation } from 'shared/types/automation.types';
 import { TNoteGroup } from 'shared/types/noteGroup.types';
 
 export type TNoteGroupFormValues = {
   title: string;
   description?: string;
+  condition?: string;
+};
+
+export type TNoteGroupRuleFormValues = {
+  condition?: string;
+};
+
+export type TNoteGroupRuleProps = {
+  noteGroupId: string;
+};
+
+export type TNoteGroupRuleEditorProps = TNoteGroupRuleProps & {
+  rule?: TAutomation;
+  onClose: () => void;
 };
 
 export type TSelectNoteGroupHandler = (group: TNoteGroup) => void;

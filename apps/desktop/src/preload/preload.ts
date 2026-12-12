@@ -5,6 +5,7 @@ import { TCaptureHudIntent, TCaptureHudState } from 'shared/types/captureHud.typ
 import { TIpcRequest, TIpcResponse, TWispBridge } from 'shared/types/ipc.types';
 import { TQuickPasteIntent, TQuickPasteState } from 'shared/types/quickPaste.types';
 import { TAppearanceSettings } from 'shared/types/settings.types';
+import { TUpdateState } from 'shared/types/update.types';
 
 import { subscribe } from './preload.helpers';
 
@@ -44,6 +45,9 @@ const bridge: TWispBridge = {
   },
   onSettingsChanged(handler) {
     return subscribe<TAppearanceSettings>(IPC_CHANNELS.settingsChanged, handler);
+  },
+  onUpdateState(handler) {
+    return subscribe<TUpdateState>(IPC_CHANNELS.updateState, handler);
   },
 };
 

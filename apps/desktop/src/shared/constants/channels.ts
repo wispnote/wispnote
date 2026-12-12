@@ -11,6 +11,7 @@ export const IPC_CHANNELS = {
   settingsGet: 'settings:get',
   settingsSet: 'settings:set',
   settingsChanged: 'settings:changed',
+  updateState: 'update:state',
 } as const;
 
 export type TIpcChannel = (typeof IPC_CHANNELS)[keyof typeof IPC_CHANNELS];

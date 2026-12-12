@@ -1,5 +1,8 @@
 import { autoUpdater } from 'electron-updater';
 
+import { IPC_CHANNELS } from 'shared/constants/channels';
+import { TUpdateState, TUpdateStatus } from 'shared/types/update.types';
+
 import { log } from '../helpers';
 
 import {
@@ -8,18 +11,25 @@ import {
   UPDATE_BUTTONS,
   UPDATE_CHECK_INTERVAL_MS,
 } from './createUpdater.constants';
-import { TCreateUpdaterParams, TUpdater, TUpdaterStatus } from './createUpdater.types';
+import { TCreateUpdaterParams, TUpdater } from './createUpdater.types';
 
 export function createUpdater({ app, mainWindow }: TCreateUpdaterParams): TUpdater {
   const listeners: Array<() => void> = [];
-  let status: TUpdaterStatus = 'idle';
+  let status: TUpdateStatus = 'idle';
   let version: string | undefined;
   let askedVersion: string | undefined;
   let isFirstCheck = true;
+  let percent = 0;
 
-  function setStatus(next: TUpdaterStatus): void {
+  function publish(): void {
+    const state: TUpdateState = { status, version, percent };
+    mainWindow.send(IPC_CHANNELS.updateState, state);
+  }
+
+  function setStatus(next: TUpdateStatus): void {
     status = next;
     listeners.forEach((listener) => listener());
+    publish();
   }
 
   async function check(): Promise<void> {
@@ -38,7 +48,9 @@ export function createUpdater({ app, mainWindow }: TCreateUpdaterParams): TUpdat
     }
 
     log('update', `downloading ${version}`);
+    percent = 0;
     setStatus('downloading');
+    mainWindow.reveal();
 
     try {
       await autoUpdater.downloadUpdate();
@@ -79,6 +91,11 @@ export function createUpdater({ app, mainWindow }: TCreateUpdaterParams): TUpdat
         askedVersion = info.version;
         ask();
       }
+    });
+
+    autoUpdater.on('download-progress', (progress) => {
+      percent = Math.round(progress.percent);
+      publish();
     });
 
     autoUpdater.on('update-downloaded', (info) => {

@@ -1,3 +1,5 @@
+import { TUpdateStatus } from 'shared/types/update.types';
+
 import { MainWindow } from '../windows';
 
 export type TCreateUpdaterParams = {
@@ -5,10 +7,8 @@ export type TCreateUpdaterParams = {
   mainWindow: MainWindow;
 };
 
-export type TUpdaterStatus = 'idle' | 'available' | 'downloading';
-
 export type TUpdater = {
-  getStatus: () => TUpdaterStatus;
+  getStatus: () => TUpdateStatus;
   getVersion: () => string | undefined;
   onChange: (listener: () => void) => void;
   update: () => void;

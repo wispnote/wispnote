@@ -5,12 +5,18 @@ import Box from 'components/core/Box';
 
 import { useGetMember } from 'api/auth';
 
-import { useSessionExpiry } from './RootLayout.hooks';
+import { useSessionExpiry, useUpdateState } from './RootLayout.hooks';
+import UpdateProgress from './views/UpdateProgress';
 
 function RootLayout() {
   useSessionExpiry();
 
   const { isLoading } = useGetMember();
+  const updateState = useUpdateState();
+
+  if (updateState?.status === 'downloading') {
+    return <UpdateProgress version={updateState.version} percent={updateState.percent} />;
+  }
 
   if (isLoading) {
     return (

@@ -4,6 +4,7 @@ import { TCaptureHudIntent, TCaptureHudState } from './captureHud.types';
 import { TErrorResponse } from './common';
 import { TQuickPasteIntent, TQuickPasteState } from './quickPaste.types';
 import { TAppearanceSettings } from './settings.types';
+import { TUpdateState } from './update.types';
 
 export type TWispBridge = {
   onHudState: (handler: (state: TCaptureHudState) => void) => () => void;
@@ -18,6 +19,7 @@ export type TWispBridge = {
   getSettings: () => Promise<TAppearanceSettings>;
   setSettings: (patch: Partial<TAppearanceSettings>) => Promise<TAppearanceSettings>;
   onSettingsChanged: (handler: (settings: TAppearanceSettings) => void) => () => void;
+  onUpdateState: (handler: (state: TUpdateState) => void) => () => void;
 };
 
 export type TIpcRequestMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';

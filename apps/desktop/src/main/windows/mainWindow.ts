@@ -1,5 +1,7 @@
 import { app, autoUpdater, BrowserWindow, dialog } from 'electron';
 
+import { TIpcChannel } from 'shared/constants/channels';
+
 import {
   MAIN_WINDOW_HEIGHT,
   MAIN_WINDOW_MIN_HEIGHT,
@@ -87,6 +89,10 @@ export class MainWindow {
 
   isVisible(): boolean {
     return Boolean(this.window?.isVisible());
+  }
+
+  send(channel: TIpcChannel, payload: unknown): void {
+    this.window?.webContents.send(channel, payload);
   }
 
   async showMessageBox(options: Electron.MessageBoxOptions): Promise<number | undefined> {

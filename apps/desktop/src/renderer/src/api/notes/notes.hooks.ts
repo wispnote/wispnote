@@ -1,11 +1,27 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { TCommonResponse, TPaginatedResponse, TPaginationRequestParams } from 'shared/types/common';
-import { TNote, TNoteDetailRequestParams, TNotesFilterParams } from 'shared/types/note.types';
+import {
+  TCommonResponse,
+  TErrorResponse,
+  TPaginatedResponse,
+  TPaginationRequestParams,
+} from 'shared/types/common';
+import {
+  TNote,
+  TNoteDetailRequestParams,
+  TNotesFilterParams,
+  TUpdateNoteRequestParams,
+} from 'shared/types/note.types';
 
 import { TMutationHookParams, TQueryHookParams } from 'types/common';
 
-import { requestCreateNote, requestDeleteNote, requestNoteDetail, requestNotes } from './notes.ipc';
+import {
+  requestCreateNote,
+  requestDeleteNote,
+  requestNoteDetail,
+  requestNotes,
+  requestUpdateNote,
+} from './notes.ipc';
 import notesQueryKeys from './notes.queries';
 
 export function useGetNotes({
@@ -58,6 +74,33 @@ export function useCreateNote({ onSuccess }: TMutationHookParams<TNote> = {}) {
   return {
     createNote,
     isPending,
+  };
+}
+
+export function useUpdateNote({
+  onSuccess,
+  onError,
+}: TMutationHookParams<TNote, TErrorResponse> = {}) {
+  const queryClient = useQueryClient();
+
+  const {
+    mutate: updateNote,
+    isPending,
+    error,
+  } = useMutation<TCommonResponse<TNote>, TErrorResponse, TUpdateNoteRequestParams>({
+    mutationFn: requestUpdateNote,
+    onSuccess: (response) => {
+      queryClient.setQueryData(notesQueryKeys.detail(response.result.id), response);
+      queryClient.invalidateQueries({ queryKey: notesQueryKeys.all });
+      onSuccess?.(response.result);
+    },
+    onError: (requestError) => onError?.(requestError),
+  });
+
+  return {
+    updateNote,
+    isPending,
+    error,
   };
 }
 

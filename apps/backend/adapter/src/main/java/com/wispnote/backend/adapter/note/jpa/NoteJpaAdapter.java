@@ -57,6 +57,15 @@ public class NoteJpaAdapter implements NotePort {
     }
 
     @Override
+    public Note update(Note note) {
+        var entity = noteRepository.findByIdAndMemberIdAndDeletedFalse(note.id(), note.memberId())
+                .orElseThrow(EntityNotFoundException::new);
+        entity.setUserNote(note.userNote());
+
+        return noteRepository.save(entity).toModel();
+    }
+
+    @Override
     public Optional<Note> findByIdAndMemberId(UUID id, UUID memberId) {
         return noteRepository.findByIdAndMemberIdAndDeletedFalse(id, memberId)
                 .map(NoteEntity::toModel);

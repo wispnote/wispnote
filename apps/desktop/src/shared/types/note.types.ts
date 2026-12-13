@@ -58,3 +58,7 @@ export type TNotesFilterParams = {
 export type TNoteDetailRequestParams = {
   noteId: string;
 };
+
+export type TUpdateNoteRequestParams = TNoteDetailRequestParams & {
+  userNote: string;
+};

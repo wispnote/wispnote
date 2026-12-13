@@ -16,6 +16,10 @@ public record NoteChangedMessage(UUID eventId,
         return of("note.created", note);
     }
 
+    public static NoteChangedMessage updated(Note note) {
+        return of("note.updated", note);
+    }
+
     public static NoteChangedMessage deleted(Note note) {
         return of("note.deleted", note);
     }

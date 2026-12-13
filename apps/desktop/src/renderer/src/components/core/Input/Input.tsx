@@ -21,6 +21,7 @@ function Input({
   minRows = DEFAULT_MIN_ROWS,
   maxRows = DEFAULT_MAX_ROWS,
   leftIcon: LeftIcon,
+  borderless = false,
   disabled,
   placeholder,
   autoFocus,
@@ -52,6 +53,7 @@ function Input({
   }
 
   const InputComponent = secure ? StyledPasswordInput : StyledInput;
+  const variant = borderless ? 'borderless' : undefined;
 
   return (
     <InputWrapper className={className}>
@@ -69,6 +71,8 @@ function Input({
           placeholder={placeholder}
           autoFocus={autoFocus}
           disabled={disabled}
+          maxLength={maxLength}
+          variant={variant}
           status={error ? 'error' : undefined}
           autoSize={{ minRows, maxRows }}
           onChange={handleChange}
@@ -87,6 +91,7 @@ function Input({
           maxLength={maxLength}
           inputMode={inputMode}
           autoComplete={autoComplete}
+          variant={variant}
           prefix={
             LeftIcon && (
               <LeftIcon width={LEFT_ICON_SIZE} height={LEFT_ICON_SIZE} iconColor="textTertiary" />

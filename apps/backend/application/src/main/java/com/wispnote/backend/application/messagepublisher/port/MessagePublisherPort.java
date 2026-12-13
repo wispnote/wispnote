@@ -5,6 +5,7 @@ import com.wispnote.backend.application.messagepublisher.model.NoteChangedMessag
 
 public interface MessagePublisherPort {
     void publishNoteCreated(NoteChangedMessage message);
+    void publishNoteUpdated(NoteChangedMessage message);
     void publishNoteDeleted(NoteChangedMessage message);
     void publishAutomationCreated(AutomationChangedMessage message);
     void publishAutomationUpdated(AutomationChangedMessage message);

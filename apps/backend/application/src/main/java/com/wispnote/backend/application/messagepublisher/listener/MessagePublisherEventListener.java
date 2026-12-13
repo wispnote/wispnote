@@ -5,6 +5,7 @@ import com.wispnote.backend.application.automation.event.AutomationUpdatedEvent;
 import com.wispnote.backend.application.messagepublisher.port.MessagePublisherPort;
 import com.wispnote.backend.application.note.event.NoteCreatedEvent;
 import com.wispnote.backend.application.note.event.NoteDeletedEvent;
+import com.wispnote.backend.application.note.event.NoteUpdatedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
@@ -19,6 +20,11 @@ public class MessagePublisherEventListener {
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void publishMessage(NoteCreatedEvent noteCreatedEvent) {
         messagePublisherPort.publishNoteCreated(noteCreatedEvent.message());
+    }
+
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    public void publishMessage(NoteUpdatedEvent noteUpdatedEvent) {
+        messagePublisherPort.publishNoteUpdated(noteUpdatedEvent.message());
     }
 
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)

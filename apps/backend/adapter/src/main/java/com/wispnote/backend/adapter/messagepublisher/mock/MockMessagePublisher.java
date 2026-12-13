@@ -20,6 +20,11 @@ public class MockMessagePublisher implements MessagePublisherPort {
     }
 
     @Override
+    public void publishNoteUpdated(NoteChangedMessage message) {
+        log.info("Mock note.updated {} {}", kv("eventId", message.eventId()), kv("noteId", message.noteId()));
+    }
+
+    @Override
     public void publishNoteDeleted(NoteChangedMessage message) {
         log.info("Mock note.deleted {} {}", kv("eventId", message.eventId()), kv("noteId", message.noteId()));
     }

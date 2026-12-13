@@ -22,4 +22,22 @@ public record Note(UUID id,
                    EnrichmentStatus enrichmentStatus,
                    Map<String, Object> rawCapture,
                    Instant createdAt) {
+
+    public Note withUserNote(String userNote) {
+        return new Note(id,
+                memberId,
+                sourceId,
+                kind,
+                selectedText,
+                userNote,
+                contextBefore,
+                contextAfter,
+                section,
+                pageNumber,
+                location,
+                windowTitle,
+                enrichmentStatus,
+                rawCapture,
+                createdAt);
+    }
 }

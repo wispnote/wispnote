@@ -6,6 +6,7 @@ import {
   TNote,
   TNoteDetailRequestParams,
   TNotesFilterParams,
+  TUpdateNoteRequestParams,
 } from 'shared/types/note.types';
 
 import Ipc from 'helpers/ipc';
@@ -35,6 +36,17 @@ export async function requestNoteDetail({
 }: TNoteDetailRequestParams): Promise<TCommonResponse<TNote>> {
   const response = await Ipc.get<TCommonResponse<TNote>>(
     normalizeUrl(API_ENDPOINT.NOTE_DETAIL, { pathVariables: { noteId } })
+  );
+  return response.data;
+}
+
+export async function requestUpdateNote({
+  noteId,
+  userNote,
+}: TUpdateNoteRequestParams): Promise<TCommonResponse<TNote>> {
+  const response = await Ipc.put<TCommonResponse<TNote>>(
+    normalizeUrl(API_ENDPOINT.NOTE_DETAIL, { pathVariables: { noteId } }),
+    { userNote }
   );
   return response.data;
 }

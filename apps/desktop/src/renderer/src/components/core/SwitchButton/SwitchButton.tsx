@@ -25,7 +25,7 @@ function SwitchButton({
       />
       {label ? (
         <SwitchButtonText>
-          <Text as="span" variant="bodySub">
+          <Text as="span" variant="body">
             {label}
           </Text>
           {description ? (

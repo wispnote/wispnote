@@ -1,4 +1,11 @@
-import { DAY_MS, HOUR_MS, MINUTE_MS, MONTH_MS } from './date.constants';
+import {
+  DAY_LABEL_TODAY,
+  DAY_LABEL_YESTERDAY,
+  DAY_MS,
+  HOUR_MS,
+  MINUTE_MS,
+  MONTH_MS,
+} from './date.constants';
 
 export function formatRelativeTime(date: string | Date, now: number = Date.now()): string {
   const elapsed = now - new Date(date).getTime();
@@ -36,11 +43,11 @@ export function formatDayLabel(date: string | Date, now: number = Date.now()): s
   yesterday.setDate(yesterday.getDate() - 1);
 
   if (target >= today) {
-    return 'Today';
+    return DAY_LABEL_TODAY;
   }
 
   if (target >= yesterday) {
-    return 'Yesterday';
+    return DAY_LABEL_YESTERDAY;
   }
 
   return target.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' });

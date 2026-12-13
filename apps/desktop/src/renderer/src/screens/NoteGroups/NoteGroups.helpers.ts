@@ -33,6 +33,16 @@ export function formatNoNoteGroupMatch(search: string): string {
   return `No group matches “${search}”.`;
 }
 
+export function formatNoteGroupRuleLine({ condition = '', enabled }: TAutomation): string {
+  const sentence = `adds new notes when ${condition.charAt(0).toLowerCase()}${condition.slice(1)}`;
+
+  return enabled ? `A${sentence.slice(1)}` : `Paused · ${sentence}`;
+}
+
+export function formatNoteGroupRuleHint(groupTitle: string): string {
+  return `Every note you save from now on is checked. Matches go into ${groupTitle}.`;
+}
+
 export function findNoteGroupRule(automations: TAutomation[] = []): TAutomation | undefined {
   return automations.find(isManualAutomation);
 }

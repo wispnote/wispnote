@@ -25,7 +25,7 @@ function HudSourceRow({ capture, motion }: THudSourceRowProps) {
         borderTop="1px solid"
         borderColor="borderDivider">
         <Box flexDirection="row" alignItems="baseline" gap="xs">
-          <Text variant="bodySubBold" numberOfLines={1}>
+          <Text variant="bodyMedium" numberOfLines={1}>
             {context ? formatSource(context) : ''}
           </Text>
           {Boolean(context) && (
@@ -36,7 +36,7 @@ function HudSourceRow({ capture, motion }: THudSourceRowProps) {
               borderStyle="solid"
               borderColor="textTertiary"
               borderRadius={4}>
-              <Text variant="label" color="textTertiary" nowrap>
+              <Text variant="caption" color="textTertiary" nowrap>
                 {context?.sourceKind}
               </Text>
             </Box>

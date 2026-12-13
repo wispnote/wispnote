@@ -21,7 +21,7 @@ export const COLOR_SCHEME_OPTIONS: Array<TSegmentedControlOption<TColorScheme>> 
   { label: 'Dark', value: 'dark' },
 ];
 
-export const SWATCH_SIZE = 34;
+export const SWATCH_SIZE = 36;
 
 const CONTROL_KEY: TShortcutKey = { glyph: '⌃', label: 'control' };
 const SHIFT_KEY: TShortcutKey = { glyph: '⇧', label: 'shift' };

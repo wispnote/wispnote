@@ -15,7 +15,8 @@ export type TButtonProps = Pick<AntButtonProps, 'htmlType'> & {
   className?: string;
 };
 
-export type TButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success' | 'error';
+export type TButtonVariant =
+  'primary' | 'secondary' | 'ghost' | 'text' | 'textError' | 'success' | 'error';
 export type TButtonSize = 'small' | 'medium' | 'large';
 
 export type TButtonVariantProperty = Required<Pick<AntButtonProps, 'color' | 'variant'>>;

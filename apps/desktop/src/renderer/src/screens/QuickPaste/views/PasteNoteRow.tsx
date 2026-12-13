@@ -24,13 +24,13 @@ function PasteNoteRow({ note, index, focused, onHover, onPress }: TPasteNoteRowP
       $tone={focused ? 'focused' : 'idle'}
       onMouseMove={handleMove}
       onClick={handlePress}>
-      <Text as="span" variant="bodySub" numberOfLines={2}>
+      <Text as="span" variant="body" numberOfLines={2}>
         {note.text}
       </Text>
       <Box flexDirection="row" alignItems="center" gap="xs" height={18}>
         <SourceKindDot kind={note.sourceKind} size={SOURCE_DOT_SIZE} />
         {note.typed && (
-          <Text as="span" variant="label" color="textSecondary" nowrap>
+          <Text as="span" variant="caption" color="textSecondary" nowrap>
             Note
           </Text>
         )}

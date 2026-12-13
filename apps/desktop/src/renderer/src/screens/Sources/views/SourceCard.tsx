@@ -28,7 +28,7 @@ function SourceCard({ source, onPress }: TSourceCardProps) {
         </Text>
       </Box>
       <Box flexDirection="row" alignItems="baseline" justifyContent="space-between" gap="s">
-        <Text variant="bodySub" color="textSecondary">
+        <Text variant="body" color="textSecondary">
           {formatSourceMeta(source)}
         </Text>
         <Text variant="caption" color="textTertiary">

@@ -10,7 +10,7 @@ function VerificationCodeField({ control, secondsLeft, isExpired }: TVerificatio
   return (
     <Box gap="xs">
       <Box flexDirection="row" alignItems="baseline" justifyContent="space-between" gap="sm">
-        <Text as="label" htmlFor="code" variant="bodySubBold" color="textSecondary">
+        <Text as="label" htmlFor="code" variant="bodyMedium" color="textSecondary">
           Verification code
         </Text>
         {isExpired && (

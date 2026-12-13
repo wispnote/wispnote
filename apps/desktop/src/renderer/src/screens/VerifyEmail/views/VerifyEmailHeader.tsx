@@ -9,7 +9,7 @@ function VerifyEmailHeader({ email }: TVerifyEmailHeaderProps) {
       <Text variant="heading">Check your email</Text>
       <Text variant="body" color="textSecondary">
         We sent a 6-digit code to{' '}
-        <Text as="span" variant="bodyBold" color="textPrimary" nowrap>
+        <Text as="span" variant="bodyMedium" color="textPrimary" nowrap>
           {email}
         </Text>
         .

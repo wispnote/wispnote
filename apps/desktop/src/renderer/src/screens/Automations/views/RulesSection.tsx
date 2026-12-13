@@ -55,16 +55,16 @@ function RulesSection() {
   return (
     <Box gap="sm">
       <Box flexDirection="row" alignItems="center" justifyContent="space-between" gap="sm">
-        <Text variant="label" color="textTertiary">
+        <Text variant="caption" color="textTertiary">
           Your rules
         </Text>
         {data && (
-          <Text variant="label" color="textTertiary">
+          <Text variant="caption" color="textTertiary">
             {`${counts.active} active`}
             {counts.attention > 0 && (
               <>
                 {' · '}
-                <Text as="span" variant="label" color="textSecondary">
+                <Text as="span" variant="caption" color="textSecondary">
                   {formatAttentionCount(counts.attention)}
                 </Text>
               </>

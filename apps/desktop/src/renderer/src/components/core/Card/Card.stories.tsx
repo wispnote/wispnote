@@ -15,14 +15,14 @@ const meta: Meta<typeof Card> = {
     width: 260,
     children: (
       <>
-        <Text variant="label" color="textTertiary">
+        <Text variant="caption" color="textTertiary">
           PDF
         </Text>
         <Text variant="subtitle">Thinking in Systems</Text>
         <Text variant="mono" color="textTertiary" numberOfLines={1}>
           thinking-in-systems.pdf
         </Text>
-        <Text variant="bodySub" color="textSecondary" mt="xs">
+        <Text variant="body" color="textSecondary" mt="xs">
           2 notes · 240 pages
         </Text>
       </>

@@ -7,7 +7,7 @@ function AccessRejectedDescription({ email }: TAccessRejectedDescriptionProps) {
     <>
       WispNote’s test is open to a small group for now, and{' '}
       {email && (
-        <Text as="span" variant="bodyBold" color="textPrimary" nowrap>
+        <Text as="span" variant="bodyMedium" color="textPrimary" nowrap>
           {email}
         </Text>
       )}

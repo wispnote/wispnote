@@ -1,5 +1,5 @@
 export const UPDATE_PROGRESS_WIDTH = 320;
 
-export const UPDATE_PROGRESS_BAR_HEIGHT = 6;
+export const UPDATE_PROGRESS_BAR_HEIGHT = 4;
 
 export const UPDATE_PROGRESS_COMPLETE = 100;

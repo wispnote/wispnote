@@ -17,14 +17,12 @@ export const Heading: Story = { args: { variant: 'heading', children: 'Welcome b
 export const Title: Story = { args: { variant: 'title', children: 'Sources' } };
 export const Subtitle: Story = { args: { variant: 'subtitle', children: 'Thinking in Systems' } };
 export const Body: Story = {};
-export const BodyBold: Story = { args: { variant: 'bodyBold', children: 'Highlight saved' } };
-export const BodySub: Story = { args: { variant: 'bodySub', color: 'textSecondary' } };
+export const BodyMedium: Story = { args: { variant: 'bodyMedium', children: 'Highlight saved' } };
 export const Caption: Story = {
   args: { variant: 'caption', color: 'textTertiary', children: 'Captured 4 Sep, 8:41 pm' },
 };
-export const Label: Story = {
-  args: { variant: 'label', color: 'textTertiary', children: 'Today' },
-};
+export const Quote: Story = { args: { variant: 'quote' } };
+export const Keycap: Story = { args: { variant: 'keycap', children: '⌃ ⇧' } };
 export const Mono: Story = {
   args: {
     variant: 'mono',

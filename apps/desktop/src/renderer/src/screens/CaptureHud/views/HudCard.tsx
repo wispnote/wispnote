@@ -38,10 +38,7 @@ function HudCard({
         borderRadius={10}
         backgroundColor="backgroundSecondary"
         overflow="hidden">
-        <Text
-          variant="bodySub"
-          color={selection ? 'textSecondary' : 'textTertiary'}
-          numberOfLines={2}>
+        <Text variant="body" color={selection ? 'textSecondary' : 'textTertiary'} numberOfLines={2}>
           {selection || 'No text selected'}
         </Text>
       </Box>

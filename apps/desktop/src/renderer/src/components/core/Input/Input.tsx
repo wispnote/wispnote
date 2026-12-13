@@ -5,7 +5,9 @@ import Text from 'components/core/Text';
 import { InputWrapper, StyledInput, StyledPasswordInput, StyledTextArea } from './Input.styles';
 import { TInputProps } from './Input.types';
 
+const DEFAULT_MIN_ROWS = 1;
 const DEFAULT_MAX_ROWS = 3;
+const LEFT_ICON_SIZE = 16;
 
 function Input({
   value,
@@ -16,7 +18,9 @@ function Input({
   error,
   secure = false,
   multiline = false,
+  minRows = DEFAULT_MIN_ROWS,
   maxRows = DEFAULT_MAX_ROWS,
+  leftIcon: LeftIcon,
   disabled,
   placeholder,
   autoFocus,
@@ -52,7 +56,7 @@ function Input({
   return (
     <InputWrapper className={className}>
       {label && (
-        <Text as="label" htmlFor={name} variant="bodySubBold" color="textSecondary">
+        <Text as="label" htmlFor={name} variant="bodyMedium" color="textSecondary">
           {label}
         </Text>
       )}
@@ -66,7 +70,7 @@ function Input({
           autoFocus={autoFocus}
           disabled={disabled}
           status={error ? 'error' : undefined}
-          autoSize={{ minRows: 1, maxRows }}
+          autoSize={{ minRows, maxRows }}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           onBlur={onBlur}
@@ -83,6 +87,11 @@ function Input({
           maxLength={maxLength}
           inputMode={inputMode}
           autoComplete={autoComplete}
+          prefix={
+            LeftIcon && (
+              <LeftIcon width={LEFT_ICON_SIZE} height={LEFT_ICON_SIZE} iconColor="textTertiary" />
+            )
+          }
           status={error ? 'error' : undefined}
           onChange={handleChange}
           onKeyDown={handleKeyDown}

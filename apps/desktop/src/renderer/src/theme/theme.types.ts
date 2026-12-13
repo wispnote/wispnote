@@ -24,6 +24,7 @@ export type TThemePrimitiveKey =
   | 'buttonPrimaryHover'
   | 'buttonPrimaryOnTap'
   | 'buttonGhost'
+  | 'accent'
   | 'statusPositivePrimary'
   | 'statusPositiveGhost'
   | 'statusWarningPrimary'

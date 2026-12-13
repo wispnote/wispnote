@@ -23,7 +23,7 @@ function PaletteCard({ palette, isSelected, onSelect }: TPaletteCardProps) {
         ))}
       </SwatchStrip>
       <Box flexDirection="row" alignItems="center" justifyContent="space-between" gap="s">
-        <Text variant="bodySubBold" numberOfLines={1}>
+        <Text variant="bodyMedium" numberOfLines={1}>
           {palette.name}
         </Text>
         {isSelected && (

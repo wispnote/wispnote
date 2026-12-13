@@ -39,7 +39,7 @@ function NoteGroupsContent({ search, onSelectGroup }: TNoteGroupsContentProps) {
           {search ? formatNoNoteGroupMatch(search) : 'No groups yet.'}
         </Text>
         {!search && (
-          <Text variant="bodySub" color="textTertiary">
+          <Text variant="body" color="textTertiary">
             Create one here, or from any note’s Add to group menu.
           </Text>
         )}

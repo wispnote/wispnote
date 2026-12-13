@@ -31,13 +31,13 @@ function NoteGroupCard({ group, onPress }: TNoteGroupCardProps) {
       </Box>
       <Box flex={1}>
         <Text
-          variant="bodySub"
+          variant="body"
           color={group.description ? 'textSecondary' : 'textTertiary'}
           numberOfLines={2}>
           {group.description ?? 'No description'}
         </Text>
       </Box>
-      <Text variant="bodySub" color="textSecondary">
+      <Text variant="body" color="textSecondary">
         {formatNoteGroupMeta(group.noteCount)}
       </Text>
     </Card>

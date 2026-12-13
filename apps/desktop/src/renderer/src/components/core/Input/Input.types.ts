@@ -1,5 +1,7 @@
 import type { InputProps } from 'antd';
 
+import { TIconComponent } from 'components/Icons';
+
 export type TInputProps = Pick<
   InputProps,
   | 'autoFocus'
@@ -20,6 +22,8 @@ export type TInputProps = Pick<
   error?: string;
   secure?: boolean;
   multiline?: boolean;
+  minRows?: number;
   maxRows?: number;
+  leftIcon?: TIconComponent;
   className?: string;
 };

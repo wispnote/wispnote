@@ -54,7 +54,7 @@ function NoteGroupPickerContent({ noteId, onDone }: TNoteGroupPickerContentProps
       </form>
       {isError && (
         <Box py="m" px="sm" alignItems="center">
-          <Text variant="bodySub" color="statusErrorPrimary">
+          <Text variant="body" color="statusErrorPrimary">
             Groups could not be loaded.
           </Text>
         </Box>
@@ -71,7 +71,7 @@ function NoteGroupPickerContent({ noteId, onDone }: TNoteGroupPickerContentProps
           ))}
           {!options.length && (
             <Box py="m" px="sm" alignItems="center">
-              <Text variant="bodySub" color="textTertiary" textAlign="center">
+              <Text variant="body" color="textTertiary" textAlign="center">
                 {emptyMessage}
               </Text>
             </Box>

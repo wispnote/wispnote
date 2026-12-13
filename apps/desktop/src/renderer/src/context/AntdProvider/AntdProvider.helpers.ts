@@ -92,8 +92,8 @@ function buildComponents(colors: TThemePrimitives): ThemeConfig['components'] {
       contentFontSizeLG: ANTD_FONT_SIZE_LG,
     },
     Switch: {
-      colorPrimary: colors.statusPositivePrimary,
-      colorPrimaryHover: colors.statusPositivePrimary,
+      colorPrimary: colors.accent,
+      colorPrimaryHover: colors.accent,
       colorTextQuaternary: colors.borderOutline,
       colorTextTertiary: colors.textTertiary,
     },

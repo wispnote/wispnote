@@ -15,10 +15,10 @@ function CreateNoteGroupOption({ title, disabled, onCreate }: TCreateNoteGroupOp
         iconColor="textLink"
       />
       <Box flexDirection="row" alignItems="baseline" gap="xs" minWidth={0}>
-        <Text as="span" variant="bodySub" color="textLink">
+        <Text as="span" variant="body" color="textLink">
           Create
         </Text>
-        <Text as="span" variant="bodySubBold" numberOfLines={1}>
+        <Text as="span" variant="bodyMedium" numberOfLines={1}>
           {title}
         </Text>
       </Box>

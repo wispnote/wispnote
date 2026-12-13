@@ -21,7 +21,7 @@ export const StyledNavBarItem = styled.button<{ $isActive: boolean; $paddingY: n
   gap: ${({ theme }) => theme.space.sm}px;
   padding: ${({ $paddingY }) => $paddingY}px ${({ theme }) => theme.space.sm}px;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   background: ${({ theme, $isActive }) =>
     $isActive ? theme.colors.backgroundSecondaryActive : theme.colors.transparent};
   color: inherit;

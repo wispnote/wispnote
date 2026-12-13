@@ -10,4 +10,4 @@ export const SOURCE_KIND_COLOR_MAP: Record<SourceKind, keyof TThemePrimitives> =
   [SourceKind.FILE]: 'sourceFile',
 };
 
-export const SOURCE_KIND_DOT_SIZE = 9;
+export const SOURCE_KIND_DOT_SIZE = 8;

@@ -1,14 +1,13 @@
 import styled from 'styled-components';
 
-import { THighlightStyleProps } from './NotesFeed.types';
-
 export const NoteToggle = styled.button`
   -webkit-app-region: no-drag;
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: ${({ theme }) => theme.space.xs}px;
-  padding: 0;
+  margin: 0 -${({ theme }) => theme.space.sm}px;
+  padding: ${({ theme }) => theme.space.m}px ${({ theme }) => theme.space.sm}px;
   border: 0;
   background: none;
   font: inherit;
@@ -16,16 +15,12 @@ export const NoteToggle = styled.button`
   text-align: left;
   cursor: pointer;
 
-  &:focus-visible {
-    border-radius: 6px;
-    outline: 2px solid ${({ theme }) => theme.colors.borderOutline};
-    outline-offset: 4px;
+  &:hover {
+    background: ${({ theme }) => theme.colors.backgroundSecondary};
   }
-`;
 
-export const Highlight = styled.span<THighlightStyleProps>`
-  padding: 0 3px;
-  border-radius: 4px;
-  color: ${({ theme }) => theme.colors.textPrimary};
-  background: color-mix(in srgb, ${({ theme, $color }) => theme.colors[$color]} 18%, transparent);
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.borderOutline};
+    outline-offset: -2px;
+  }
 `;

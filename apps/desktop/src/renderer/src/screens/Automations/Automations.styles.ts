@@ -26,7 +26,7 @@ export const RuleRowRoot = styled(StyledBox)<TRuleRowRootStyleProps>`
         position: absolute;
         inset: 0 -${theme.space.sm}px;
         z-index: -1;
-        border-radius: 10px;
+        border-radius: 8px;
         background: ${theme.colors.backgroundSecondary};
         animation: ${fadeOut} ${RULE_ARRIVAL_HIGHLIGHT_MS}ms ease-out forwards;
         pointer-events: none;
@@ -47,7 +47,7 @@ export const RuleToggle = styled.button`
   cursor: pointer;
 
   &:focus-visible {
-    border-radius: 6px;
+    border-radius: 4px;
     outline: 2px solid ${({ theme }) => theme.colors.borderOutline};
     outline-offset: 4px;
   }

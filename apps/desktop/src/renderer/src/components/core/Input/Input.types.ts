@@ -25,5 +25,6 @@ export type TInputProps = Pick<
   minRows?: number;
   maxRows?: number;
   leftIcon?: TIconComponent;
+  borderless?: boolean;
   className?: string;
 };

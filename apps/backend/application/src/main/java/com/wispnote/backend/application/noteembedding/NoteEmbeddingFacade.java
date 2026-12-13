@@ -35,7 +35,18 @@ public class NoteEmbeddingFacade {
     private final SourcePort sourcePort;
 
     public void embed(UUID memberId, UUID noteId) {
-        log.info("Embedding note for {} with {}", kv("memberId", memberId), kv("noteId", noteId));
+        embed(memberId, noteId, false);
+    }
+
+    public void reembed(UUID memberId, UUID noteId) {
+        embed(memberId, noteId, true);
+    }
+
+    private void embed(UUID memberId, UUID noteId, boolean replaceCurrent) {
+        log.info("Embedding note for {} with {} {}",
+                kv("memberId", memberId),
+                kv("noteId", noteId),
+                kv("replaceCurrent", replaceCurrent));
 
         if (!semanticSearchService.isEnabled(memberId)) {
             log.info("Semantic search is off, note is not embedded {}", kv("noteId", noteId));
@@ -52,7 +63,7 @@ public class NoteEmbeddingFacade {
         var model = embeddingPort.model();
         var current = noteEmbeddingPort.findByNoteId(noteId);
 
-        if (current.isPresent() && current.get().model().equals(model)) {
+        if (!replaceCurrent && current.isPresent() && current.get().model().equals(model)) {
             log.info("Note is already embedded {} {}", kv("noteId", noteId), kv("model", model));
             return;
         }

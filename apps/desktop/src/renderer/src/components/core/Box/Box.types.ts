@@ -19,6 +19,7 @@ export type TBoxStyleProps = SpaceProps<TTheme> &
     gap?: TSpacing;
     cursor?: CSSProperties['cursor'];
     opacity?: number;
+    selectable?: boolean;
   };
 
 export type TBoxProps = TBoxStyleProps & {

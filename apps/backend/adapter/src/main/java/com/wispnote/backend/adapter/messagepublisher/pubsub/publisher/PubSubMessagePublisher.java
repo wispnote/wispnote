@@ -38,6 +38,12 @@ public class PubSubMessagePublisher implements MessagePublisherPort {
     }
 
     @Override
+    public void publishNoteUpdated(NoteChangedMessage message) {
+        log.info("Publishing note message {} {}", kv("eventType", message.eventType()), kv("noteId", message.noteId()));
+        publish(properties.getNotesTopic(), message.eventType(), message.eventId(), message);
+    }
+
+    @Override
     public void publishNoteDeleted(NoteChangedMessage message) {
         log.info("Publishing note message {} {}", kv("eventType", message.eventType()), kv("noteId", message.noteId()));
         publish(properties.getNotesTopic(), message.eventType(), message.eventId(), message);

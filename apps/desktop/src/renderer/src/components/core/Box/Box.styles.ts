@@ -43,6 +43,14 @@ export const StyledBox = styled.div.withConfig({
       cursor: ${cursor};
     `}
 
+  ${({ selectable }) =>
+    selectable &&
+    css`
+      -webkit-user-select: text;
+      user-select: text;
+      cursor: text;
+    `}
+
   ${({ opacity }) =>
     opacity !== undefined &&
     css`

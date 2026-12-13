@@ -49,6 +49,7 @@ All routes live under `/v1`. Responses are wrapped in `{ "result": … }`; error
 | `POST` | `/v1/notes` | Bearer | Save a capture. Creates or reuses the source |
 | `GET` | `/v1/notes` | Bearer | Paged list, newest first, filterable |
 | `GET` | `/v1/notes/{id}` | Bearer | One note |
+| `PUT` | `/v1/notes/{id}` | Bearer | Change the user note |
 | `DELETE` | `/v1/notes/{id}` | Bearer | Soft delete |
 | `GET` | `/v1/sources` | Bearer | Paged list of sources with note counts |
 | `POST` | `/v1/automations` | Bearer | Create a rule, optionally from a suggestion |
@@ -72,6 +73,7 @@ the backend: by `docker/pubsub/start.sh` for the local emulator.
 | Event type | When |
 | --- | --- |
 | `note.created` | `POST /v1/notes` succeeded |
+| `note.updated` | `PUT /v1/notes/{id}` changed the user note |
 | `note.deleted` | `DELETE /v1/notes/{id}` succeeded |
 
 ```json
@@ -191,7 +193,7 @@ Add a new file, never edit an applied one.
 - ✅ Register, login, refresh with rotating RSA-signed tokens
 - ✅ Notes and sources with per-member ownership and soft delete
 - ✅ Automations and suggestions
-- ✅ `note.created` and `note.deleted` events on Pub/Sub, published after commit
+- ✅ `note.created`, `note.updated` and `note.deleted` events on Pub/Sub, published after commit
 - ⬜ Transactional outbox, so a crash between commit and publish cannot lose an event
 - ⬜ Internal API for the analyzer to read notes and rules
 - ⬜ Deployment configuration beyond the local profile

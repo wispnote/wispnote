@@ -5,10 +5,13 @@ import com.wispnote.backend.application.common.model.PaginationInfo;
 import com.wispnote.backend.application.messagepublisher.model.NoteChangedMessage;
 import com.wispnote.backend.application.note.event.NoteCreatedEvent;
 import com.wispnote.backend.application.note.event.NoteDeletedEvent;
+import com.wispnote.backend.application.note.event.NoteUpdatedEvent;
+import com.wispnote.backend.application.note.exception.NoteEmptyValidationException;
 import com.wispnote.backend.application.note.exception.NoteNotFoundBusinessException;
 import com.wispnote.backend.application.note.model.Note;
 import com.wispnote.backend.application.note.model.NoteCapture;
 import com.wispnote.backend.application.note.model.NoteFilter;
+import com.wispnote.backend.application.note.model.NoteUpdate;
 import com.wispnote.backend.application.note.port.NotePort;
 import com.wispnote.backend.application.noteembedding.service.SemanticSearchService;
 import com.wispnote.backend.application.source.port.SourcePort;
@@ -60,6 +63,25 @@ public class NoteFacade {
     public Note retrieve(UUID memberId, UUID noteId) {
         return notePort.findByIdAndMemberId(noteId, memberId)
                 .orElseThrow(NoteNotFoundBusinessException::new);
+    }
+
+    @Transactional
+    public Note update(UUID memberId, UUID noteId, NoteUpdate update) {
+        var current = retrieve(memberId, noteId);
+
+        if (update.userNote().equals(current.userNote())) {
+            return current;
+        }
+
+        if (update.userNote().isBlank() && current.selectedText().isBlank()) {
+            throw new NoteEmptyValidationException();
+        }
+
+        log.info("Note is being updated {} {}", kv("memberId", memberId), kv("noteId", noteId));
+        var updated = notePort.update(current.withUserNote(update.userNote()));
+        applicationEventPublisher.publishEvent(new NoteUpdatedEvent(NoteChangedMessage.updated(updated)));
+
+        return updated;
     }
 
     @Transactional

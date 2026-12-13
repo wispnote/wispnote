@@ -1,3 +1,9 @@
 export const NOTE_DETAIL_SOURCE_ICON_SIZE = 20;
 export const NOTE_PASSAGE_MAX_WIDTH = 600;
 export const NOTE_CODE_FIRST_LINE = 1;
+export const NOTE_FIELD_NAME = 'note-user-note';
+export const NOTE_FIELD_PLACEHOLDER = 'Add a note';
+export const NOTE_FIELD_MIN_ROWS = 2;
+export const NOTE_FIELD_MAX_ROWS = 12;
+export const NOTE_FIELD_MAX_LENGTH = 5000;
+export const NOTE_SAVED_MESSAGE = 'Note saved';

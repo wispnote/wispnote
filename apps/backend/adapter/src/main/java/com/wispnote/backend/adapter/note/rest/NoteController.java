@@ -4,6 +4,7 @@ import com.wispnote.backend.adapter.auth.model.CustomUserDetails;
 import com.wispnote.backend.adapter.common.rest.response.PageResponse;
 import com.wispnote.backend.adapter.note.rest.request.NoteCreateRequest;
 import com.wispnote.backend.adapter.note.rest.request.NoteListRequest;
+import com.wispnote.backend.adapter.note.rest.request.NoteUpdateRequest;
 import com.wispnote.backend.adapter.note.rest.response.NoteResponse;
 import com.wispnote.backend.application.note.NoteFacade;
 import jakarta.validation.Valid;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -48,6 +50,14 @@ public class NoteController {
     public NoteResponse retrieve(@PathVariable UUID noteId,
                                  @AuthenticationPrincipal CustomUserDetails userDetail) {
         var note = noteFacade.retrieve(userDetail.getId(), noteId);
+        return NoteResponse.from(note);
+    }
+
+    @PutMapping("/{noteId}")
+    public NoteResponse update(@PathVariable UUID noteId,
+                               @RequestBody @Valid NoteUpdateRequest request,
+                               @AuthenticationPrincipal CustomUserDetails userDetail) {
+        var note = noteFacade.update(userDetail.getId(), noteId, request.toModel());
         return NoteResponse.from(note);
     }
 

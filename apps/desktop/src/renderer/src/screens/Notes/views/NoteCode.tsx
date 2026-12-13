@@ -4,6 +4,7 @@ import { NOTE_CODE_STYLE } from 'components/NotesFeed';
 
 import { formatCodeLineNumbers } from '../Notes.helpers';
 import { TNoteContentProps } from '../Notes.types';
+import NoteField from './NoteField';
 
 function NoteCode({ note }: TNoteContentProps) {
   return (
@@ -14,17 +15,13 @@ function NoteCode({ note }: TNoteContentProps) {
             {formatCodeLineNumbers(note)}
           </Text>
         </Box>
-        <Box flex={1} minWidth={0} overflowX="auto">
+        <Box flex={1} minWidth={0} overflowX="auto" selectable>
           <Text variant="mono" style={NOTE_CODE_STYLE}>
             {note.selectedText}
           </Text>
         </Box>
       </Box>
-      {note.userNote && (
-        <Text variant="body" color="textSecondary">
-          {note.userNote}
-        </Text>
-      )}
+      <NoteField key={note.userNote} note={note} />
     </Box>
   );
 }

@@ -12,6 +12,7 @@ import static lombok.AccessLevel.PRIVATE;
 public class NoteEventKindConverter {
     public static final BaseEnumConverter<NoteEventKind, String> message = new BaseEnumConverter<>(Map.of(
             NoteEventKind.CREATED, "note.created",
+            NoteEventKind.UPDATED, "note.updated",
             NoteEventKind.DELETED, "note.deleted"
     ));
 }

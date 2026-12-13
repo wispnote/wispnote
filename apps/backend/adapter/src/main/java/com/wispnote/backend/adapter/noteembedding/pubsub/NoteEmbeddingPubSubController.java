@@ -22,6 +22,7 @@ import static net.logstash.logback.argument.StructuredArguments.kv;
 public class NoteEmbeddingPubSubController {
 
     private static final String NOTE_CREATED_EVENT_TYPE = "note.created";
+    private static final String NOTE_UPDATED_EVENT_TYPE = "note.updated";
 
     private final NoteEmbeddingFacade noteEmbeddingFacade;
     private final JsonMapper jsonMapper;
@@ -39,6 +40,10 @@ public class NoteEmbeddingPubSubController {
 
         if (NOTE_CREATED_EVENT_TYPE.equals(message.eventType())) {
             noteEmbeddingFacade.embed(message.memberId(), message.noteId());
+        }
+
+        if (NOTE_UPDATED_EVENT_TYPE.equals(message.eventType())) {
+            noteEmbeddingFacade.reembed(message.memberId(), message.noteId());
         }
     }
 }

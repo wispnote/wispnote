@@ -12,6 +12,8 @@ import java.util.UUID;
 public interface NotePort {
     Note create(Note note);
 
+    Note update(Note note);
+
     Optional<Note> findByIdAndMemberId(UUID id, UUID memberId);
 
     boolean existsByIdAndMemberId(UUID id, UUID memberId);

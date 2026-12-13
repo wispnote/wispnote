@@ -12,4 +12,5 @@ export const BOX_STYLE_PROP_NAMES = new Set<string>([
   'gap',
   'cursor',
   'opacity',
+  'selectable',
 ]);

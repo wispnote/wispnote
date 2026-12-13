@@ -13,8 +13,15 @@ export const NOTE_GROUP_TITLE_MAX_LENGTH = 120;
 export const NOTE_GROUP_DESCRIPTION_MAX_LENGTH = 500;
 
 export const NOTE_GROUP_RULE_MAX_LENGTH = 500;
-export const NOTE_GROUP_RULE_LABEL = 'Add new notes automatically when';
-export const NOTE_GROUP_RULE_PLACEHOLDER = 'They are about a topic, or come from an app or a site';
+export const NOTE_GROUP_RULE_LABEL = 'Add new notes when';
+export const NOTE_GROUP_RULE_PLACEHOLDER = 'they are about a topic, or come from an app or a site';
+export const NOTE_GROUP_RULE_EMPTY_LABEL = 'No automation';
+export const NOTE_GROUP_RULE_SWITCH_NAME = 'note-group-rule-enabled';
+export const NOTE_GROUP_RULE_ICON_SIZE = 16;
+export const NOTE_GROUP_RULE_LINE_MIN_HEIGHT = 44;
+export const NOTE_GROUP_RULE_INPUT_ROWS = 3;
+export const NOTE_GROUP_MENU_WIDTH = 180;
+export const NOTE_GROUP_META_SEPARATOR_HEIGHT = 12;
 export const NOTE_GROUP_RULES_FIRST_PAGE = 0;
 export const NOTE_GROUP_RULES_PAGE_SIZE = 100;
 

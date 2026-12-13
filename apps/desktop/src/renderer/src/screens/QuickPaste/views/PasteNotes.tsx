@@ -30,7 +30,7 @@ function PasteNotes({
 
       {failed && (
         <Box gap="xs" pt="sm" px="m" pb="m">
-          <Text variant="bodySubBold">Couldn’t load these notes</Text>
+          <Text variant="bodyMedium">Couldn’t load these notes</Text>
           <Text variant="caption" color="textSecondary">
             WispNote couldn’t reach the server. Move to another group and back to try again.
           </Text>
@@ -39,7 +39,7 @@ function PasteNotes({
 
       {empty && (
         <Box gap="xs" pt="sm" px="m" pb="m">
-          <Text variant="bodySubBold">No notes in {group.title} yet</Text>
+          <Text variant="bodyMedium">No notes in {group.title} yet</Text>
           <Text variant="caption" color="textSecondary">
             Add notes to this group in WispNote and they show up here.
           </Text>

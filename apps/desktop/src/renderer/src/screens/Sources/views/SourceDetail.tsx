@@ -24,7 +24,7 @@ function SourceDetail({ source, onBack }: TSourceDetailProps) {
       <PageHeader title={source.title} description={formatSourceLocation(source)} />
       <Box flexDirection="row" alignItems="center" gap="s">
         <SourceKindDot kind={source.kind} />
-        <Text variant="bodySub" color="textSecondary">
+        <Text variant="body" color="textSecondary">
           {formatSourceMeta(source)}
         </Text>
       </Box>

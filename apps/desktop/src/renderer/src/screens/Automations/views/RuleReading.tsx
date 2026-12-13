@@ -23,26 +23,26 @@ function RuleReading({ check }: TRuleReadingProps) {
       alignItems={hasGroupLine ? 'center' : 'flex-start'}
       gap="s"
       minWidth={0}>
-      <Box pt={hasGroupLine ? 'none' : 'xxs'}>
+      <Box pt={hasGroupLine ? 'none' : 'xs'}>
         <RuleStateIcon state={state} />
       </Box>
       {state === RuleCheckState.CHECKING && (
-        <Text variant="bodySub" color="textTertiary">
+        <Text variant="body" color="textTertiary">
           {isSlow ? RULE_CHECKING_SLOW_TEXT : RULE_CHECKING_TEXT}
         </Text>
       )}
       {state === RuleCheckState.COULDNT_CHECK && (
-        <Text variant="bodySub" color="textSecondary">
+        <Text variant="body" color="textSecondary">
           {RULE_COULDNT_CHECK_TEXT}
         </Text>
       )}
       {state === RuleCheckState.NEEDS_REWORDING && (
-        <Text variant="bodySub" color="statusErrorPrimary">
+        <Text variant="body" color="statusErrorPrimary">
           {details}
         </Text>
       )}
       {hasGroupLine && (
-        <Text as="div" variant="bodySub" color="textSecondary">
+        <Text as="div" variant="body" color="textSecondary">
           <RuleGroupChip
             group={group}
             title={groupTitle ?? ''}

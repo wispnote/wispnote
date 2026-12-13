@@ -6,7 +6,7 @@ export const KEYCAP_SIZE_MAP: TKeycapSizeMap = {
     px: 'xs',
     borderRadius: 4,
     borderBottomWidth: 1,
-    textVariant: 'kbd',
+    textVariant: 'keycap',
     textColor: 'textSecondary',
   },
   medium: {
@@ -23,7 +23,7 @@ export const KEYCAP_SIZE_MAP: TKeycapSizeMap = {
     px: 'sm',
     borderRadius: 8,
     borderBottomWidth: 2,
-    textVariant: 'bodySubBold',
+    textVariant: 'bodyMedium',
     textColor: 'textPrimary',
     backgroundColor: 'backgroundElevated',
   },

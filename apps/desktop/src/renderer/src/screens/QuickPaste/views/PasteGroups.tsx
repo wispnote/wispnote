@@ -28,7 +28,7 @@ function PasteGroups({
     <>
       {mode === 'nothing' && (
         <Box gap="xs" pt="sm" px="sm" pb="m">
-          <Text variant="bodySubBold">Nothing to paste yet</Text>
+          <Text variant="bodyMedium">Nothing to paste yet</Text>
           <Text variant="caption" color="textSecondary">
             Select text anywhere and press ⌃ then ⇧ to save it. Your notes show up here.
           </Text>
@@ -63,7 +63,7 @@ function PasteGroups({
           ))}
           {hasOnlyRecent && (
             <Box gap="xxs" pt="s" px="s" pb="s">
-              <Text variant="bodySubBold">No groups yet</Text>
+              <Text variant="bodyMedium">No groups yet</Text>
               <Text variant="caption" color="textSecondary">
                 Put notes in a group in WispNote and the group shows up here.
               </Text>

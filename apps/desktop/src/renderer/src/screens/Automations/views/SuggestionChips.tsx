@@ -15,7 +15,7 @@ function SuggestionChips({ onSelect }: TSuggestionChipsProps) {
 
   return (
     <Box gap="s">
-      <Text variant="bodySub" color="textTertiary">
+      <Text variant="body" color="textTertiary">
         Try one of these:
       </Text>
       <Box flexDirection="row" flexWrap="wrap" gap="s">

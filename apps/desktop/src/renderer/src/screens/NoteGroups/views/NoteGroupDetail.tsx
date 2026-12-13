@@ -2,15 +2,16 @@ import { getRouteApi, useNavigate } from '@tanstack/react-router';
 
 import ActivityIndicator from 'components/core/ActivityIndicator';
 import Box from 'components/core/Box';
-import Button from 'components/core/Button';
+import IconButton from 'components/core/IconButton';
 import Text from 'components/core/Text';
-import { ArrowLeftIcon, Trash01Icon } from 'components/Icons';
+import { ChevronLeftIcon } from 'components/Icons';
 import NotesFeed from 'components/NotesFeed';
-import PageHeader from 'components/PageHeader';
 
-import { useDeleteNoteGroup, useGetNoteGroupDetail } from 'api/noteGroups';
+import { useGetNoteGroupDetail } from 'api/noteGroups';
 
+import { NOTE_GROUP_META_SEPARATOR_HEIGHT } from '../NoteGroups.constants';
 import { formatNoteGroupMeta } from '../NoteGroups.helpers';
+import NoteGroupMenu from './NoteGroupMenu';
 import NoteGroupRule from './NoteGroupRule';
 
 const routeApi = getRouteApi('/main-layout/groups/$noteGroupId');
@@ -24,28 +25,14 @@ function NoteGroupDetail() {
     navigate({ to: '/groups' });
   }
 
-  const { deleteNoteGroup, isPending: isDeleting } = useDeleteNoteGroup({ onSuccess: goBack });
-
-  function handleDelete() {
-    deleteNoteGroup({ noteGroupId });
-  }
-
   const backButton = (
-    <Box alignItems="flex-start">
-      <Button
-        label="All groups"
-        variant="ghost"
-        size="small"
-        leftIcon={ArrowLeftIcon}
-        onPress={goBack}
-      />
-    </Box>
+    <IconButton icon={ChevronLeftIcon} variant="secondary" size="small" onPress={goBack} />
   );
 
   if (isLoading) {
     return (
-      <Box gap="l">
-        {backButton}
+      <Box gap="ml">
+        <Box alignItems="flex-start">{backButton}</Box>
         <Box py="xxl" alignItems="center">
           <ActivityIndicator color="textTertiary" />
         </Box>
@@ -55,8 +42,8 @@ function NoteGroupDetail() {
 
   if (!group) {
     return (
-      <Box gap="l">
-        {backButton}
+      <Box gap="ml">
+        <Box alignItems="flex-start">{backButton}</Box>
         <Box py="xxl" alignItems="center">
           <Text variant="body" color="textSecondary">
             This group no longer exists.
@@ -67,23 +54,37 @@ function NoteGroupDetail() {
   }
 
   return (
-    <Box gap="l">
-      {backButton}
-      <Box flexDirection="row" alignItems="flex-start" justifyContent="space-between" gap="ml">
-        <PageHeader title={group.title} description={group.description ?? undefined} />
-        <Button
-          label="Delete group"
-          variant="error"
-          size="small"
-          leftIcon={Trash01Icon}
-          loading={isDeleting}
-          onPress={handleDelete}
-        />
+    <Box gap="ml">
+      <Box gap="xs">
+        <Box flexDirection="row" alignItems="center" gap="s" minWidth={0}>
+          {backButton}
+          <Box flex={1} minWidth={0}>
+            <Text as="h1" variant="title" numberOfLines={1}>
+              {group.title}
+            </Text>
+          </Box>
+          <NoteGroupMenu noteGroupId={noteGroupId} onDeleted={goBack} />
+        </Box>
+        <Box flexDirection="row" alignItems="center" gap="s" minWidth={0}>
+          {group.description && (
+            <>
+              <Text variant="body" color="textSecondary" numberOfLines={1}>
+                {group.description}
+              </Text>
+              <Box
+                width="1px"
+                height={NOTE_GROUP_META_SEPARATOR_HEIGHT}
+                flexShrink={0}
+                backgroundColor="borderOutline"
+              />
+            </>
+          )}
+          <Text variant="caption" color="textTertiary" nowrap>
+            {formatNoteGroupMeta(group.noteCount)}
+          </Text>
+        </Box>
       </Box>
-      <Text variant="bodySub" color="textSecondary">
-        {formatNoteGroupMeta(group.noteCount)}
-      </Text>
-      <NoteGroupRule noteGroupId={noteGroupId} />
+      <NoteGroupRule noteGroup={group} />
       <NotesFeed noteGroup={group} />
     </Box>
   );

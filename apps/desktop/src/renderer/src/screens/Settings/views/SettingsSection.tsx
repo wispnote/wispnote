@@ -6,7 +6,7 @@ import { TSettingsSectionProps } from '../Settings.types';
 function SettingsSection({ title, children }: TSettingsSectionProps) {
   return (
     <Box gap="sm">
-      <Text variant="label" color="textTertiary">
+      <Text variant="caption" color="textTertiary">
         {title}
       </Text>
       {children}

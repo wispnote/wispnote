@@ -1,27 +1,29 @@
+import { Code02Icon, TIconComponent } from 'components/Icons';
+
 import SourceKind from 'shared/enums/SourceKind';
 import { TNote } from 'shared/types/note.types';
 import { TNoteGroup } from 'shared/types/noteGroup.types';
 import { TSource } from 'shared/types/source.types';
 
-import { formatDayLabel } from 'helpers/date';
+import {
+  DAY_LABEL_TODAY,
+  DAY_LABEL_YESTERDAY,
+  formatClockTime,
+  formatDayLabel,
+} from 'helpers/date';
 
-import { NOTE_GROUP_EMPTY_STATE, NOTES_EMPTY_STATE } from './NotesFeed.constants';
-import { TNoteDayGroup, TNoteDetailEntry, TNotesEmptyState } from './NotesFeed.types';
-
-export function groupNotesByDay(notes: TNote[]): TNoteDayGroup[] {
-  return notes.reduce<TNoteDayGroup[]>((groups, note) => {
-    const label = formatDayLabel(note.createdAt);
-    const lastGroup = groups[groups.length - 1];
-
-    if (lastGroup && lastGroup.label === label) {
-      lastGroup.notes.push(note);
-    } else {
-      groups.push({ label, notes: [note] });
-    }
-
-    return groups;
-  }, []);
-}
+import {
+  NOTE_CODE_BUNDLE_IDS,
+  NOTE_CODE_BUNDLE_PREFIXES,
+  NOTE_GROUP_EMPTY_STATE,
+  NOTE_GROUP_SEARCH_PLACEHOLDER,
+  NOTE_MAIL_PLACE,
+  NOTE_SOURCE_ICON_MAP,
+  NOTES_EMPTY_STATE,
+  NOTES_MEANING_SEARCH_PLACEHOLDER,
+  NOTES_SEARCH_PLACEHOLDER,
+} from './NotesFeed.constants';
+import { TNotesEmptyState } from './NotesFeed.types';
 
 export function formatNoteLocation({ pageNumber, location, section }: TNote): string {
   const parts: string[] = [];
@@ -42,42 +44,66 @@ export function formatNoteLocation({ pageNumber, location, section }: TNote): st
   return parts.join(' · ');
 }
 
-export function getNoteDetailEntries(note: TNote, source?: TSource): TNoteDetailEntry[] {
-  const entries: TNoteDetailEntry[] = [];
-
-  if (source?.url) {
-    entries.push({ label: 'URL', value: source.url, mono: true });
+export function formatNotePlace(note: TNote, source?: TSource): string {
+  if (source?.kind === SourceKind.MAIL) {
+    return NOTE_MAIL_PLACE;
   }
 
-  if (source?.filePath) {
-    entries.push({ label: 'File', value: source.filePath, mono: true });
+  if (source?.kind === SourceKind.WEB && source.url && URL.canParse(source.url)) {
+    return new URL(source.url).hostname.replace(/^www\./, '');
   }
 
-  if (source?.kind === SourceKind.MAIL && typeof source.metadata?.sender === 'string') {
-    entries.push({ label: 'From', value: source.metadata.sender });
+  return formatNoteLocation(note);
+}
+
+export function formatNoteTime(createdAt: string): string {
+  const dayLabel = formatDayLabel(createdAt);
+
+  if (dayLabel === DAY_LABEL_TODAY) {
+    return formatClockTime(createdAt);
   }
 
-  if (source?.kind === SourceKind.MAIL && source.externalId) {
-    entries.push({ label: 'Message', value: source.externalId, mono: true });
+  if (dayLabel === DAY_LABEL_YESTERDAY) {
+    return dayLabel;
   }
 
-  if (source?.bundleId) {
-    entries.push({ label: 'App', value: source.bundleId, mono: true });
+  return new Date(createdAt).toLocaleDateString([], { day: 'numeric', month: 'short' });
+}
+
+export function getNotesSearchPlaceholder(
+  isMeaningSearch: boolean,
+  noteGroup?: TNoteGroup
+): string {
+  if (isMeaningSearch) {
+    return NOTES_MEANING_SEARCH_PLACEHOLDER;
   }
 
-  if (note.pageNumber) {
-    const total = source?.pageCount ? ` of ${source.pageCount}` : '';
-    entries.push({ label: 'Page', value: `${note.pageNumber}${total}` });
+  return noteGroup ? NOTE_GROUP_SEARCH_PLACEHOLDER : NOTES_SEARCH_PLACEHOLDER;
+}
+
+export function isCodeNote(source?: TSource): boolean {
+  if (source?.kind === SourceKind.FILE) {
+    return true;
   }
 
-  if (note.section) {
-    entries.push({ label: 'Section', value: note.section });
+  const bundleId = source?.bundleId?.toLowerCase();
+
+  if (source?.kind !== SourceKind.APP || !bundleId) {
+    return false;
   }
 
-  entries.push({ label: 'Window', value: note.windowTitle || '—' });
-  entries.push({ label: 'Captured', value: new Date(note.createdAt).toLocaleString() });
+  return (
+    NOTE_CODE_BUNDLE_IDS.includes(bundleId) ||
+    NOTE_CODE_BUNDLE_PREFIXES.some((prefix) => bundleId.startsWith(prefix))
+  );
+}
 
-  return entries;
+export function getNoteSourceIcon(source?: TSource): TIconComponent | undefined {
+  if (!source) {
+    return undefined;
+  }
+
+  return isCodeNote(source) ? Code02Icon : NOTE_SOURCE_ICON_MAP[source.kind];
 }
 
 export function getNotesEmptyState(noteGroup?: TNoteGroup): TNotesEmptyState {

@@ -19,7 +19,7 @@ function RuleGroupChip({ group, title, missing }: TRuleGroupChipProps) {
 
   if (missing) {
     return (
-      <Box display="inline-flex" verticalAlign="middle" mx="xxs">
+      <Box display="inline-flex" verticalAlign="middle" mx="xs">
         <Box
           display="inline-flex"
           flexDirection="row"
@@ -30,13 +30,13 @@ function RuleGroupChip({ group, title, missing }: TRuleGroupChipProps) {
           borderWidth={1}
           borderStyle="dashed"
           borderColor="borderOutline"
-          borderRadius={6}>
+          borderRadius={4}>
           <LayersTwo01Icon
             width={RULE_CHIP_ICON_SIZE}
             height={RULE_CHIP_ICON_SIZE}
             iconColor="textTertiary"
           />
-          <Text as="span" variant="bodySubBold" color="textSecondary">
+          <Text as="span" variant="bodyMedium" color="textSecondary">
             {title}
           </Text>
         </Box>
@@ -45,13 +45,13 @@ function RuleGroupChip({ group, title, missing }: TRuleGroupChipProps) {
   }
 
   return (
-    <Box display="inline-flex" verticalAlign="middle" mx="xxs">
+    <Box display="inline-flex" verticalAlign="middle" mx="xs">
       <Card
         variant="outlined"
         display="inline-flex"
         minHeight={RULE_CHIP_MIN_HEIGHT}
         px="s"
-        borderRadius={6}
+        borderRadius={4}
         onPress={group ? handlePress : undefined}>
         <Box flexDirection="row" alignItems="center" gap="xs">
           <LayersTwo01Icon
@@ -59,7 +59,7 @@ function RuleGroupChip({ group, title, missing }: TRuleGroupChipProps) {
             height={RULE_CHIP_ICON_SIZE}
             iconColor="textTertiary"
           />
-          <Text as="span" variant="bodySubBold">
+          <Text as="span" variant="bodyMedium">
             {title}
           </Text>
         </Box>

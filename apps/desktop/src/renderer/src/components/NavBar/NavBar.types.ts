@@ -24,7 +24,7 @@ export type TNavBarNavItemProps = {
 export type TNavBarItemSizeProperty = {
   iconSize: number;
   paddingY: number;
-  textVariant: 'body' | 'bodySub';
+  textVariant: 'body' | 'body';
 };
 
 export type TNavBarItemSizeMap = Record<TNavBarItemSize, TNavBarItemSizeProperty>;

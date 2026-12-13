@@ -35,8 +35,8 @@ const meta: Meta<TStoryProps> = {
     placement: 'bottomLeft',
     content: (
       <Box p="m" gap="xs">
-        <Text variant="bodySubBold">Popover content</Text>
-        <Text variant="bodySub" color="textSecondary">
+        <Text variant="bodyMedium">Popover content</Text>
+        <Text variant="body" color="textSecondary">
           Anything can go here. The panel has no padding of its own.
         </Text>
       </Box>

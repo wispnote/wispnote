@@ -31,7 +31,7 @@ function PasteGroupRow({ group, index, tone, onHover, onPress }: TPasteGroupRowP
       onClick={handlePress}>
       <Icon width={GROUP_ICON_SIZE} height={GROUP_ICON_SIZE} iconColor="textSecondary" />
       <Box flex={1}>
-        <Text as="span" variant={tone === 'idle' ? 'bodySub' : 'bodySubBold'} numberOfLines={1}>
+        <Text as="span" variant={tone === 'idle' ? 'body' : 'bodyMedium'} numberOfLines={1}>
           {group.title}
         </Text>
       </Box>

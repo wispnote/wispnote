@@ -8,7 +8,7 @@ import { TShortcutRowProps } from '../Settings.types';
 function ShortcutRow({ shortcut }: TShortcutRowProps) {
   return (
     <SettingsRow>
-      <Box gap="xxs">
+      <Box gap="xs">
         <Text variant="body">{shortcut.action}</Text>
         <Text variant="caption" color="textTertiary">
           {shortcut.description}

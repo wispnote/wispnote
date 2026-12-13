@@ -52,7 +52,7 @@ function Settings() {
       </SettingsSection>
       <SettingsSection title="Theme">
         <SettingsRow>
-          <Box gap="xxs">
+          <Box gap="xs">
             <Text variant="body">Appearance</Text>
             <Text variant="caption" color="textTertiary">
               {APPEARANCE_DESCRIPTION}

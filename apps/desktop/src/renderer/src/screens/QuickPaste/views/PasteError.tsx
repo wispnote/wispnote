@@ -19,7 +19,7 @@ function PasteError({ onRetry }: TPasteErrorProps) {
           backgroundColor="statusWarningGhost">
           <AlertTriangleIcon width={13} height={13} iconColor="statusWarningPrimary" />
         </Box>
-        <Text variant="bodySubBold">Can’t load your notes</Text>
+        <Text variant="bodyMedium">Can’t load your notes</Text>
       </Box>
       <Text variant="caption" color="textSecondary">
         WispNote couldn’t reach the server and has nothing saved on this Mac yet.

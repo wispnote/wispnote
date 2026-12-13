@@ -20,7 +20,7 @@ function NavBar({ email }: TNavBarProps) {
   return (
     <StyledNavBar>
       <Box flexDirection="row" alignItems="center" gap="s" px="sm" pb="ml">
-        <WispLogoIcon width={22} height={22} strokeWidth={2.2} iconColor="textPrimary" />
+        <WispLogoIcon width={24} height={24} strokeWidth={2.2} iconColor="textPrimary" />
         <Text variant="title">WispNote</Text>
       </Box>
       <Box flex={1} gap="xs">
@@ -28,7 +28,7 @@ function NavBar({ email }: TNavBarProps) {
           <NavBarNavItem key={item} item={item} />
         ))}
       </Box>
-      <Box gap="xxs">
+      <Box gap="xs">
         <Box px="sm" pt="s" pb="xs">
           <Text variant="caption" color="textTertiary" numberOfLines={1}>
             {email}

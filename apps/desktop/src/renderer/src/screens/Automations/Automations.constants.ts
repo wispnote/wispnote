@@ -35,9 +35,9 @@ export const RULES_SORT: Pick<TAutomationsFilterParams, 'sortBy' | 'isAscending'
 
 export const RULE_ARRIVAL_HIGHLIGHT_MS = 1_500;
 
-export const RULE_STATE_ICON_SIZE = 14;
+export const RULE_STATE_ICON_SIZE = 16;
 export const RULE_CHIP_ICON_SIZE = 12;
-export const RULE_CHIP_MIN_HEIGHT = 22;
+export const RULE_CHIP_MIN_HEIGHT = 24;
 
 export const RULE_CHECKING_TEXT = 'Checking your rule…';
 export const RULE_CHECKING_SLOW_TEXT = 'Still checking, this is taking longer than usual';

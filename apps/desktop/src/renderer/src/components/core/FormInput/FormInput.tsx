@@ -11,7 +11,9 @@ function FormInput<TFormValues extends FieldValues>({
   placeholder,
   secure,
   multiline,
+  minRows,
   maxRows,
+  leftIcon,
   autoFocus,
   disabled,
   size,
@@ -34,7 +36,9 @@ function FormInput<TFormValues extends FieldValues>({
           placeholder={placeholder}
           secure={secure}
           multiline={multiline}
+          minRows={minRows}
           maxRows={maxRows}
+          leftIcon={leftIcon}
           autoFocus={autoFocus}
           disabled={disabled}
           size={size}

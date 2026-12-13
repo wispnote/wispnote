@@ -12,12 +12,17 @@ export type TNoteGroupRuleFormValues = {
 };
 
 export type TNoteGroupRuleProps = {
-  noteGroupId: string;
+  noteGroup: TNoteGroup;
 };
 
 export type TNoteGroupRuleEditorProps = TNoteGroupRuleProps & {
   rule?: TAutomation;
   onClose: () => void;
+};
+
+export type TNoteGroupMenuProps = {
+  noteGroupId: string;
+  onDeleted: () => void;
 };
 
 export type TSelectNoteGroupHandler = (group: TNoteGroup) => void;

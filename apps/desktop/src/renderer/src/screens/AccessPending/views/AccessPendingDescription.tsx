@@ -7,7 +7,7 @@ function AccessPendingDescription({ email }: TAccessPendingDescriptionProps) {
     <>
       WispNote is in a test phase, so new accounts are approved by hand. We’ll email{' '}
       {email && (
-        <Text as="span" variant="bodyBold" color="textPrimary" nowrap>
+        <Text as="span" variant="bodyMedium" color="textPrimary" nowrap>
           {email}
         </Text>
       )}

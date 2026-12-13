@@ -12,7 +12,7 @@ export const SwitchButtonLabel = styled.label<{ $disabled: boolean }>`
 export const SwitchButtonText = styled.span`
   display: flex;
   flex-direction: column;
-  gap: ${({ theme }) => theme.space.xxs}px;
+  gap: ${({ theme }) => theme.space.xs}px;
 `;
 
 export const StyledSwitch = styled(Switch)`

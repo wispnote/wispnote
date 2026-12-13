@@ -1,1 +1,3 @@
-export const NOTES_PAGE_DESCRIPTION = 'Everything you have highlighted, newest first.';
+export const NOTE_DETAIL_SOURCE_ICON_SIZE = 20;
+export const NOTE_PASSAGE_MAX_WIDTH = 600;
+export const NOTE_CODE_FIRST_LINE = 1;

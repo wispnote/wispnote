@@ -79,7 +79,7 @@ function HudPill({ pill, motion }: THudPillProps) {
         top={0}
         height={PILL_HEIGHT - 2}
         justifyContent="center">
-        <Text variant="bodySubBold" numberOfLines={1}>
+        <Text variant="bodyMedium" numberOfLines={1}>
           {pill.title}
         </Text>
         {Boolean(pill.caption) && (

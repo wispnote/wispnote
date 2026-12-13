@@ -29,10 +29,10 @@ function SourceKindGroup({ kind, onSelectSource }: TSourceKindGroupProps) {
   return (
     <>
       <GroupHeader>
-        <Text variant="label" color="textTertiary">
+        <Text variant="caption" color="textTertiary">
           {getLabelBySourceKind(kind)}
         </Text>
-        <Text variant="label" color="textTertiary">
+        <Text variant="caption" color="textTertiary">
           {data.totalElements}
         </Text>
       </GroupHeader>

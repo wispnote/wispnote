@@ -19,7 +19,7 @@ function NoteGroupOption({ group, disabled, onSelect }: TNoteGroupOptionProps) {
         iconColor="textTertiary"
       />
       <Box flex={1} minWidth={0}>
-        <Text variant="bodySub" numberOfLines={1}>
+        <Text variant="body" numberOfLines={1}>
           {group.title}
         </Text>
       </Box>

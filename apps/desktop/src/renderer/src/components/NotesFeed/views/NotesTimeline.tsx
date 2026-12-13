@@ -1,19 +1,11 @@
 import Box from 'components/core/Box';
 import Text from 'components/core/Text';
 
-import { getNotesEmptyState, groupNotesByDay } from '../NotesFeed.helpers';
+import { getNotesEmptyState } from '../NotesFeed.helpers';
 import { TNotesTimelineProps } from '../NotesFeed.types';
-import NoteDayGroup from './NoteDayGroup';
+import NoteRow from './NoteRow';
 
-function NotesTimeline({
-  notes,
-  sourceMap,
-  noteGroup,
-  openNoteId,
-  isPending,
-  isError,
-  onToggleNote,
-}: TNotesTimelineProps) {
+function NotesTimeline({ notes, sourceMap, noteGroup, isPending, isError }: TNotesTimelineProps) {
   if (isPending) {
     return <></>;
   }
@@ -36,7 +28,7 @@ function NotesTimeline({
         <Text variant="body" color="textSecondary">
           {emptyState.title}
         </Text>
-        <Text variant="bodySub" color="textTertiary">
+        <Text variant="body" color="textTertiary">
           {emptyState.hint}
         </Text>
       </Box>
@@ -44,18 +36,16 @@ function NotesTimeline({
   }
 
   return (
-    <>
-      {groupNotesByDay(notes).map((group) => (
-        <NoteDayGroup
-          key={`${group.label}-${group.notes[0].id}`}
-          group={group}
-          sourceMap={sourceMap}
+    <Box>
+      {notes.map((note) => (
+        <NoteRow
+          key={note.id}
+          note={note}
+          source={sourceMap[note.sourceId]}
           noteGroup={noteGroup}
-          openNoteId={openNoteId}
-          onToggleNote={onToggleNote}
         />
       ))}
-    </>
+    </Box>
   );
 }
 

@@ -21,7 +21,7 @@ function SemanticSearchRow() {
 
   return (
     <SettingsRow>
-      <Box gap="xxs">
+      <Box gap="xs">
         <Text variant="body">{SEMANTIC_SEARCH_TITLE}</Text>
         <Text variant="caption" color="textTertiary">
           {SEMANTIC_SEARCH_DESCRIPTION}

@@ -34,7 +34,7 @@ function UpdateProgress({ version, percent }: TUpdateProgressProps) {
             backgroundColor="buttonPrimary"
           />
         </Box>
-        <Text variant="bodySub" color="textSecondary" textAlign="center" mt="sm">
+        <Text variant="body" color="textSecondary" textAlign="center" mt="sm">
           {isComplete
             ? 'Restarting…'
             : `${percent}%. WispNote restarts when the download finishes.`}

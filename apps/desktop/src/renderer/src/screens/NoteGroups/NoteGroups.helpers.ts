@@ -1,4 +1,6 @@
+import { isManualAutomation } from 'helpers/automation';
 import ApiErrorCode from 'shared/enums/ApiErrorCode';
+import { TAutomation } from 'shared/types/automation.types';
 import { TErrorResponse } from 'shared/types/common';
 import { TNoteGroup } from 'shared/types/noteGroup.types';
 
@@ -29,4 +31,8 @@ export function getCreateNoteGroupErrorMessage({
 
 export function formatNoNoteGroupMatch(search: string): string {
   return `No group matches “${search}”.`;
+}
+
+export function findNoteGroupRule(automations: TAutomation[] = []): TAutomation | undefined {
+  return automations.find(isManualAutomation);
 }

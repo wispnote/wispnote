@@ -13,6 +13,6 @@ public class AutomationToggleRequest {
     private Boolean enabled;
 
     public AutomationUpdate toModel() {
-        return new AutomationUpdate(null, enabled);
+        return new AutomationUpdate(null, null, enabled);
     }
 }

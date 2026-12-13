@@ -9,4 +9,6 @@ public interface AutomationPort {
     Automation retrieveById(UUID memberId, UUID automationId);
 
     List<Automation> findAllEnabledByMemberId(UUID memberId);
+
+    void updateAction(Automation automation);
 }

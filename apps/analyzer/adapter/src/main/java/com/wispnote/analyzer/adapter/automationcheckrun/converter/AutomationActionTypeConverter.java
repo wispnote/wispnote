@@ -1,7 +1,7 @@
 package com.wispnote.analyzer.adapter.automationcheckrun.converter;
 
 import com.wispnote.analyzer.adapter.common.converter.BaseEnumConverter;
-import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationActionType;
+import com.wispnote.analyzer.application.automation.enums.AutomationActionType;
 import lombok.NoArgsConstructor;
 
 import java.util.Map;

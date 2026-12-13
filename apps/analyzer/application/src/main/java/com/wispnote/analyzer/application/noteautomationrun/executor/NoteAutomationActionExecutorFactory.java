@@ -1,6 +1,6 @@
 package com.wispnote.analyzer.application.noteautomationrun.executor;
 
-import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationActionType;
+import com.wispnote.analyzer.application.automation.enums.AutomationActionType;
 import com.wispnote.analyzer.application.noteautomationrun.exception.NoteAutomationActionExecutorNotFoundException;
 import org.springframework.stereotype.Service;
 

@@ -15,6 +15,8 @@ public interface NoteGroupPort {
 
     boolean existsByIdAndMemberId(UUID id, UUID memberId);
 
+    long countByMemberId(UUID memberId);
+
     List<NoteGroup> findAllByMemberId(UUID memberId);
 
     List<NoteGroupSummary> findAllWithSummaryByMemberId(UUID memberId, NoteGroupFilter filter);

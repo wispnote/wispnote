@@ -1,5 +1,7 @@
 package com.wispnote.backend.application.notegroup;
 
+import com.wispnote.backend.application.automation.port.AutomationPort;
+import com.wispnote.backend.application.notegroup.exception.NoteGroupLimitReachedValidationException;
 import com.wispnote.backend.application.notegroup.exception.NoteGroupNotFoundBusinessException;
 import com.wispnote.backend.application.notegroup.model.CreateNoteGroupCommand;
 import com.wispnote.backend.application.notegroup.model.NoteGroup;
@@ -10,6 +12,7 @@ import com.wispnote.backend.application.notegroup.service.NoteGroupMembershipSer
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
@@ -21,10 +24,17 @@ import static net.logstash.logback.argument.StructuredArguments.kv;
 @RequiredArgsConstructor
 public class NoteGroupFacade {
 
+    private static final int MAX_NOTE_GROUPS = 15;
+
     private final NoteGroupPort noteGroupPort;
+    private final AutomationPort automationPort;
     private final NoteGroupMembershipService noteGroupMembershipService;
 
     public NoteGroupSummary create(UUID memberId, CreateNoteGroupCommand createNoteGroupCommand) {
+        if (noteGroupPort.countByMemberId(memberId) >= MAX_NOTE_GROUPS) {
+            throw new NoteGroupLimitReachedValidationException(MAX_NOTE_GROUPS);
+        }
+
         log.info("Creating note group for {} with {}, {}",
                 kv("memberId", memberId),
                 kv("title", createNoteGroupCommand.title()),
@@ -56,12 +66,14 @@ public class NoteGroupFacade {
                 orElseThrow(NoteGroupNotFoundBusinessException::new);
     }
 
+    @Transactional
     public void delete(UUID memberId, UUID noteGroupId) {
         log.info("Deleting note group for {} with {}",
                 kv("memberId", memberId),
                 kv("noteGroupId", noteGroupId));
 
         noteGroupPort.deleteByIdAndMemberId(noteGroupId, memberId);
+        automationPort.deleteAllByMemberIdAndRequiredGroupId(memberId, noteGroupId);
     }
 
     public void addNote(UUID memberId, UUID noteGroupId, UUID noteId) {

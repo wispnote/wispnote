@@ -25,4 +25,6 @@ public interface AutomationPort {
     Automation update(Automation automation);
 
     void deleteByIdAndMemberId(UUID id, UUID memberId);
+
+    void deleteAllByMemberIdAndRequiredGroupId(UUID memberId, UUID requiredGroupId);
 }

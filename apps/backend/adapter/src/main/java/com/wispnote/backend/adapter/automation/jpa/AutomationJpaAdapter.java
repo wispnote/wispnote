@@ -1,5 +1,6 @@
 package com.wispnote.backend.adapter.automation.jpa;
 
+import com.wispnote.backend.adapter.automation.converter.AutomationActionTypeConverter;
 import com.wispnote.backend.adapter.automation.jpa.entity.AutomationEntity;
 import com.wispnote.backend.adapter.automation.jpa.repository.AutomationRepository;
 import com.wispnote.backend.adapter.common.exception.EntityNotFoundException;
@@ -20,6 +21,7 @@ import java.util.UUID;
 
 import static com.wispnote.backend.adapter.automation.jpa.specification.AutomationSpecification.belongsToMember;
 import static com.wispnote.backend.adapter.automation.jpa.specification.AutomationSpecification.enabled;
+import static com.wispnote.backend.adapter.automation.jpa.specification.AutomationSpecification.requiresGroup;
 import static com.wispnote.backend.adapter.common.jpa.specification.CommonSpecification.isNotDeleted;
 
 @Component
@@ -34,6 +36,10 @@ public class AutomationJpaAdapter implements AutomationPort {
         entity.setMemberId(automation.memberId());
         entity.setRuleText(automation.ruleText());
         entity.setEnabled(automation.enabled());
+        entity.setActionType(AutomationActionTypeConverter.jpa.fromEnum(automation.actionType()));
+        entity.setCondition(automation.condition());
+        entity.setRequiredGroupId(automation.requiredGroupId());
+        entity.setRequiredGroupTitle(automation.requiredGroupTitle());
 
         return automationRepository.save(entity).toModel();
     }
@@ -48,6 +54,7 @@ public class AutomationJpaAdapter implements AutomationPort {
     public Paginated<Automation> findAllByMemberId(UUID memberId, AutomationFilter filter, PaginationInfo paginationInfo) {
         var specification = belongsToMember(memberId)
                 .and(enabled(filter.enabled()))
+                .and(requiresGroup(filter.requiredGroupId()))
                 .and(isNotDeleted());
 
         var page = automationRepository.findAll(
@@ -61,6 +68,7 @@ public class AutomationJpaAdapter implements AutomationPort {
     public List<Automation> findAllByMemberId(UUID memberId, AutomationFilter filter) {
         var specification = belongsToMember(memberId)
                 .and(enabled(filter.enabled()))
+                .and(requiresGroup(filter.requiredGroupId()))
                 .and(isNotDeleted());
         return automationRepository.findAll(specification, Sort.by(BaseEntity_.CREATED_AT)).stream()
                 .map(AutomationEntity::toModel)
@@ -83,6 +91,10 @@ public class AutomationJpaAdapter implements AutomationPort {
                 .orElseThrow(EntityNotFoundException::new);
         entity.setRuleText(automation.ruleText());
         entity.setEnabled(automation.enabled());
+        entity.setActionType(AutomationActionTypeConverter.jpa.fromEnum(automation.actionType()));
+        entity.setCondition(automation.condition());
+        entity.setRequiredGroupId(automation.requiredGroupId());
+        entity.setRequiredGroupTitle(automation.requiredGroupTitle());
 
         return automationRepository.save(entity).toModel();
     }
@@ -93,5 +105,12 @@ public class AutomationJpaAdapter implements AutomationPort {
                 .orElseThrow(EntityNotFoundException::new);
         entity.setDeleted(true);
         automationRepository.save(entity);
+    }
+
+    @Override
+    public void deleteAllByMemberIdAndRequiredGroupId(UUID memberId, UUID requiredGroupId) {
+        var entities = automationRepository.findAllByMemberIdAndRequiredGroupIdAndDeletedFalse(memberId, requiredGroupId);
+        entities.forEach(entity -> entity.setDeleted(true));
+        automationRepository.saveAll(entities);
     }
 }

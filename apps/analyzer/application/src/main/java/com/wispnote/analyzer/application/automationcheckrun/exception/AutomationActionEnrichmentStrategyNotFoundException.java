@@ -1,6 +1,6 @@
 package com.wispnote.analyzer.application.automationcheckrun.exception;
 
-import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationActionType;
+import com.wispnote.analyzer.application.automation.enums.AutomationActionType;
 import com.wispnote.analyzer.application.common.exception.BusinessException;
 
 public class AutomationActionEnrichmentStrategyNotFoundException extends BusinessException {

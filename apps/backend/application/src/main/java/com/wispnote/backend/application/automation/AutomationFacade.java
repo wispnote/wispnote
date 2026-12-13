@@ -2,9 +2,11 @@ package com.wispnote.backend.application.automation;
 
 import com.wispnote.backend.application.automation.event.AutomationCreatedEvent;
 import com.wispnote.backend.application.automation.event.AutomationUpdatedEvent;
+import com.wispnote.backend.application.automation.exception.AutomationDefinitionInvalidValidationException;
 import com.wispnote.backend.application.automation.exception.AutomationEnabledLimitReachedValidationException;
 import com.wispnote.backend.application.automation.exception.AutomationNotFoundBusinessException;
 import com.wispnote.backend.application.automation.model.Automation;
+import com.wispnote.backend.application.automation.model.AutomationActionUpdate;
 import com.wispnote.backend.application.automation.model.AutomationCreate;
 import com.wispnote.backend.application.automation.model.AutomationFilter;
 import com.wispnote.backend.application.automation.model.AutomationPage;
@@ -17,6 +19,8 @@ import com.wispnote.backend.application.automationcheckrun.port.AutomationCheckR
 import com.wispnote.backend.application.common.exception.ClientException;
 import com.wispnote.backend.application.common.model.PaginationInfo;
 import com.wispnote.backend.application.messagepublisher.model.AutomationChangedMessage;
+import com.wispnote.backend.application.notegroup.exception.NoteGroupNotFoundBusinessException;
+import com.wispnote.backend.application.notegroup.port.NoteGroupPort;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationEventPublisher;
@@ -39,12 +43,28 @@ public class AutomationFacade {
     private final AutomationPort automationPort;
     private final AutomationSuggestionPort automationSuggestionPort;
     private final AutomationCheckRunPort automationCheckRunPort;
+    private final NoteGroupPort noteGroupPort;
     private final ApplicationEventPublisher applicationEventPublisher;
 
     @Transactional
     public Automation create(UUID memberId, AutomationCreate create) {
         if (automationPort.countEnabledByMemberId(memberId) >= MAX_ENABLED) {
             throw new AutomationEnabledLimitReachedValidationException(MAX_ENABLED);
+        }
+
+        if (create.isManual()) {
+            var noteGroup = noteGroupPort.findByIdAndMemberId(create.requiredGroupId(), memberId)
+                    .orElseThrow(NoteGroupNotFoundBusinessException::new);
+
+            log.info("Manual automation is being created {} {} {}",
+                    kv("memberId", memberId),
+                    kv("actionType", create.actionType()),
+                    kv("requiredGroupId", create.requiredGroupId()));
+            return automationPort.create(create.toManualAutomation(memberId, noteGroup.noteGroup().title()));
+        }
+
+        if (!create.isFreeText()) {
+            throw new AutomationDefinitionInvalidValidationException();
         }
 
         var automation = automationPort.create(create.toAutomation(memberId));
@@ -90,7 +110,6 @@ public class AutomationFacade {
     public Automation update(UUID memberId, UUID automationId, AutomationUpdate update) {
         var current = retrieve(memberId, automationId);
 
-        var ruleText = update.ruleText() != null ? update.ruleText() : current.ruleText();
         var enabled = update.enabled() != null ? update.enabled() : current.enabled();
 
         if (enabled && !current.enabled() && automationPort.countEnabledByMemberId(memberId) >= MAX_ENABLED) {
@@ -98,16 +117,43 @@ public class AutomationFacade {
         }
 
         log.info("Automation is being updated {} {}", kv("memberId", memberId), kv("automationId", automationId));
-        var updated = automationPort.update(new Automation(current.id(),
-                current.memberId(),
-                ruleText,
-                enabled,
-                current.createdAt(),
-                current.updatedAt()));
+
+        if (current.isManual()) {
+            var condition = update.condition() != null ? update.condition() : current.condition();
+            return automationPort.update(current.withEnabled(enabled).withCondition(condition));
+        }
+
+        var ruleText = update.ruleText() != null ? update.ruleText() : current.ruleText();
+        var updated = automationPort.update(current.withEnabled(enabled).withRuleText(ruleText));
 
         applicationEventPublisher.publishEvent(new AutomationUpdatedEvent(AutomationChangedMessage.updated(updated)));
 
         return updated;
+    }
+
+    @Transactional
+    public Automation updateAction(UUID memberId, UUID automationId, AutomationActionUpdate actionUpdate) {
+        var current = retrieve(memberId, automationId);
+
+        if (current.isManual()) {
+            log.info("Automation is manual, action update is skipped {} {}",
+                    kv("memberId", memberId),
+                    kv("automationId", automationId));
+            return current;
+        }
+
+        if (!current.ruleText().equals(actionUpdate.ruleText())) {
+            log.info("Automation rule text has changed, action update is skipped {} {}",
+                    kv("memberId", memberId),
+                    kv("automationId", automationId));
+            return current;
+        }
+
+        log.info("Automation action is being updated {} {} {}",
+                kv("memberId", memberId),
+                kv("automationId", automationId),
+                kv("actionType", actionUpdate.actionType()));
+        return automationPort.update(current.withAction(actionUpdate));
     }
 
     public void delete(UUID memberId, UUID automationId) {

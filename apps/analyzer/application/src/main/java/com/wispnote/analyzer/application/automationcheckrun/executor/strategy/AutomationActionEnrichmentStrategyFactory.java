@@ -1,6 +1,6 @@
 package com.wispnote.analyzer.application.automationcheckrun.executor.strategy;
 
-import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationActionType;
+import com.wispnote.analyzer.application.automation.enums.AutomationActionType;
 import com.wispnote.analyzer.application.automationcheckrun.exception.AutomationActionEnrichmentStrategyNotFoundException;
 import org.springframework.stereotype.Service;
 

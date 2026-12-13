@@ -12,6 +12,7 @@ import { useCreateNoteGroup } from 'api/noteGroups';
 import RuleCheckState from 'enums/RuleCheckState';
 
 import { RULE_STATE_ICON_SIZE } from '../Automations.constants';
+import { getAutomationText } from '../Automations.helpers';
 import { useArrivalHighlight, useOptimisticToggle } from '../Automations.hooks';
 import { RuleRowRoot, RuleToggle } from '../Automations.styles';
 import { TRuleRowProps } from '../Automations.types';
@@ -94,7 +95,7 @@ function RuleRow({ automation, check, onRecheck }: TRuleRowProps) {
                 as="span"
                 variant="body"
                 color={automation.enabled ? 'textPrimary' : 'textTertiary'}>
-                {automation.ruleText}
+                {getAutomationText(automation)}
               </Text>
             </RuleToggle>
             {reading}

@@ -1,4 +1,6 @@
 package com.wispnote.backend.application.automation.model;
 
-public record AutomationFilter(Boolean enabled) {
+import java.util.UUID;
+
+public record AutomationFilter(Boolean enabled, UUID requiredGroupId) {
 }

@@ -7,9 +7,17 @@ import Card from 'components/core/Card';
 import FormInput from 'components/core/FormInput';
 import Text from 'components/core/Text';
 
+import { useCreateAutomation } from 'api/automations';
 import { useCreateNoteGroup, useGetNoteGroups } from 'api/noteGroups';
+import AutomationActionType from 'shared/enums/AutomationActionType';
+import { TNoteGroup } from 'shared/types/noteGroup.types';
 
-import { NOTE_GROUP_DEFAULT_VALUES, groupSchema } from '../NoteGroups.constants';
+import {
+  NOTE_GROUP_DEFAULT_VALUES,
+  NOTE_GROUP_RULE_LABEL,
+  NOTE_GROUP_RULE_PLACEHOLDER,
+  groupSchema,
+} from '../NoteGroups.constants';
 import {
   formatDuplicateTitleMessage,
   getCreateNoteGroupErrorMessage,
@@ -18,13 +26,30 @@ import {
 import { TNoteGroupFormProps, TNoteGroupFormValues } from '../NoteGroups.types';
 
 function NoteGroupForm({ onClose }: TNoteGroupFormProps) {
-  const { control, handleSubmit, setError } = useForm<TNoteGroupFormValues>({
+  const { control, handleSubmit, setError, getValues } = useForm<TNoteGroupFormValues>({
     resolver: yupResolver(groupSchema),
     defaultValues: NOTE_GROUP_DEFAULT_VALUES,
   });
-
   const { data: groups = [] } = useGetNoteGroups({ options: {} });
-  const { createNoteGroup, isPending, error } = useCreateNoteGroup({ onSuccess: onClose });
+  const { createAutomation } = useCreateAutomation();
+
+  function handleGroupCreated(group?: TNoteGroup) {
+    const condition = getValues('condition')?.trim();
+
+    if (group && condition) {
+      createAutomation({
+        actionType: AutomationActionType.ADD_NOTE_TO_GROUP,
+        condition,
+        requiredGroupId: group.id,
+      });
+    }
+
+    onClose();
+  }
+
+  const { createNoteGroup, isPending, error } = useCreateNoteGroup({
+    onSuccess: handleGroupCreated,
+  });
 
   const submit = handleSubmit(({ title, description }) => {
     if (isDuplicateNoteGroupTitle(groups, title)) {
@@ -51,6 +76,13 @@ function NoteGroupForm({ onClose }: TNoteGroupFormProps) {
             name="description"
             label="Description (optional)"
             placeholder="Highlights for chapter 2"
+          />
+          <FormInput<TNoteGroupFormValues>
+            control={control}
+            name="condition"
+            label={`${NOTE_GROUP_RULE_LABEL} (optional)`}
+            placeholder={NOTE_GROUP_RULE_PLACEHOLDER}
+            multiline
           />
           {error && (
             <Text variant="caption" color="statusErrorPrimary">

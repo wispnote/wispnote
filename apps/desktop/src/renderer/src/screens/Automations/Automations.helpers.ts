@@ -1,9 +1,14 @@
 import RuleCheckState from 'enums/RuleCheckState';
 import RuleMissingGroupReason from 'enums/RuleMissingGroupReason';
+import { isManualAutomation } from 'helpers/automation';
 import { resolvePollingPhase } from 'hooks/usePolling';
 import AutomationCheckRunOutcome from 'shared/enums/AutomationCheckRunOutcome';
 import AutomationCheckRunStatus from 'shared/enums/AutomationCheckRunStatus';
-import { TAutomationCheckRun, TAutomationListResponse } from 'shared/types/automation.types';
+import {
+  TAutomation,
+  TAutomationCheckRun,
+  TAutomationListResponse,
+} from 'shared/types/automation.types';
 import { TNoteGroup } from 'shared/types/noteGroup.types';
 
 import { RULE_ATTENTION_STATES } from './Automations.constants';
@@ -14,6 +19,7 @@ import {
   TRuleCounts,
   TRuleRecheck,
   TRuleRow,
+  TRuleTarget,
 } from './Automations.types';
 
 export function applyToggleToAutomations({
@@ -42,7 +48,17 @@ export function applyToggleToAutomations({
   };
 }
 
-export function isCheckRunUnfinished(checkRun: TAutomationCheckRun | undefined): boolean {
+export function getAutomationText(automation: TAutomation): string {
+  return automation.ruleText ?? automation.condition ?? '';
+}
+
+export function isRuleCheckUnfinished(automation: TAutomation): boolean {
+  if (isManualAutomation(automation)) {
+    return false;
+  }
+
+  const { checkRun } = automation;
+
   return !checkRun || checkRun.status === AutomationCheckRunStatus.IN_PROGRESS;
 }
 
@@ -61,16 +77,54 @@ function resolveChecking(startedAt: number, now: number, previous?: TRuleCheck):
   };
 }
 
-function findRuleGroup(groups: TNoteGroup[], checkRun: TAutomationCheckRun) {
-  const byId = groups.find((group) => group.id === checkRun.requiredGroupId);
+function findRuleGroup(groups: TNoteGroup[], { requiredGroupId, requiredGroupTitle }: TRuleTarget) {
+  const byId = groups.find((group) => group.id === requiredGroupId);
 
   if (byId) {
     return byId;
   }
 
-  const title = checkRun.requiredGroupTitle?.trim().toLowerCase();
+  const title = requiredGroupTitle?.trim().toLowerCase();
 
   return title ? groups.find((group) => group.title.trim().toLowerCase() === title) : undefined;
+}
+
+function resolveRuleTarget(
+  target: TRuleTarget,
+  groups: TNoteGroup[] | undefined,
+  details?: string
+): TRuleCheck {
+  const groupTitle = target.requiredGroupTitle ?? '';
+
+  if (!groupTitle) {
+    return { state: RuleCheckState.COULDNT_CHECK, isSlow: false };
+  }
+
+  if (!groups) {
+    return { state: RuleCheckState.READY, isSlow: false, details, groupTitle };
+  }
+
+  const group = findRuleGroup(groups, target);
+
+  if (group) {
+    return {
+      state: RuleCheckState.READY,
+      isSlow: false,
+      details,
+      group,
+      groupTitle: group.title,
+    };
+  }
+
+  return {
+    state: RuleCheckState.NEEDS_GROUP,
+    isSlow: false,
+    details,
+    groupTitle,
+    missingGroupReason: target.requiredGroupId
+      ? RuleMissingGroupReason.DELETED
+      : RuleMissingGroupReason.NOT_CREATED,
+  };
 }
 
 function resolveCheckRun(
@@ -93,37 +147,7 @@ function resolveCheckRun(
     return { state: RuleCheckState.NEEDS_REWORDING, isSlow: false, details };
   }
 
-  const groupTitle = checkRun.requiredGroupTitle ?? '';
-
-  if (!groupTitle) {
-    return { state: RuleCheckState.COULDNT_CHECK, isSlow: false };
-  }
-
-  if (!groups) {
-    return { state: RuleCheckState.READY, isSlow: false, details, groupTitle };
-  }
-
-  const group = findRuleGroup(groups, checkRun);
-
-  if (group) {
-    return {
-      state: RuleCheckState.READY,
-      isSlow: false,
-      details,
-      group,
-      groupTitle: group.title,
-    };
-  }
-
-  return {
-    state: RuleCheckState.NEEDS_GROUP,
-    isSlow: false,
-    details,
-    groupTitle,
-    missingGroupReason: checkRun.requiredGroupId
-      ? RuleMissingGroupReason.DELETED
-      : RuleMissingGroupReason.NOT_CREATED,
-  };
+  return resolveRuleTarget(checkRun, groups, details);
 }
 
 export function isRecheckFresh(
@@ -140,6 +164,10 @@ export function resolveRuleCheck({
   recheck,
   checkingSince = now,
 }: TResolveRuleCheckParams): TRuleCheck {
+  if (isManualAutomation(automation)) {
+    return resolveRuleTarget(automation, groups);
+  }
+
   if (recheck && !isRecheckFresh(automation.checkRun, recheck)) {
     const previous = recheck.previous
       ? resolveCheckRun(recheck.previous, groups, now, checkingSince)

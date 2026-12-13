@@ -18,8 +18,12 @@ export type TAutomationCheckRun = {
 
 export type TAutomation = {
   id: string;
-  ruleText: string;
+  ruleText?: string;
   enabled: boolean;
+  actionType?: AutomationActionType;
+  condition?: string;
+  requiredGroupId?: string;
+  requiredGroupTitle?: string;
   createdAt: string;
   updatedAt?: string;
   checkRun?: TAutomationCheckRun;
@@ -34,6 +38,7 @@ export type TAutomationsFilterParams = {
   sortBy?: 'createdAt' | 'updatedAt';
   isAscending?: boolean;
   enabled?: boolean;
+  requiredGroupId?: string;
 };
 
 export type TAutomationListRequestParams = TPaginationRequestParams<TAutomationsFilterParams>;
@@ -49,11 +54,15 @@ export type TAutomationDetailRequestParams = {
 };
 
 export type TCreateAutomationRequestParams = {
-  ruleText: string;
+  ruleText?: string;
+  actionType?: AutomationActionType;
+  condition?: string;
+  requiredGroupId?: string;
 };
 
 export type TUpdateAutomationRequestParams = TAutomationDetailRequestParams & {
-  ruleText: string;
+  ruleText?: string;
+  condition?: string;
   enabled?: boolean;
 };
 

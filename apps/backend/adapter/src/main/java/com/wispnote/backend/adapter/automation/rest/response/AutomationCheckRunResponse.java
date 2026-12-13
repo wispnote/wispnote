@@ -1,6 +1,6 @@
 package com.wispnote.backend.adapter.automation.rest.response;
 
-import com.wispnote.backend.application.automationcheckrun.enums.AutomationActionType;
+import com.wispnote.backend.application.automation.enums.AutomationActionType;
 import com.wispnote.backend.application.automationcheckrun.enums.AutomationCheckRunOutcome;
 import com.wispnote.backend.application.automationcheckrun.enums.AutomationCheckRunStatus;
 import com.wispnote.backend.application.automationcheckrun.model.AutomationCheckRun;

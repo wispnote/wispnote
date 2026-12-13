@@ -1,6 +1,7 @@
 package com.wispnote.analyzer.application.automationcheckrun.model;
 
-import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationActionType;
+import com.wispnote.analyzer.application.automation.enums.AutomationActionType;
+import com.wispnote.analyzer.application.automation.model.Automation;
 import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationCheckRunItemOutcome;
 import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationCheckRunStage;
 import com.wispnote.analyzer.application.automationcheckrun.enums.AutomationCheckRunStatus;
@@ -89,6 +90,19 @@ public record AutomationCheckRun(UUID id,
 
     public Optional<AutomationCheckRunItem> findOutcomeItem() {
         return items.findOutcomeItem();
+    }
+
+    public Automation resolveAction(Automation automation) {
+        if (outcome().filter(outcome -> outcome == AutomationCheckRunItemOutcome.PASSED).isEmpty()) {
+            return automation.withoutAction();
+        }
+
+        var actionType = getDecidedActionType().orElseThrow();
+        var enrichment = findLiveItem(AutomationCheckRunStage.ACTION_ENRICHMENT).orElseThrow();
+        return automation.withAction(actionType,
+                enrichment.condition(),
+                enrichment.requiredGroupId(),
+                enrichment.requiredGroupTitle());
     }
 
     public Optional<AutomationActionType> getDecidedActionType() {

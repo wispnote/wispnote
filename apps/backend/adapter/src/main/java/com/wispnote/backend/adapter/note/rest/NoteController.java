@@ -5,6 +5,7 @@ import com.wispnote.backend.adapter.common.rest.response.PageResponse;
 import com.wispnote.backend.adapter.note.rest.request.NoteCreateRequest;
 import com.wispnote.backend.adapter.note.rest.request.NoteListRequest;
 import com.wispnote.backend.adapter.note.rest.request.NoteUpdateRequest;
+import com.wispnote.backend.adapter.note.rest.response.NoteDetailResponse;
 import com.wispnote.backend.adapter.note.rest.response.NoteResponse;
 import com.wispnote.backend.adapter.note.rest.response.NoteVolumeResponse;
 import com.wispnote.backend.application.note.NoteFacade;
@@ -58,10 +59,10 @@ public class NoteController {
     }
 
     @GetMapping("/{noteId}")
-    public NoteResponse retrieve(@PathVariable UUID noteId,
-                                 @AuthenticationPrincipal CustomUserDetails userDetail) {
-        var note = noteFacade.retrieve(userDetail.getId(), noteId);
-        return NoteResponse.from(note);
+    public NoteDetailResponse retrieve(@PathVariable UUID noteId,
+                                       @AuthenticationPrincipal CustomUserDetails userDetail) {
+        var noteDetail = noteFacade.retrieveDetail(userDetail.getId(), noteId);
+        return NoteDetailResponse.from(noteDetail);
     }
 
     @PutMapping("/{noteId}")

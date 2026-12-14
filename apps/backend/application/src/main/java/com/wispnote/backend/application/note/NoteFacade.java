@@ -10,12 +10,14 @@ import com.wispnote.backend.application.note.exception.NoteEmptyValidationExcept
 import com.wispnote.backend.application.note.exception.NoteNotFoundBusinessException;
 import com.wispnote.backend.application.note.model.Note;
 import com.wispnote.backend.application.note.model.NoteCapture;
+import com.wispnote.backend.application.note.model.NoteDetail;
 import com.wispnote.backend.application.note.model.NoteFilter;
 import com.wispnote.backend.application.note.model.NoteUpdate;
 import com.wispnote.backend.application.note.model.NoteVolumeChart;
 import com.wispnote.backend.application.note.port.NotePort;
 import com.wispnote.backend.application.note.service.NoteVolumeService;
 import com.wispnote.backend.application.noteembedding.service.SemanticSearchService;
+import com.wispnote.backend.application.notegroup.port.NoteGroupPort;
 import com.wispnote.backend.application.source.port.SourcePort;
 import com.wispnote.backend.application.source.service.SourceKeyService;
 import lombok.RequiredArgsConstructor;
@@ -38,6 +40,7 @@ public class NoteFacade {
 
     private final SourcePort sourcePort;
     private final NotePort notePort;
+    private final NoteGroupPort noteGroupPort;
     private final SemanticSearchService semanticSearchService;
     private final NoteVolumeService noteVolumeService;
     private final ApplicationEventPublisher applicationEventPublisher;
@@ -67,6 +70,13 @@ public class NoteFacade {
     public Note retrieve(UUID memberId, UUID noteId) {
         return notePort.findByIdAndMemberId(noteId, memberId)
                 .orElseThrow(NoteNotFoundBusinessException::new);
+    }
+
+    public NoteDetail retrieveDetail(UUID memberId, UUID noteId) {
+        var note = retrieve(memberId, noteId);
+        var noteGroups = noteGroupPort.findAllByMemberIdAndNoteId(memberId, noteId);
+
+        return new NoteDetail(note, noteGroups);
     }
 
     public NoteVolumeChart retrieveVolume(UUID memberId, ZoneId zone) {

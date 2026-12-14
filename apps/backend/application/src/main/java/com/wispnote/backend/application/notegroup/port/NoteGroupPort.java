@@ -19,6 +19,8 @@ public interface NoteGroupPort {
 
     List<NoteGroup> findAllByMemberId(UUID memberId);
 
+    List<NoteGroup> findAllByMemberIdAndNoteId(UUID memberId, UUID noteId);
+
     List<NoteGroupSummary> findAllWithSummaryByMemberId(UUID memberId, NoteGroupFilter filter);
 
     void deleteByIdAndMemberId(UUID id, UUID memberId);

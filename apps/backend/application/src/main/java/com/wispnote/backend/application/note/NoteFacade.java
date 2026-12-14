@@ -12,7 +12,9 @@ import com.wispnote.backend.application.note.model.Note;
 import com.wispnote.backend.application.note.model.NoteCapture;
 import com.wispnote.backend.application.note.model.NoteFilter;
 import com.wispnote.backend.application.note.model.NoteUpdate;
+import com.wispnote.backend.application.note.model.NoteVolumeChart;
 import com.wispnote.backend.application.note.port.NotePort;
+import com.wispnote.backend.application.note.service.NoteVolumeService;
 import com.wispnote.backend.application.noteembedding.service.SemanticSearchService;
 import com.wispnote.backend.application.source.port.SourcePort;
 import com.wispnote.backend.application.source.service.SourceKeyService;
@@ -22,6 +24,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.ZoneId;
 import java.util.UUID;
 
 import static net.logstash.logback.argument.StructuredArguments.kv;
@@ -36,6 +39,7 @@ public class NoteFacade {
     private final SourcePort sourcePort;
     private final NotePort notePort;
     private final SemanticSearchService semanticSearchService;
+    private final NoteVolumeService noteVolumeService;
     private final ApplicationEventPublisher applicationEventPublisher;
 
     @Transactional
@@ -63,6 +67,10 @@ public class NoteFacade {
     public Note retrieve(UUID memberId, UUID noteId) {
         return notePort.findByIdAndMemberId(noteId, memberId)
                 .orElseThrow(NoteNotFoundBusinessException::new);
+    }
+
+    public NoteVolumeChart retrieveVolume(UUID memberId, ZoneId zone) {
+        return noteVolumeService.retrieveWeeklyVolume(memberId, zone);
     }
 
     @Transactional

@@ -6,7 +6,9 @@ import com.wispnote.backend.adapter.note.rest.request.NoteCreateRequest;
 import com.wispnote.backend.adapter.note.rest.request.NoteListRequest;
 import com.wispnote.backend.adapter.note.rest.request.NoteUpdateRequest;
 import com.wispnote.backend.adapter.note.rest.response.NoteResponse;
+import com.wispnote.backend.adapter.note.rest.response.NoteVolumeResponse;
 import com.wispnote.backend.application.note.NoteFacade;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -23,6 +25,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
+
+import static com.wispnote.backend.adapter.common.util.HttpRequestUtil.getTimeZone;
 
 @RestController
 @RequiredArgsConstructor
@@ -44,6 +48,13 @@ public class NoteController {
         var paginated = noteFacade.list(userDetail.getId(), request.toFilter(), request.toPaginationInfo());
 
         return PageResponse.from(paginated, NoteResponse::from);
+    }
+
+    @GetMapping("/volume")
+    public NoteVolumeResponse retrieveVolume(HttpServletRequest httpRequest,
+                                             @AuthenticationPrincipal CustomUserDetails userDetail) {
+        var volume = noteFacade.retrieveVolume(userDetail.getId(), getTimeZone(httpRequest));
+        return NoteVolumeResponse.from(volume);
     }
 
     @GetMapping("/{noteId}")

@@ -68,6 +68,13 @@ public class NoteGroupJpaAdapter implements NoteGroupPort {
     }
 
     @Override
+    public List<NoteGroup> findAllByMemberIdAndNoteId(UUID memberId, UUID noteId) {
+        return noteGroupRepository.findAllByMemberIdAndNoteId(memberId, noteId).stream()
+                .map(NoteGroupEntity::toModel)
+                .toList();
+    }
+
+    @Override
     public List<NoteGroupSummary> findAllWithSummaryByMemberId(UUID memberId, NoteGroupFilter filter) {
         var noteGroupEntities = findNoteGroupEntities(memberId, filter);
         var noteCounts = findNoteCounts(noteGroupEntities);

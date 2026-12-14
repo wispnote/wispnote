@@ -22,7 +22,7 @@ public interface NoteRepository extends JpaRepository<NoteEntity, UUID>, JpaSpec
                    COUNT(*) AS "total"
             FROM note n
             WHERE n.member_id = :memberId
-                AND n.deleted IS FALSE
+                AND n.deleted = false
                 AND n.created_at >= :from
                 AND n.created_at < :to
             GROUP BY 1
@@ -38,7 +38,7 @@ public interface NoteRepository extends JpaRepository<NoteEntity, UUID>, JpaSpec
                    MIN(n.created_at) AS "earliestNote"
             FROM note n
             WHERE n.member_id = :memberId
-                AND n.deleted IS FALSE
+                AND n.deleted = false
                 AND n.created_at < :weekStart
             GROUP BY 1
             """)
@@ -50,7 +50,7 @@ public interface NoteRepository extends JpaRepository<NoteEntity, UUID>, JpaSpec
             SELECT COUNT(*)
             FROM note n
             WHERE n.member_id = :memberId
-                AND n.deleted IS FALSE
+                AND n.deleted = false
                 AND n.created_at >= :from
             """)
     long countByMemberIdSince(UUID memberId, Instant from);

@@ -28,6 +28,7 @@ public class MemberSettingJpaAdapter implements MemberSettingPort {
         var entity = new MemberSettingEntity();
         entity.setMemberId(memberSetting.memberId());
         entity.setSemanticSearchEnabled(memberSetting.semanticSearchEnabled());
+        entity.setAiProcessingEnabled(memberSetting.aiProcessingEnabled());
 
         return memberSettingRepository.save(entity).toModel();
     }
@@ -37,6 +38,7 @@ public class MemberSettingJpaAdapter implements MemberSettingPort {
         var entity = memberSettingRepository.findByMemberIdAndDeletedFalse(memberSetting.memberId())
                 .orElseThrow(EntityNotFoundException::new);
         entity.setSemanticSearchEnabled(memberSetting.semanticSearchEnabled());
+        entity.setAiProcessingEnabled(memberSetting.aiProcessingEnabled());
 
         return memberSettingRepository.save(entity).toModel();
     }

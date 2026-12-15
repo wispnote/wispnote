@@ -30,6 +30,7 @@ public class SemanticSearchService {
     public boolean isEnabled(UUID memberId) {
         var semanticSearchAvailable = featurePort.isEnabled(FeatureType.SEMANTIC_SEARCH, memberId);
         var semanticSearchEnabled = memberSettingPort.findByMemberId(memberId)
+                .filter(MemberSetting::isAiProcessingAllowed)
                 .map(MemberSetting::semanticSearchEnabled)
                 .orElse(false);
 

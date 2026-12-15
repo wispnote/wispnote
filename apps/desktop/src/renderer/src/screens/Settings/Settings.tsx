@@ -14,6 +14,7 @@ import {
   SHORTCUTS,
 } from './Settings.constants';
 import { PaletteGrid, SettingsRow } from './Settings.styles';
+import AiProcessingRow from './views/AiProcessingRow';
 import PaletteCard from './views/PaletteCard';
 import SemanticSearchRow from './views/SemanticSearchRow';
 import SettingsSection from './views/SettingsSection';
@@ -33,11 +34,12 @@ function Settings() {
           ))}
         </Box>
       </SettingsSection>
-      {featureFlags?.semanticSearchAvailable && (
-        <SettingsSection title="Search">
-          <SemanticSearchRow />
-        </SettingsSection>
-      )}
+      <SettingsSection title="AI">
+        <Box gap="m">
+          <AiProcessingRow />
+          {featureFlags?.semanticSearchAvailable && <SemanticSearchRow />}
+        </Box>
+      </SettingsSection>
       <SettingsSection title="Palette">
         <PaletteGrid>
           {palettes.map((palette) => (

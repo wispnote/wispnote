@@ -22,9 +22,12 @@ public class MemberSettingEntity extends BaseEntity {
     @Column(nullable = false)
     private boolean semanticSearchEnabled;
 
+    private Boolean aiProcessingEnabled;
+
     public MemberSetting toModel() {
         return new MemberSetting(getId(),
                 memberId,
-                semanticSearchEnabled);
+                semanticSearchEnabled,
+                aiProcessingEnabled);
     }
 }

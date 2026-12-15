@@ -8,6 +8,13 @@ export const SETTINGS_PAGE_DESCRIPTION = 'Shortcuts and appearance. Engine and a
 
 export const APPEARANCE_DESCRIPTION = 'Light and dark are both taken from the palette.';
 
+export const AI_PROCESSING_TITLE = 'AI features';
+
+export const AI_PROCESSING_DESCRIPTION =
+  'Sends your notes and rules to OpenAI to sort them into groups.';
+
+export const AI_PROCESSING_SWITCH_NAME = 'aiProcessingEnabled';
+
 export const SEMANTIC_SEARCH_TITLE = 'Search by meaning';
 
 export const SEMANTIC_SEARCH_DESCRIPTION =

@@ -32,7 +32,9 @@ function SemanticSearchRow() {
         value={memberSetting?.semanticSearchEnabled ?? false}
         onChange={handleChange}
         size="small"
-        disabled={isSettingPending || isUpdatePending}
+        disabled={
+          isSettingPending || isUpdatePending || memberSetting?.aiProcessingEnabled === false
+        }
       />
     </SettingsRow>
   );

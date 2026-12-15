@@ -55,6 +55,11 @@ export type TGoogleLoginRequestParams = {
   redirectUri: string;
 };
 
+export type TAppleLoginRequestParams = {
+  idToken: string;
+  nonce: string;
+};
+
 export type TRefreshTokenRequestParams = {
   token: string;
 };

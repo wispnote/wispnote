@@ -17,6 +17,7 @@ export { default as FolderIcon } from './views/FolderIcon';
 export { default as FolderPlusIcon } from './views/FolderPlusIcon';
 export { default as Globe01Icon } from './views/Globe01Icon';
 export { default as GoogleIcon } from './views/GoogleIcon';
+export { default as AppleIcon } from './views/AppleIcon';
 export { default as LayersTwo01Icon } from './views/LayersTwo01Icon';
 export { default as Loading01Icon } from './views/Loading01Icon';
 export { default as Logout01Icon } from './views/Logout01Icon';

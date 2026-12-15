@@ -6,7 +6,12 @@ import { TIpcRequest, TIpcResponse } from 'shared/types/ipc.types';
 import { TQuickPasteIntent } from 'shared/types/quickPaste.types';
 import { TAppearanceSettings } from 'shared/types/settings.types';
 
-import { cancelGoogleSignIn, startGoogleSignIn } from '../auth';
+import {
+  cancelAppleSignIn,
+  cancelGoogleSignIn,
+  startAppleSignIn,
+  startGoogleSignIn,
+} from '../auth';
 import { onSessionExpired } from '../configs/requestConfig';
 import { log } from '../helpers';
 import storage from '../helpers/storage';
@@ -49,6 +54,10 @@ export function registerIpcHandlers({ actions, quickPaste, settings }: TIpcConte
   ipcMain.handle(IPC_CHANNELS.googleSignIn, () => startGoogleSignIn());
 
   ipcMain.handle(IPC_CHANNELS.googleSignInCancel, () => cancelGoogleSignIn());
+
+  ipcMain.handle(IPC_CHANNELS.appleSignIn, () => startAppleSignIn());
+
+  ipcMain.handle(IPC_CHANNELS.appleSignInCancel, () => cancelAppleSignIn());
 
   ipcMain.handle(IPC_CHANNELS.settingsGet, () => settings.get());
 

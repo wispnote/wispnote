@@ -120,9 +120,10 @@ address or the Google client id, create an untracked `apps/desktop/.env`:
 ```bash
 WISPNOTE_API_URL=https://api.example.com
 WISPNOTE_GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+WISPNOTE_APPLE_SERVICES_ID=your.services.id
 ```
 
-These two values are written into the build, so a packaged app keeps them. A shell variable
+These three values are written into the build, so a packaged app keeps them. A shell variable
 wins over the file: `WISPNOTE_API_URL=https://api.example.com npm run dev`. The other variables
 are read from the shell only.
 
@@ -130,6 +131,7 @@ are read from the shell only.
 | --- | --- | --- |
 | `WISPNOTE_API_URL` | Backend base URL | `http://localhost:8090` |
 | `WISPNOTE_GOOGLE_CLIENT_ID` | OAuth client id for "Continue with Google"; empty disables the button | empty |
+| `WISPNOTE_APPLE_SERVICES_ID` | Apple Services ID for "Continue with Apple"; empty disables the button. Apple only redirects to a registered HTTPS address, so it needs `WISPNOTE_API_URL` to be a deployed backend | empty |
 | `WISPNOTE_NO_TAP=1` | Skip the key event tap (no Accessibility permission needed) | off |
 | `WISPNOTE_VERBOSE=1` | Log engine heartbeats | off |
 

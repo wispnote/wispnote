@@ -16,6 +16,8 @@ export type TWispBridge = {
   signOut: () => Promise<void>;
   signInWithGoogle: () => Promise<TIpcResponse<null>>;
   cancelGoogleSignIn: () => Promise<void>;
+  signInWithApple: () => Promise<TIpcResponse<null>>;
+  cancelAppleSignIn: () => Promise<void>;
   getSettings: () => Promise<TAppearanceSettings>;
   setSettings: (patch: Partial<TAppearanceSettings>) => Promise<TAppearanceSettings>;
   onSettingsChanged: (handler: (settings: TAppearanceSettings) => void) => () => void;

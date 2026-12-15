@@ -5,6 +5,7 @@ import Button from 'components/core/Button';
 import FormInput from 'components/core/FormInput';
 import Text from 'components/core/Text';
 
+import AppleSignIn from 'screens/Auth/views/AppleSignIn';
 import GoogleSignIn from 'screens/Auth/views/GoogleSignIn';
 
 import { TRegisterResponse } from 'shared/types/auth.types';
@@ -87,6 +88,7 @@ function Register() {
             block
           />
           <GoogleSignIn />
+          <AppleSignIn />
           <Box flexDirection="row" alignItems="center" justifyContent="center" gap="xs">
             <Text variant="caption" color="textSecondary">
               Already have an account?

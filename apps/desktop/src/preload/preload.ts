@@ -37,6 +37,12 @@ const bridge: TWispBridge = {
   cancelGoogleSignIn() {
     return ipcRenderer.invoke(IPC_CHANNELS.googleSignInCancel);
   },
+  signInWithApple() {
+    return ipcRenderer.invoke(IPC_CHANNELS.appleSignIn);
+  },
+  cancelAppleSignIn() {
+    return ipcRenderer.invoke(IPC_CHANNELS.appleSignInCancel);
+  },
   getSettings() {
     return ipcRenderer.invoke(IPC_CHANNELS.settingsGet);
   },

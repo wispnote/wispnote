@@ -2,6 +2,8 @@ const API_ENDPOINT = {
   REGISTER: '/v1/register',
   LOGIN: '/v1/login',
   LOGIN_GOOGLE: '/v1/login/google',
+  LOGIN_APPLE_ID_TOKEN: '/v1/login/apple/id-token',
+  LOGIN_APPLE_CALLBACK: '/v1/login/apple/callback',
   REFRESH_TOKEN: '/v1/refresh',
   EMAIL_VERIFICATION_CONFIRM: '/v1/email-verification/confirm',
   EMAIL_VERIFICATION_RESEND: '/v1/email-verification/resend',
@@ -23,6 +25,7 @@ const API_ENDPOINT = {
 export const TOKEN_PAIR_ENDPOINTS: string[] = [
   API_ENDPOINT.LOGIN,
   API_ENDPOINT.LOGIN_GOOGLE,
+  API_ENDPOINT.LOGIN_APPLE_ID_TOKEN,
   API_ENDPOINT.EMAIL_VERIFICATION_CONFIRM,
 ];
 

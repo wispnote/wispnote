@@ -5,6 +5,7 @@ import Button from 'components/core/Button';
 import FormInput from 'components/core/FormInput';
 import Text from 'components/core/Text';
 
+import AppleSignIn from 'screens/Auth/views/AppleSignIn';
 import GoogleSignIn from 'screens/Auth/views/GoogleSignIn';
 
 import { TEmailNotVerifiedError } from 'shared/types/auth.types';
@@ -84,6 +85,7 @@ function SignIn() {
             block
           />
           <GoogleSignIn />
+          <AppleSignIn />
           <Box flexDirection="row" alignItems="center" justifyContent="center" gap="xs">
             <Text variant="caption" color="textSecondary">
               New to WispNote?

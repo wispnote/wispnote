@@ -13,7 +13,7 @@ import java.time.Duration;
 @ConfigurationProperties(prefix = "openai")
 public class OpenAiProperties {
     private String apiKey;
-    private String model = "gpt-5-mini";
+    private String model = "gpt-6.1-terra";
     private long maxOutputTokens = 2048L;
     private String reasoningEffort = "low";
     private Duration timeout = Duration.ofSeconds(15);

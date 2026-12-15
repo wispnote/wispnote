@@ -1,6 +1,7 @@
 package com.wispnote.backend.application.auth;
 
 import com.wispnote.backend.application.auth.exception.GoogleAccountNotFoundValidationException;
+import com.wispnote.backend.application.auth.exception.GoogleLoginFailedValidationException;
 import com.wispnote.backend.application.auth.model.GoogleIdentity;
 import com.wispnote.backend.application.emailverification.service.EmailVerificationService;
 import com.wispnote.backend.application.member.MemberAccessService;
@@ -45,6 +46,8 @@ public class GoogleMemberService {
             throw new GoogleAccountNotFoundValidationException();
         }
 
+        assertNotLinkedToAnotherGoogleAccount(existing.get());
+
         log.info("Linking Google account to member {}", kv("memberId", existing.get().id()));
         memberPort.linkGoogle(existing.get().id(), identity.subject());
 
@@ -53,6 +56,8 @@ public class GoogleMemberService {
 
     private Member linkOrCreate(GoogleIdentity identity) {
         var existing = memberPort.findByEmail(identity.email());
+
+        existing.ifPresent(this::assertNotLinkedToAnotherGoogleAccount);
 
         if (existing.isPresent() && existing.get().isEmailVerified()) {
             log.info("Linking Google account to member {}", kv("memberId", existing.get().id()));
@@ -70,5 +75,12 @@ public class GoogleMemberService {
         var accessStatus = memberAccessService.resolveInitialStatus();
 
         return memberPort.createWithGoogle(identity.email(), identity.subject(), Instant.now(), accessStatus);
+    }
+
+    private void assertNotLinkedToAnotherGoogleAccount(Member member) {
+        if (member.googleId() != null) {
+            log.warn("Google login rejected, member is linked to another Google account {}", kv("memberId", member.id()));
+            throw new GoogleLoginFailedValidationException();
+        }
     }
 }

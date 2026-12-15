@@ -10,6 +10,7 @@ public record Member(UUID id,
                      String passwordHash,
                      Instant emailVerifiedAt,
                      String googleId,
+                     String appleId,
                      MemberAccessStatus accessStatus) {
 
     public boolean isEmailVerified() {

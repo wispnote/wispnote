@@ -48,6 +48,12 @@ public class MemberJpaAdapter implements MemberPort {
     }
 
     @Override
+    public Optional<Member> findByAppleId(String appleId) {
+        return memberRepository.findByAppleIdAndDeletedFalse(appleId)
+                .map(MemberEntity::toModel);
+    }
+
+    @Override
     public Member create(String email, String passwordHash, MemberAccessStatus accessStatus) {
         var memberEntity = new MemberEntity();
         memberEntity.setEmail(email);
@@ -73,6 +79,25 @@ public class MemberJpaAdapter implements MemberPort {
         var member = memberRepository.findByIdAndDeletedFalse(id)
                 .orElseThrow(EntityNotFoundException::new);
         member.setGoogleId(googleId);
+        memberRepository.save(member);
+    }
+
+    @Override
+    public Member createWithApple(String email, String appleId, Instant emailVerifiedAt, MemberAccessStatus accessStatus) {
+        var memberEntity = new MemberEntity();
+        memberEntity.setEmail(email);
+        memberEntity.setAppleId(appleId);
+        memberEntity.setEmailVerifiedAt(emailVerifiedAt);
+        memberEntity.setAccessStatus(MemberAccessStatusConverter.jpa.fromEnum(accessStatus));
+
+        return memberRepository.save(memberEntity).toModel();
+    }
+
+    @Override
+    public void linkApple(UUID id, String appleId) {
+        var member = memberRepository.findByIdAndDeletedFalse(id)
+                .orElseThrow(EntityNotFoundException::new);
+        member.setAppleId(appleId);
         memberRepository.save(member);
     }
 

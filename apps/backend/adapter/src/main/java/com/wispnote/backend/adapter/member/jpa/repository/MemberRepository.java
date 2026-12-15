@@ -10,5 +10,6 @@ public interface MemberRepository extends JpaRepository<MemberEntity, UUID> {
     Optional<MemberEntity> findByEmailAndDeletedFalse(String email);
     Optional<MemberEntity> findByIdAndDeletedFalse(UUID id);
     Optional<MemberEntity> findByGoogleIdAndDeletedFalse(String googleId);
+    Optional<MemberEntity> findByAppleIdAndDeletedFalse(String appleId);
     boolean existsByEmailAndDeletedFalse(String email);
 }

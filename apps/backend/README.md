@@ -46,6 +46,7 @@ All routes live under `/v1`. Responses are wrapped in `{ "result": … }`; error
 | `POST` | `/v1/login` | – | Returns access + refresh tokens |
 | `POST` | `/v1/refresh` | – | Trade a refresh token for a new pair |
 | `GET` | `/v1/members/me` | Bearer | The signed-in member |
+| `DELETE` | `/v1/members/me` | Bearer | Close the account. Soft delete of the member; sign-in and refresh are refused afterwards |
 | `POST` | `/v1/notes` | Bearer | Save a capture. Creates or reuses the source |
 | `GET` | `/v1/notes` | Bearer | Paged list, newest first, filterable |
 | `GET` | `/v1/notes/{id}` | Bearer | One note |

@@ -66,3 +66,15 @@ export async function requestGoogleSignIn(): Promise<void> {
 export async function requestCancelGoogleSignIn(): Promise<void> {
   await window.wisp.cancelGoogleSignIn();
 }
+
+export async function requestAppleSignIn(): Promise<void> {
+  const response = await window.wisp.signInWithApple();
+
+  if (!response.ok) {
+    throw response.error;
+  }
+}
+
+export async function requestCancelAppleSignIn(): Promise<void> {
+  await window.wisp.cancelAppleSignIn();
+}

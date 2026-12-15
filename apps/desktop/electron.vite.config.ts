@@ -20,6 +20,7 @@ export default defineConfig(({ mode }) => {
       define: {
         'process.env.WISPNOTE_API_URL': JSON.stringify(env.WISPNOTE_API_URL),
         'process.env.WISPNOTE_GOOGLE_CLIENT_ID': JSON.stringify(env.WISPNOTE_GOOGLE_CLIENT_ID),
+        'process.env.WISPNOTE_APPLE_SERVICES_ID': JSON.stringify(env.WISPNOTE_APPLE_SERVICES_ID),
       },
       resolve: {
         alias: sharedAlias(__dirname),

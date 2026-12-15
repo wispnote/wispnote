@@ -8,6 +8,8 @@ export const IPC_CHANNELS = {
   signOut: 'auth:sign-out',
   googleSignIn: 'auth:google-sign-in',
   googleSignInCancel: 'auth:google-sign-in-cancel',
+  appleSignIn: 'auth:apple-sign-in',
+  appleSignInCancel: 'auth:apple-sign-in-cancel',
   settingsGet: 'settings:get',
   settingsSet: 'settings:set',
   settingsChanged: 'settings:changed',

@@ -15,6 +15,8 @@ import { TCommonResponse, TErrorResponse } from 'shared/types/common';
 import { TMutationHookParams, TQueryHookParams } from 'types/common';
 
 import {
+  requestAppleSignIn,
+  requestCancelAppleSignIn,
   requestCancelGoogleSignIn,
   requestConfirmEmail,
   requestGoogleSignIn,
@@ -179,5 +181,32 @@ export function useGoogleSignIn({
     cancel: requestCancelGoogleSignIn,
     isPending,
     error: error?.errorCode === ApiErrorCode.GOOGLE_SIGN_IN_CANCELLED ? null : error,
+  };
+}
+
+export function useAppleSignIn({
+  onSuccess,
+  onError,
+}: TMutationHookParams<void, TErrorResponse> = {}) {
+  const queryClient = useQueryClient();
+
+  const {
+    mutate: signIn,
+    isPending,
+    error,
+  } = useMutation<void, TErrorResponse, void>({
+    mutationFn: requestAppleSignIn,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: authQueryKeys.all });
+      onSuccess?.();
+    },
+    onError: (requestError) => onError?.(requestError),
+  });
+
+  return {
+    signIn,
+    cancel: requestCancelAppleSignIn,
+    isPending,
+    error: error?.errorCode === ApiErrorCode.APPLE_SIGN_IN_CANCELLED ? null : error,
   };
 }

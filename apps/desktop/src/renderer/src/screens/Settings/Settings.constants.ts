@@ -11,7 +11,7 @@ export const APPEARANCE_DESCRIPTION = 'Light and dark are both taken from the pa
 export const AI_PROCESSING_TITLE = 'AI features';
 
 export const AI_PROCESSING_DESCRIPTION =
-  'Sends new notes and your automations to OpenAI to sort notes into groups. While this is off nothing is sent, and automations and search by meaning do not run.';
+  'Sends your notes and rules to OpenAI to sort them into groups.';
 
 export const AI_PROCESSING_SWITCH_NAME = 'aiProcessingEnabled';
 

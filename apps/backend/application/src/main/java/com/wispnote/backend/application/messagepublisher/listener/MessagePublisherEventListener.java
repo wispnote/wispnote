@@ -27,16 +27,14 @@ public class MessagePublisherEventListener {
 
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void publishMessage(NoteCreatedEvent noteCreatedEvent) {
-        if (isAiProcessingAllowed(noteCreatedEvent.message().memberId(), noteCreatedEvent.message().eventType())) {
-            messagePublisherPort.publishNoteCreated(noteCreatedEvent.message());
-        }
+        var message = noteCreatedEvent.message();
+        publishIfAllowed(message.memberId(), message.eventType(), () -> messagePublisherPort.publishNoteCreated(message));
     }
 
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void publishMessage(NoteUpdatedEvent noteUpdatedEvent) {
-        if (isAiProcessingAllowed(noteUpdatedEvent.message().memberId(), noteUpdatedEvent.message().eventType())) {
-            messagePublisherPort.publishNoteUpdated(noteUpdatedEvent.message());
-        }
+        var message = noteUpdatedEvent.message();
+        publishIfAllowed(message.memberId(), message.eventType(), () -> messagePublisherPort.publishNoteUpdated(message));
     }
 
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
@@ -46,25 +44,22 @@ public class MessagePublisherEventListener {
 
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void publishMessage(AutomationCreatedEvent automationCreatedEvent) {
-        if (isAiProcessingAllowed(automationCreatedEvent.message().memberId(), automationCreatedEvent.message().eventType())) {
-            messagePublisherPort.publishAutomationCreated(automationCreatedEvent.message());
-        }
+        var message = automationCreatedEvent.message();
+        publishIfAllowed(message.memberId(), message.eventType(), () -> messagePublisherPort.publishAutomationCreated(message));
     }
 
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void publishMessage(AutomationUpdatedEvent automationUpdatedEvent) {
-        if (isAiProcessingAllowed(automationUpdatedEvent.message().memberId(), automationUpdatedEvent.message().eventType())) {
-            messagePublisherPort.publishAutomationUpdated(automationUpdatedEvent.message());
-        }
+        var message = automationUpdatedEvent.message();
+        publishIfAllowed(message.memberId(), message.eventType(), () -> messagePublisherPort.publishAutomationUpdated(message));
     }
 
-    private boolean isAiProcessingAllowed(UUID memberId, String eventType) {
-        var allowed = aiProcessingService.isAllowed(memberId);
-
-        if (!allowed) {
+    private void publishIfAllowed(UUID memberId, String eventType, Runnable publish) {
+        if (!aiProcessingService.isAllowed(memberId)) {
             log.info("AI processing is off, message is not published {} {}", kv("memberId", memberId), kv("eventType", eventType));
+            return;
         }
 
-        return allowed;
+        publish.run();
     }
 }

@@ -30,7 +30,7 @@ Maven modules, enforced by ArchUnit tests.
 - **Suggestions.** A seeded list of starter rules. A member only sees the ones they have not
   used yet.
 - **Events.** Every saved or deleted note is announced on Pub/Sub after the database commit,
-  so the analyzer can pick it up. See [Events](#events).
+  so the analyzer can pick it up, unless the member turned AI features off. See [Events](#events).
 
 Everything a member owns is scoped by `member_id`. Deletes are soft: rows are flagged, never
 removed.
@@ -46,6 +46,8 @@ All routes live under `/v1`. Responses are wrapped in `{ "result": … }`; error
 | `POST` | `/v1/login` | – | Returns access + refresh tokens |
 | `POST` | `/v1/refresh` | – | Trade a refresh token for a new pair |
 | `GET` | `/v1/members/me` | Bearer | The signed-in member |
+| `GET` | `/v1/members/me/settings` | Bearer | AI features and search by meaning |
+| `PUT` | `/v1/members/me/settings` | Bearer | Change them. Search by meaning needs AI features on |
 | `DELETE` | `/v1/members/me` | Bearer | Close the account. Soft delete of the member; sign-in and refresh are refused afterwards |
 | `POST` | `/v1/notes` | Bearer | Save a capture. Creates or reuses the source |
 | `GET` | `/v1/notes` | Bearer | Paged list, newest first, filterable |
@@ -87,6 +89,11 @@ the backend: by `docker/pubsub/start.sh` for the local emulator.
   "sourceId": "65a25d6b-c0be-4cdb-97f4-2bd7fa14ef39"
 }
 ```
+
+While a member has AI features off (`ai_processing_enabled = false` in `member_setting`), only
+`note.deleted` is published for them, so no note or automation reaches OpenAI. Turning it back on
+publishes `automation.updated` for rules that were not interpreted yet; notes saved in between are
+not published. A member who was never asked counts as on.
 
 The payload carries identifiers only. A consumer fetches the current note by ID, and on
 `note.deleted` drops any pending work for it. The publisher waits up to 5 seconds for

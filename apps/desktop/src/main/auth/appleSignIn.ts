@@ -72,6 +72,7 @@ function waitForCallback(hashedNonce: string): Promise<TAppleCallback> {
       }
 
       const idToken = url.searchParams.get('id_token');
+      const authorizationCode = url.searchParams.get('code') ?? undefined;
       const returnedState = url.searchParams.get('state');
 
       if (!idToken || returnedState !== state) {
@@ -87,7 +88,7 @@ function waitForCallback(hashedNonce: string): Promise<TAppleCallback> {
 
       respond(response, 200, SUCCESS_PAGE);
       closeActiveFlow();
-      resolve({ idToken });
+      resolve({ idToken, authorizationCode });
     });
 
     server.on('error', (error) => {
@@ -160,6 +161,7 @@ export async function startAppleSignIn(): Promise<TIpcResponse<null>> {
   const params: TAppleLoginRequestParams = {
     idToken: callback.idToken,
     nonce,
+    authorizationCode: callback.authorizationCode,
   };
 
   try {

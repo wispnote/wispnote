@@ -4,6 +4,7 @@ import { TErrorResponse } from 'shared/types/common';
 
 export type TAppleCallback = {
   idToken: string;
+  authorizationCode?: string;
 };
 
 export type TActiveFlow = {

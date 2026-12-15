@@ -22,26 +22,31 @@ public class AppleLoginFacade {
 
     private static final Pattern DESKTOP_STATE = Pattern.compile("^(\\d{4,5})\\.[A-Za-z0-9_-]{32,128}$");
     private static final Pattern ID_TOKEN = Pattern.compile("^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$");
+    private static final Pattern AUTHORIZATION_CODE = Pattern.compile("^[A-Za-z0-9._-]+$");
     private static final int MIN_LOOPBACK_PORT = 1024;
     private static final int MAX_LOOPBACK_PORT = 65535;
 
     private final AppleIdentityPort appleIdentityPort;
     private final AppleMemberService appleMemberService;
+    private final AppleTokenService appleTokenService;
     private final AccessTokenPort accessTokenPort;
     private final MemberAccessService memberAccessService;
 
-    public AccessTokenResult loginWithIdToken(String idToken, String nonce) {
+    public AccessTokenResult loginWithIdToken(String idToken, String nonce, String authorizationCode) {
         log.info("Apple id token login started");
 
-        var member = appleMemberService.resolve(verify(idToken, nonce));
+        var identity = verify(idToken, nonce);
+        var member = appleMemberService.resolve(identity);
 
         memberAccessService.assertCanSignIn(member.id(), member.accessStatus());
+
+        appleTokenService.store(member.id(), identity.clientId(), authorizationCode);
 
         log.info("Apple login completed for {}", kv("memberId", member.id()));
         return accessTokenPort.generate(member.id(), member.email());
     }
 
-    public String resolveDesktopRedirect(String state, String idToken) {
+    public String resolveDesktopRedirect(String state, String idToken, String authorizationCode) {
         var matcher = DESKTOP_STATE.matcher(state == null ? "" : state);
 
         if (!matcher.matches()) {
@@ -63,8 +68,15 @@ public class AppleLoginFacade {
             return redirect + "&error=failed";
         }
 
+        redirect += "&id_token=" + idToken;
+
+        if (authorizationCode == null || !AUTHORIZATION_CODE.matcher(authorizationCode).matches()) {
+            log.warn("Apple callback relayed without an authorization code {}", kv("port", port));
+            return redirect;
+        }
+
         log.info("Apple callback relayed to the desktop {}", kv("port", port));
-        return redirect + "&id_token=" + idToken;
+        return redirect + "&code=" + authorizationCode;
     }
 
     private AppleIdentity verify(String idToken, String nonce) {

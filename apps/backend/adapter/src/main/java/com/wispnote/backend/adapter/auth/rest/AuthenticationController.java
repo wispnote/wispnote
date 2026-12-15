@@ -53,7 +53,7 @@ public class AuthenticationController {
 
     @PostMapping("/login/apple/id-token")
     public TokenResponse loginWithAppleIdToken(@RequestBody @Valid AppleIdTokenLoginRequest request) {
-        return TokenResponse.from(appleLoginFacade.loginWithIdToken(request.getIdToken(), request.getNonce()));
+        return TokenResponse.from(appleLoginFacade.loginWithIdToken(request.getIdToken(), request.getNonce(), request.getAuthorizationCode()));
     }
 
     @PostMapping("/refresh")

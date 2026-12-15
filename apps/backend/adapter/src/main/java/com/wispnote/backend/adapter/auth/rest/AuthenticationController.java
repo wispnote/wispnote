@@ -1,5 +1,6 @@
 package com.wispnote.backend.adapter.auth.rest;
 
+import com.wispnote.backend.adapter.auth.rest.request.AppleIdTokenLoginRequest;
 import com.wispnote.backend.adapter.auth.rest.request.GoogleIdTokenLoginRequest;
 import com.wispnote.backend.adapter.auth.rest.request.GoogleLoginRequest;
 import com.wispnote.backend.adapter.auth.rest.request.LoginRequest;
@@ -7,6 +8,7 @@ import com.wispnote.backend.adapter.auth.rest.request.RefreshTokenRequest;
 import com.wispnote.backend.adapter.auth.rest.request.RegisterRequest;
 import com.wispnote.backend.adapter.auth.rest.response.RegisterResponse;
 import com.wispnote.backend.adapter.auth.rest.response.TokenResponse;
+import com.wispnote.backend.application.auth.AppleLoginFacade;
 import com.wispnote.backend.application.auth.GoogleLoginFacade;
 import com.wispnote.backend.application.auth.LoginFacade;
 import com.wispnote.backend.application.auth.RefreshTokenFacade;
@@ -25,6 +27,7 @@ public class AuthenticationController {
 
     private final LoginFacade loginFacade;
     private final GoogleLoginFacade googleLoginFacade;
+    private final AppleLoginFacade appleLoginFacade;
     private final RegisterFacade registerFacade;
     private final RefreshTokenFacade refreshTokenFacade;
 
@@ -46,6 +49,11 @@ public class AuthenticationController {
         var result = googleLoginFacade.loginWithIdToken(request.getIdToken(), signInOnly);
 
         return TokenResponse.from(result);
+    }
+
+    @PostMapping("/login/apple/id-token")
+    public TokenResponse loginWithAppleIdToken(@RequestBody @Valid AppleIdTokenLoginRequest request) {
+        return TokenResponse.from(appleLoginFacade.loginWithIdToken(request.getIdToken(), request.getNonce()));
     }
 
     @PostMapping("/refresh")

@@ -12,6 +12,8 @@ import org.springframework.security.oauth2.jwt.JwtException;
 import org.springframework.stereotype.Component;
 import org.springframework.util.LinkedMultiValueMap;
 
+import java.util.Locale;
+
 import static net.logstash.logback.argument.StructuredArguments.kv;
 
 @Slf4j
@@ -43,7 +45,7 @@ public class GoogleIdentityRestAdapter implements GoogleIdentityPort {
     public GoogleIdentity verify(String rawIdToken) {
         try {
             var idToken = googleIdTokenDecoder.decode(rawIdToken);
-            var identity = new GoogleIdentity(idToken.getSubject(), idToken.getClaimAsString("email"),
+            var identity = new GoogleIdentity(idToken.getSubject(), normalizeEmail(idToken.getClaimAsString("email")),
                     Boolean.TRUE.equals(idToken.getClaimAsBoolean("email_verified")));
 
             log.info("Google identity resolved {} {}", kv("subject", identity.subject()), kv("email", identity.email()));
@@ -52,5 +54,9 @@ public class GoogleIdentityRestAdapter implements GoogleIdentityPort {
             log.warn("Google id token rejected", e);
             throw new GoogleClientException("errors.googleLogin.failed", e);
         }
+    }
+
+    private String normalizeEmail(String email) {
+        return email == null ? null : email.toLowerCase(Locale.ROOT);
     }
 }

@@ -26,6 +26,8 @@ public class MemberEntity extends BaseEntity {
 
     private String googleId;
 
+    private String appleId;
+
     @Column(nullable = false)
     private String accessStatus;
 
@@ -36,6 +38,7 @@ public class MemberEntity extends BaseEntity {
                 passwordHash,
                 emailVerifiedAt,
                 googleId,
+                appleId,
                 MemberAccessStatusConverter.jpa.toEnum(accessStatus));
     }
 }

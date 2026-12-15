@@ -1,5 +1,6 @@
 package com.wispnote.backend.adapter.apple;
 
+import com.wispnote.backend.adapter.apple.config.AppleProperties;
 import com.wispnote.backend.adapter.apple.exception.AppleClientException;
 import com.wispnote.backend.application.auth.model.AppleIdentity;
 import com.wispnote.backend.application.auth.port.AppleIdentityPort;
@@ -14,6 +15,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
+import java.util.List;
 import java.util.Locale;
 
 import static net.logstash.logback.argument.StructuredArguments.kv;
@@ -27,6 +29,7 @@ public class AppleIdentityRestAdapter implements AppleIdentityPort {
     private static final String NONCE_CLAIM = "nonce";
 
     private final JwtDecoder appleIdTokenDecoder;
+    private final AppleProperties appleProperties;
 
     @Override
     public AppleIdentity verify(String rawIdToken, String nonce) {
@@ -39,7 +42,8 @@ public class AppleIdentityRestAdapter implements AppleIdentityPort {
             }
 
             var identity = new AppleIdentity(idToken.getSubject(), normalizeEmail(idToken.getClaimAsString("email")),
-                    Boolean.TRUE.equals(idToken.getClaimAsBoolean("email_verified")));
+                    Boolean.TRUE.equals(idToken.getClaimAsBoolean("email_verified")),
+                    resolveClientId(idToken.getAudience()));
 
             log.info("Apple identity resolved {} {}", kv("subject", identity.subject()), kv("email", identity.email()));
             return identity;
@@ -47,6 +51,13 @@ public class AppleIdentityRestAdapter implements AppleIdentityPort {
             log.warn("Apple id token rejected", e);
             throw new AppleClientException("errors.appleLogin.failed", e);
         }
+    }
+
+    private String resolveClientId(List<String> audience) {
+        return audience.stream()
+                .filter(appleProperties.getIdTokenAudiences()::contains)
+                .findFirst()
+                .orElse(null);
     }
 
     private String normalizeEmail(String email) {

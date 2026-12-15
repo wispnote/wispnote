@@ -5,6 +5,7 @@ import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+import java.time.Duration;
 import java.util.List;
 
 @Getter
@@ -16,4 +17,12 @@ public class AppleProperties {
     private List<String> idTokenAudiences = List.of();
     private String issuer;
     private String jwkSetUri;
+    private String baseUrl;
+    private Duration readTimeout;
+    private String servicesId;
+    private String redirectUri;
+    private String teamId;
+    private String keyId;
+    private String privateKey;
+    private String tokenEncryptionKey;
 }

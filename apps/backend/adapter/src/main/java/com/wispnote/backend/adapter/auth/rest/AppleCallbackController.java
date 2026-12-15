@@ -21,8 +21,9 @@ public class AppleCallbackController {
     @PostMapping(value = "/login/apple/callback", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
     public void relayToDesktop(@RequestParam(required = false) String state,
                                @RequestParam(name = "id_token", required = false) String idToken,
+                               @RequestParam(name = "code", required = false) String authorizationCode,
                                HttpServletResponse response) {
         response.setStatus(HttpStatus.SEE_OTHER.value());
-        response.setHeader(HttpHeaders.LOCATION, appleLoginFacade.resolveDesktopRedirect(state, idToken));
+        response.setHeader(HttpHeaders.LOCATION, appleLoginFacade.resolveDesktopRedirect(state, idToken, authorizationCode));
     }
 }

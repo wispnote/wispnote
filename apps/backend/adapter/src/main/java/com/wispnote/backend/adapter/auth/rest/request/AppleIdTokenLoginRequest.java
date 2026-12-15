@@ -12,4 +12,6 @@ public class AppleIdTokenLoginRequest {
 
     @NotBlank(message = "{validations.appleLogin.nonce.blank}")
     private String nonce;
+
+    private String authorizationCode;
 }
